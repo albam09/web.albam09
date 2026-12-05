@@ -153,16 +153,34 @@ const homeCards=Object.values(regions).map(r=>{
  const preview=rows.length
   ? `<li class="is-active ab09-spotlight-host" data-preview-item><div class="ab09-venue-rail" role="group" aria-roledescription="슬라이더">${rows.slice(0,2).map((v,i)=>homeSpotlight(v,i,rows.length)).join('')}</div></li>`
   : '<li empty="">현재 등록 업소 없음 · 지역 안내 보기</li>';
- return `<ul class="rotating-list-container${rows.length?'':' is-empty-region'}" data-card-href="/page/${r.board}/" data-region-preview="${r.board}" id="${r.board}-list"><li class="rotating-list-heading" empty=""><h3><a href="/page/${r.board}/">${esc(r.label==="광천동·서구권"?"광천동":r.label==="신안동·유동"?"신안동":r.label==="목포·남악"?"목포":r.label==="광주 동구"?"동구":r.label==="광주 남구"?"남구":r.label)} (${rows.length}개)</a></h3></li>${preview}</ul>`;
+ return `<ul class="rotating-list-container${rows.length?'':' is-empty-region'}" data-card-href="/page/${r.board}/" data-region-preview="${r.board}" id="${r.board}-list"><li class="rotating-list-heading" empty=""><h3><a href="/page/${r.board}/">${esc(r.label==="광천동·서구권"?"광천동":r.label==="신안동·유동"?"신안동":r.label==="목포·남악"?"목포":r.label==="광주 동구"?"동구":r.label==="광주 남구"?"남구":r.label)}${r.board==="karaoke1"?" 노래방·가라오케 업소 지도":""} (${rows.length}개)</a></h3></li>${preview}</ul>`;
 }).join('');
 const homeContact=contact;
 home=block(home,'VENUE_CARDS',`<section list=""><h2>지역별 업소 탐색</h2><div wrapper="">${homeCards}${homeContact}</div></section>`);
 if(!home.includes('albam09-v11-spotlight.css'))home=home.replace('</head>','<link rel="stylesheet" href="css/albam09-v11-spotlight.css?v=20261108-v11">\n</head>');
 home=block(home,'BRAND_GUIDE',nov7.home.brand_guide);
-// Original 11 detail-copy is read-only reference material: only its original text is reproduced on the 09 index.
+// Keep the original listing text as the source and apply homepage-only editorial wording.
+const homepageTerms = [
+ ["극강하드코어", "매장 분위기 문의"],
+ ["사이즈 홍콩갑니다", "매장 소개"],
+ ["가슴터치가능", "이용 조건 문의"],
+ ["물빨터치가능", "이용 조건 문의"],
+ ["터치OK", "이용 안내"],
+ ["와꾸보장", "직원 소개"],
+ ["사이즈리얼", "분위기 소개"],
+ ["때초", "선택 안내"],
+ ["떼초가능", "선택 문의"],
+ ["떼초는 기본 옵션", "선택 방법 문의"],
+ ["아가씨", "직원"],
+ ["뉴페직원들", "신규 직원들"],
+];
+function homepageIntro(text) {
+ for (const [original, edited] of homepageTerms) text = text.replaceAll(original, edited);
+ return text;
+}
 const copiedIntros=venues.filter(v=>venueIntros[v.slug]);
-const introCards=copiedIntros.map(v=>`<article class="ab09-index-intro-card"><h3>${esc(v.name)} · ${esc(regions[v.board].label)}</h3><p>${esc(venueIntros[v.slug])}</p><a href="/page/${v.board}/#venue-${esc(v.slug)}">${esc(regions[v.board].label)} 위치 정보 확인</a></article>`).join('');
-home=block(home,'HOME_DIRECTORY',`<section id="index-original-intros" class="business-description-section business-description-showcase info-fold-card info-guide-card"><details class="business-description-fold"><summary><span>등록 업소 소개 더보기 (${copiedIntros.length}건)</span><span class="business-description-fold__action" aria-hidden="true">보기</span></summary><div class="business-description-fold__content"><h2>광주·목포 등록 업소 기존 소개</h2><p class="directory-note">기존 업소 상세 페이지에 기재된 소개 문구를 원문 그대로 옮겼습니다. 이 내용은 업소 측의 소개 자료이며 사실 검증된 운영·가격 보증이 아닙니다.</p><div class="ab09-index-intro-grid">${introCards}</div></div></details></section>`);
+const introCards=copiedIntros.map(v=>`<article class="ab09-index-intro-card"><h3>${esc(v.name)} · ${esc(regions[v.board].label)}</h3><p>${esc(homepageIntro(venueIntros[v.slug]))}</p><a href="/page/${v.board}/#venue-${esc(v.slug)}">${esc(regions[v.board].label)} 위치 정보 확인</a></article>`).join('');
+home=block(home,'HOME_DIRECTORY',`<section id="index-original-intros" class="business-description-section business-description-showcase info-fold-card info-guide-card"><details class="business-description-fold"><summary><span>등록 업소 소개 더보기 (${copiedIntros.length}건)</span><span class="business-description-fold__action" aria-hidden="true">보기</span></summary><div class="business-description-fold__content"><h2>광주·목포 등록 업소 기존 소개</h2><p class="directory-note">업소 상세 페이지의 소개 문구 중 일부 표현을 다듬었습니다. 이 내용은 업소 측의 소개 자료이며 사실 검증된 운영·가격 보증이 아닙니다.</p><div class="ab09-index-intro-grid">${introCards}</div></div></details></section>`);
 home=block(home,'HOME_SECONDARY',nov7.home.secondary_guide.replaceAll('{{KARAOKE1_COUNT}}',String(forBoard('karaoke1').length)));
 const homeUrl='https://albam09.com/';
 home=head(home,{title:nov7.home.title,description:nov7.home.description,url:homeUrl,schema:{'@context':'https://schema.org','@graph':[org,{'@type':'WebSite','@id':homeUrl+'#website',url:homeUrl,name:'광주버블여지도',inLanguage:'ko-KR',publisher:{'@id':org['@id']}},{'@type':'CollectionPage','@id':homeUrl+'#webpage',url:homeUrl,name:nov7.home.h1,mainEntity:{'@id':homeUrl+'#regions'}},{'@type':'ItemList','@id':homeUrl+'#regions',name:'지역별 안내',numberOfItems:8,itemListElement:Object.values(regions).map((r,i)=>({'@type':'ListItem',position:i+1,name:r.label,url:regionUrl(r.board)}))}]}});

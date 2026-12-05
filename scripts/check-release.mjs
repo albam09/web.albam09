@@ -49,11 +49,11 @@ must(present('scripts/verify-url-variants.mjs'),'URL variant audit script missin
 // Keep short region labels and the registered venue count together.
 const homeVenueDirectory = JSON.parse(read('data/venue-directory.json')).venues;
 const expectedHomeLabels = [
- ['karaoke1','상무지구'], ['karaoke2','광천동'], ['karaoke3','신안동'], ['karaoke4','용봉동'],
+ ['karaoke1','상무지구 노래방·가라오케 업소 지도'], ['karaoke2','광천동'], ['karaoke3','신안동'], ['karaoke4','용봉동'],
  ['karaoke5','첨단지구'], ['karaoke6','목포'], ['karaoke7','동구'], ['karaoke8','남구']
 ].map(([board,label])=>[board,`${label} (${homeVenueDirectory.filter(v=>v.board===board).length}개)`]);
 const homeRegionHeadings = [...read('index.html').matchAll(/<li class="rotating-list-heading"[^>]*>\s*<h3>\s*<a href="\/page\/(karaoke[1-8])\/">([^<]+)<\/a>/g)]
  .map(m=>[m[1], m[2].trim()]);
 must(JSON.stringify(homeRegionHeadings)===JSON.stringify(expectedHomeLabels),
- 'home region labels must use short names in fixed order with counts matching the venue directory');
-console.log('[release-check] PASS: 8 short homepage region labels with synchronized venue counts, canonical 8, sitemap, llms, GEO, 301 aliases, bubble-alba, explorer, Netlify');
+ 'home region labels must use approved names in fixed order with counts matching the venue directory');
+console.log('[release-check] PASS: 8 homepage region labels with synchronized venue counts, canonical 8, sitemap, llms, GEO, 301 aliases, bubble-alba, explorer, Netlify');
