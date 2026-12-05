@@ -157,6 +157,12 @@ const regionalSearchExperiment = {
   description: '목포·남악권에 등록된 파트너와 오라클가요주점의 사진 및 위치 단서를 확인하고, 하당·평화광장 주변 이동 안내와 지역 지도를 함께 살펴보세요.'
  }
 };
+// Replace only the existing visible teaser, not the layout or controls.
+const regionalSearchTeasers = {
+  "karaoke3": "광주역에서 신안동·유동 노래방을 찾는다면, 중흥로의 심쿵노래홀·고양이노래홀과 경양로의 여우노래홀 등 등록 상호와 건물 주소부터 비교해 보세요. <a href=\"#spots\">등록 업소 목록</a>에서 사진을, <a href=\"/map/karaoke3/\">신안동·유동 지도</a>에서 지도 위치를 확인할 수 있습니다. 주소와 좌표가 일치하지 않는 업소는 지도 핀을 제공하지 않습니다.",
+  "karaoke5": "첨단지구에서 모임 장소를 찾고 있나요? 첨단중앙로152번길에 등록된 첨단아이와 엠파이어호텔 부근으로 안내된 그래음악홀은 위치 정보의 구체성이 다릅니다. <a href=\"#spots\">첨단지구 등록 업소</a>의 사진과 상세 안내를 비교하고, <a href=\"/map/karaoke5/\">쌍암동·첨단 지도</a>에서 위치 정보를 확인하세요.",
+  "karaoke6": "목포 하당에서 노래방을 찾는 경우와 무안 남악에서 가요주점을 찾는 경우는 목적지가 다릅니다. 현재 등록된 파트너는 방일해장국 부근, 오라클가요주점은 남악이라는 위치 단서가 있습니다. <a href=\"#spots\">두 업소의 사진과 상세 안내</a> 및 <a href=\"/map/karaoke6/\">목포·남악 지도</a>를 먼저 살펴보세요. 정확한 입점 주소는 별도 확인이 필요합니다."
+};
 for(const r of Object.values(regions)){
  const items=forBoard(r.board),file=`page/${r.board}/index.html`;
  const old=nov7.regions[r.board];
@@ -165,7 +171,10 @@ for(const r of Object.values(regions)){
  const restoredHero=old.hero.replace('</details>',`<p class="daum-wm-content hero-desc hero-intro-rest">${esc(r.intro)}</p><p class="daum-wm-content hero-desc hero-intro-rest">${esc(r.more)}</p></details>`);
  if(restoredHero===old.hero)throw Error('Historical region fold missing: '+r.board);
  let s=read(file);
- s=block(s,'HERO',restoredHero);s=block(s,'VENUE_CARDS',cards(r,items));s=block(s,'REGION_GUIDE',guide(r));s=block(s,'BUSINESS_INFO',businessInfo(r,items));
+ const teaser=regionalSearchTeasers[r.board];
+ const visibleHero=teaser?restoredHero.replace(/(<p class="daum-wm-content hero-desc hero-intro-teaser">)[\s\S]*?(<\/p>)/,(_match,start,end)=>start+teaser+end):restoredHero;
+ if(teaser&&visibleHero===restoredHero)throw Error('Regional search teaser missing: '+r.board);
+ s=block(s,'HERO',visibleHero);s=block(s,'VENUE_CARDS',cards(r,items));s=block(s,'REGION_GUIDE',guide(r));s=block(s,'BUSINESS_INFO',businessInfo(r,items));
  const searchMeta=regionalSearchExperiment[r.board]||old;
  s=head(s,{title:searchMeta.title,description:searchMeta.description,url:regionUrl(r.board),image:items[0]?.image,schema:schemaFor({...r,h1:old.h1,intro:searchMeta.description},items)});
  // Every regional page uses the shared V18 layout, including empty regions.
