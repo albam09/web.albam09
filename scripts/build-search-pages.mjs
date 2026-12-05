@@ -93,8 +93,21 @@ function schemaFor(r,items){
 function hero(r){
  return `<section title=""><h1 class="daum-wm-title">${esc(r.h1)}</h1><p class="hero-keyline">${esc(r.label)} · 위치와 이용 정보</p><p class="daum-wm-content hero-desc hero-intro-teaser">${esc(r.intro)}</p><details class="hero-intro-details"><summary><span class="hero-intro-open">+ 더보기</span><span class="hero-intro-close">− 접기</span></summary><p class="daum-wm-content hero-desc hero-intro-rest">${esc(r.more)}</p></details></section>`;
 }
+const sharedPhoneNumbers = new Set();
+const seenPhoneNumbers = new Set();
+for (const venue of venues) {
+ const number = String(venue.phone || '').replace(/[^0-9+]/g, '');
+ if (seenPhoneNumbers.has(number)) sharedPhoneNumbers.add(number);
+ seenPhoneNumbers.add(number);
+}
+function phoneLink(v) {
+ const number = String(v.phone || '').replace(/[^0-9+]/g, '');
+ if (!/^\+?\d{8,15}$/.test(number)) return '';
+ const label = sharedPhoneNumbers.has(number) ? '공통 문의전화' : '업소 문의전화';
+ return `<a class="venue-call-link" href="tel:${number}" aria-label="${esc(v.name)} ${label}">${label}</a>`;
+}
 function thumb(v,prefix='../../'){
- return `<ul><li class="venue-list-a11y-item"><h3><a href="${route(v)}">${esc(v.name)}</a></h3><a class="place-thumb-link" aria-label="${esc(v.name)} 지도에서 위치 보기" href="${route(v)}"><img class="place-list-thumb" src="${prefix+v.image.replace(/^\//,'')}" alt="${esc(v.name)} 등록 이미지" loading="lazy" decoding="async" width="960" height="640"></a></li></ul>`;
+ return `<ul><li class="venue-list-a11y-item"><h3><a href="${route(v)}">${esc(v.name)}</a></h3><a class="place-thumb-link" aria-label="${esc(v.name)} 지도에서 위치 보기" href="${route(v)}"><img class="place-list-thumb" src="${prefix+v.image.replace(/^\//,'')}" alt="${esc(v.name)} 등록 이미지" loading="lazy" decoding="async" width="960" height="640"></a>${phoneLink(v)}</li></ul>`;
 }
 const contact=`<article id="affiliate-contact" class="ab09-partner-card" aria-label="무료제휴 문의"><div class="ab09-partner-card__media"><img src="/img/favicon/apple-touch-icon.png" alt="광주버블여지도" loading="lazy" width="128" height="128"><span class="ab09-partner-card__brand">광주버블여지도</span></div><details><summary><strong>무료제휴 문의</strong><span class="ab09-partner-card__button">상세보기</span></summary><div class="ab09-partner-card__links"><a href="mailto:groogaolove@gmail.com">이메일 · groogaolove@gmail.com</a><a href="https://t.me/medic0111" target="_blank" rel="noopener noreferrer">텔레그램 · @medic0111</a></div></details></article>`;
 function cards(r,items){
@@ -160,12 +173,14 @@ home=block(home,'VENUE_CARDS',`<section list=""><h2>지역별 업소 탐색</h2>
 if(!home.includes('albam09-v11-spotlight.css'))home=home.replace('</head>','<link rel="stylesheet" href="css/albam09-v11-spotlight.css?v=20261108-v11">\n</head>');
 home=block(home,'BRAND_GUIDE',nov7.home.brand_guide);
 // Keep the original listing text as the source and apply homepage-only editorial wording.
+const homepageVenueTerms = {
+ '7seven': ["극강하드코어", "저녁 7시부터"],
+ 'puppy': ["사이즈 홍콩갑니다", "상무지구 별미집 부근"],
+ 'jottang': ["가슴터치가능", "볼튼호텔 부근"],
+ 'face': ["물빨터치가능", "치평동 페이스"],
+ 'running-rabbit': ["터치OK", "라마다호텔 근처"],
+};
 const homepageTerms = [
- ["극강하드코어", "매장 분위기 문의"],
- ["사이즈 홍콩갑니다", "매장 소개"],
- ["가슴터치가능", "이용 조건 문의"],
- ["물빨터치가능", "이용 조건 문의"],
- ["터치OK", "이용 안내"],
  ["와꾸보장", "직원 소개"],
  ["사이즈리얼", "분위기 소개"],
  ["때초", "선택 안내"],
@@ -174,12 +189,14 @@ const homepageTerms = [
  ["아가씨", "직원"],
  ["뉴페직원들", "신규 직원들"],
 ];
-function homepageIntro(text) {
+function homepageIntro(slug, text) {
+ const venueEdit = homepageVenueTerms[slug];
+ if (venueEdit) text = text.replace(venueEdit[0], venueEdit[1]);
  for (const [original, edited] of homepageTerms) text = text.replaceAll(original, edited);
  return text;
 }
 const copiedIntros=venues.filter(v=>venueIntros[v.slug]);
-const introCards=copiedIntros.map(v=>`<article class="ab09-index-intro-card"><h3>${esc(v.name)} · ${esc(regions[v.board].label)}</h3><p>${esc(homepageIntro(venueIntros[v.slug]))}</p><a href="/page/${v.board}/#venue-${esc(v.slug)}">${esc(regions[v.board].label)} 위치 정보 확인</a></article>`).join('');
+const introCards=copiedIntros.map(v=>`<article class="ab09-index-intro-card"><h3>${esc(v.name)} · ${esc(regions[v.board].label)}</h3><p>${esc(homepageIntro(v.slug, venueIntros[v.slug]))}</p><a href="/page/${v.board}/#venue-${esc(v.slug)}">${esc(regions[v.board].label)} 위치 정보 확인</a></article>`).join('');
 home=block(home,'HOME_DIRECTORY',`<section id="index-original-intros" class="business-description-section business-description-showcase info-fold-card info-guide-card"><details class="business-description-fold"><summary><span>등록 업소 소개 더보기 (${copiedIntros.length}건)</span><span class="business-description-fold__action" aria-hidden="true">보기</span></summary><div class="business-description-fold__content"><h2>광주·목포 등록 업소 기존 소개</h2><p class="directory-note">업소 상세 페이지의 소개 문구 중 일부 표현을 다듬었습니다. 이 내용은 업소 측의 소개 자료이며 사실 검증된 운영·가격 보증이 아닙니다.</p><div class="ab09-index-intro-grid">${introCards}</div></div></details></section>`);
 home=block(home,'HOME_SECONDARY',nov7.home.secondary_guide.replaceAll('{{KARAOKE1_COUNT}}',String(forBoard('karaoke1').length)));
 const homeUrl='https://albam09.com/';

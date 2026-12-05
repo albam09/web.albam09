@@ -14,3 +14,17 @@
 .business-desc-card__intro{font-size:.88rem;line-height:1.62;margin:7px 0 8px;white-space:normal;overflow-wrap:anywhere;color:inherit;opacity:.95}
 .business-desc-card .business-desc-card__facts{margin-top:4px}
 @media(max-width:760px){.business-desc-card__intro{font-size:.78rem;line-height:1.55;margin:5px 0 7px}}
+
+.venue-list-a11y-item > a.venue-call-link {
+ display: inline-flex;
+ align-items: center;
+ justify-content: center;
+ min-height: 44px;
+ padding: 0 14px;
+ margin: 6px 0;
+ border-radius: 8px;
+ background: #512679;
+ color: #fff;
+ font-weight: 700;
+ text-decoration: none;
+}
