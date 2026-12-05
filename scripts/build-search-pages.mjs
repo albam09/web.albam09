@@ -140,6 +140,23 @@ for(const board of ['index',...Object.keys(regions),'room']){
  write(`data/pages/${board}.js`,`/* Generated ${release}: ${board} */\nwindow.PUBLIC_PAGE_VENUES=${serial(rows)};\n`);
 }
 
+// 2026-12-05: regional mobile-search experiment. These three pages were not
+// found in the returned first-page organic results for their core local queries.
+// Keep the historical snapshot, visible page layout, and all existing functions intact.
+const regionalSearchExperiment = {
+ karaoke3: {
+  title: '광주 신안동 노래방·가라오케 | 광주역·유동 업소 지도 | 광주버블여지도',
+  description: '광주 북구 신안동과 유동의 등록 노래방·노래홀을 찾아보세요. 중흥로·경양로 등 주소 정보, 업소 사진과 지도, 현재 위치 기준 가까운 업소 전화 연결을 한곳에서 확인할 수 있습니다.'
+ },
+ karaoke5: {
+  title: '광주 첨단지구 노래방·가라오케 | 쌍암동 업소 지도 | 광주버블여지도',
+  description: '첨단지구에서 노래방이나 가라오케를 찾는다면 쌍암동과 첨단중앙로 일대 등록 업소를 비교하세요. 업소 사진과 등록 위치, 지역 지도, 내 위치 기준 거리순 목록을 제공합니다.'
+ },
+ karaoke6: {
+  title: '목포 노래방·가라오케 | 하당·남악권 업소 안내 | 광주버블여지도',
+  description: '목포·남악권에 등록된 파트너와 오라클가요주점의 사진 및 위치 단서를 확인하고, 하당·평화광장 주변 이동 안내와 지역 지도를 함께 살펴보세요.'
+ }
+};
 for(const r of Object.values(regions)){
  const items=forBoard(r.board),file=`page/${r.board}/index.html`;
  const old=nov7.regions[r.board];
@@ -149,7 +166,8 @@ for(const r of Object.values(regions)){
  if(restoredHero===old.hero)throw Error('Historical region fold missing: '+r.board);
  let s=read(file);
  s=block(s,'HERO',restoredHero);s=block(s,'VENUE_CARDS',cards(r,items));s=block(s,'REGION_GUIDE',guide(r));s=block(s,'BUSINESS_INFO',businessInfo(r,items));
- s=head(s,{title:old.title,description:old.description,url:regionUrl(r.board),image:items[0]?.image,schema:schemaFor({...r,h1:old.h1,intro:old.description},items)});
+ const searchMeta=regionalSearchExperiment[r.board]||old;
+ s=head(s,{title:searchMeta.title,description:searchMeta.description,url:regionUrl(r.board),image:items[0]?.image,schema:schemaFor({...r,h1:old.h1,intro:searchMeta.description},items)});
  // Every regional page uses the shared V18 layout, including empty regions.
  // Keep this in the generator so a clean Netlify build cannot omit the stylesheet.
  if(!s.includes('ab09-v18-comprehensive.css'))s=s.replace('</head>','<link rel="stylesheet" href="../../css/ab09-v18-comprehensive.css?v=20261112"/>\n</head>');
