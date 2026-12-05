@@ -126,7 +126,17 @@ function guide(r){
  // Keep the later, corrected location research and insert the historic parking
  // information without its outdated hard-coded list of venues and coordinates.
  const current=guides[r.board].replace('</section>',()=>old.parking_evidence+'</section>');
- return old.guide.replace('<!--CURRENT_REGION_RESEARCH-->',current);
+ let guideHtml=old.guide.replace('<!--CURRENT_REGION_RESEARCH-->',current);
+ // Reconcile legacy editorial copy with the current directory, not old venue assignments.
+ if(r.board==='karaoke2'){
+  guideHtml=guideHtml.replace(/<nav\b[\s\S]*?<\/nav>/,`<nav aria-label="광천동·서구권 위치 정보" class="ab09-region-intent"><h2>광천동·서구권 방문 정보</h2><div class="ab09-region-intent__links"><a href="#spots">서구권 등록 업소</a><a href="/map/karaoke2/">광천동·화정동 지도</a><a href="/page/karaoke1/">치평동·상무지구 목록</a><a href="/bbs/135/">서구권 관련 기사</a></div></nav>`);
+  guideHtml=guideHtml.replace(/<h2>유스퀘어·광주신세계·금호월드에서 이어지는 광천동 저녁 동선<\/h2>[\s\S]*?(?=<\/div>\s*<\/details>)/,`<h2>광천동 노래방을 찾을 때 출발지와 방문 주소 구분하기</h2><p>유스퀘어·광주신세계·금호월드에서 출발하는 일행이라면 먼저 만날 장소를 정하세요. 이 사이트에 현재 서구권으로 등록된 상호는 <a href="#venue-wangga-joseon">왕가구조선</a>, <a href="#venue-someday">썸데이</a>, <a href="#venue-elite">엘리트</a>입니다. 왕가구조선은 화정동으로 등록되어 있으며 나머지 두 곳은 서구 단위의 위치 자료만 있습니다.</p><p>등록된 위치를 실제 지도와 비교하려면 <a href="/map/karaoke2/">광천동·서구권 지도</a>를 이용하세요. 치평동의 업소는 <a href="/page/karaoke1/">상무지구 노래방·가라오케 안내</a>에서 별도로 볼 수 있습니다. 터미널에서 가깝다는 표현만으로 실제 거리를 확정하지 않습니다.</p>`);
+ }
+ if(r.board==='karaoke4'){
+  guideHtml=guideHtml.replace(/<nav\b[\s\S]*?<\/nav>/,`<nav aria-label="용봉동·전대후문 위치 정보" class="ab09-region-intent"><h2>용봉동·전대후문 방문 정보</h2><div class="ab09-region-intent__links"><a href="#spots">용봉동 등록 업소</a><a href="/map/karaoke4/">전철우사거리·저불로 지도</a><a href="/bbs/358/">전대후문 모임 장소 가이드</a><a href="/bbs/060/">용봉동 노래방 검색 안내</a></div></nav>`);
+  guideHtml=guideHtml.replace(/<h2>전남대 정문·후문과 전철우사거리 사이, 용봉동의 모임 지도<\/h2>[\s\S]*?(?=<\/div>\s*<\/details>)/,`<h2>전대후문·용봉동 노래방 위치를 비교하는 방법</h2><p>전남대학교 후문에서 출발하는 일행과 전철우사거리에서 만나는 일행은 도착할 주소를 먼저 공유하세요. <a href="#venue-padam-padam">빠담빠담</a>은 용봉동 1365-4, <a href="#venue-top">top탑</a>은 저불로 55로 등록되어 있으며 <a href="#venue-orange">오렌지</a>는 용봉동이라는 위치 단서가 있습니다.</p><p>등록 주소와 좌표가 충돌한 경우 지도 핀을 사용하지 않습니다. <a href="/map/karaoke4/">용봉동 지도</a>에서 확인 가능한 위치를 살펴보고, 광주역·중흥로·경양로 쪽을 찾는 경우 <a href="/page/karaoke3/">신안동·유동 업소 안내</a>를 이용하세요.</p>`);
+ }
+ return guideHtml;
 }
 
 // Static HTML and browser data are generated together. A deployment cannot
@@ -144,6 +154,14 @@ for(const board of ['index',...Object.keys(regions),'room']){
 // found in the returned first-page organic results for their core local queries.
 // Keep the historical snapshot, visible page layout, and all existing functions intact.
 const regionalSearchExperiment = {
+ karaoke2: {
+  title: '광주 광천동 노래방·가라오케 | 유스퀘어·화정동 지역 안내',
+  description: '광주 유스퀘어와 신세계 주변에서 출발한다면 서구권 등록 업소 왕가구조선·썸데이·엘리트의 위치와 사진을 비교할 수 있습니다. 화정동과 광천동은 구분해 안내합니다.'
+ },
+ karaoke4: {
+  title: '광주 용봉동 노래방·가라오케 | 전대후문·저불로 업소 지도',
+  description: '전남대 후문과 전철우사거리 일대에서 용봉동 노래방을 찾는 분들을 위한 등록 업소 안내. 빠담빠담·top탑·오렌지의 주소 및 위치 단서, 사진, 지역 지도를 확인하세요.'
+ },
  karaoke3: {
   title: '광주 신안동 노래방·가라오케 | 광주역·유동 업소 지도 | 광주버블여지도',
   description: '광주 북구 신안동과 유동의 등록 노래방·노래홀을 찾아보세요. 중흥로·경양로 등 주소 정보, 업소 사진과 지도, 현재 위치 기준 가까운 업소 전화 연결을 한곳에서 확인할 수 있습니다.'
@@ -159,6 +177,8 @@ const regionalSearchExperiment = {
 };
 // Replace only the existing visible teaser, not the layout or controls.
 const regionalSearchTeasers = {
+  "karaoke2": '유스퀘어·광주신세계에서 저녁 약속 장소를 찾는다면 광천동 출발지와 실제 방문할 서구권 주소를 구분하세요. 왕가구조선은 화정동, 썸데이와 엘리트는 서구권으로 등록되어 있습니다. <a href="#spots">등록 업소 3곳</a>과 <a href="/map/karaoke2/">서구권 지도</a>를 비교하고, 치평동은 <a href="/page/karaoke1/">상무지구 목록</a>에서 살펴보세요.',
+  "karaoke4": '전대후문에서 모인 일행이 용봉동 노래방을 찾을 때는 저불로와 전철우사거리 방향을 구분하면 좋습니다. 빠담빠담은 용봉동 1365-4, top탑은 저불로 55로 등록되어 있으며 오렌지는 용봉동 단위의 위치 안내가 있습니다. <a href="#spots">등록 업소 3곳</a>과 <a href="/map/karaoke4/">용봉동 지도</a>에서 각각의 위치 정보를 확인하세요.',
   "karaoke3": "광주역에서 신안동·유동 노래방을 찾는다면, 중흥로의 심쿵노래홀·고양이노래홀과 경양로의 여우노래홀 등 등록 상호와 건물 주소부터 비교해 보세요. <a href=\"#spots\">등록 업소 목록</a>에서 사진을, <a href=\"/map/karaoke3/\">신안동·유동 지도</a>에서 지도 위치를 확인할 수 있습니다. 주소와 좌표가 일치하지 않는 업소는 지도 핀을 제공하지 않습니다.",
   "karaoke5": "첨단지구에서 모임 장소를 찾고 있나요? 첨단중앙로152번길에 등록된 첨단아이와 엠파이어호텔 부근으로 안내된 그래음악홀은 위치 정보의 구체성이 다릅니다. <a href=\"#spots\">첨단지구 등록 업소</a>의 사진과 상세 안내를 비교하고, <a href=\"/map/karaoke5/\">쌍암동·첨단 지도</a>에서 위치 정보를 확인하세요.",
   "karaoke6": "목포 하당에서 노래방을 찾는 경우와 무안 남악에서 가요주점을 찾는 경우는 목적지가 다릅니다. 현재 등록된 파트너는 방일해장국 부근, 오라클가요주점은 남악이라는 위치 단서가 있습니다. <a href=\"#spots\">두 업소의 사진과 상세 안내</a> 및 <a href=\"/map/karaoke6/\">목포·남악 지도</a>를 먼저 살펴보세요. 정확한 입점 주소는 별도 확인이 필요합니다."
@@ -266,6 +286,13 @@ for(const [id,entry] of Object.entries(taxonomy.articles)){
  const picks=[...new Map([...desired,...items].map(v=>[v.slug,v])).values()].slice(0,3);
  const list=`<ul class="bbs-venue-evidence">${picks.map(v=>`<li><strong>${esc(v.name)}</strong> — 위치 안내: ${esc(location(v))}${operatingLabel(v)?'. 기재 시간: '+esc(operatingLabel(v)):''}. <a href="${route(v)}">업소 위치 확인</a></li>`).join('')}</ul>`;
  s=s.replace(/<ul class="bbs-venue-evidence">[\s\S]*?<\/ul>/,list);
+ // Relevant editorial-to-directory links: a visible route beyond the shared menu.
+ const articleRegionLabels={karaoke2:'광천동·서구권 업소 목록',karaoke3:'신안동·유동 업소 목록',karaoke4:'용봉동 업소 목록',karaoke5:'첨단지구 업소 목록',karaoke6:'목포·남악 업소 목록'};
+ const regionLabel=articleRegionLabels[r.board];
+ if(regionLabel&&s.includes('<ul class="bbs-venue-evidence">')){
+  s=s.replace(/<p class="ab09-article-region-route">[\s\S]*?<\/p>\s*/g,'');
+  s=s.replace(list,()=>list+`<p class="ab09-article-region-route"><a href="/page/${r.board}/#spots">${regionLabel}</a> · <a href="/map/${r.board}/">${esc(r.label)} 지도</a></p>`);
+ }
  const corrections=[
   ['용봉동 목록에도 신안동·유동 주소가 표시된 매장이 있어 실제 모임 장소에서의 이동 경로를 확인해야 합니다.','용봉동 목록과 신안동·유동 목록을 구분했으므로 실제 모임 장소에 맞는 지역을 선택하세요.'],
   ['용봉동에서 전남대 후문 일대를 기준으로 찾더라도 등록 위치에 신안동이 포함될 수 있어 상호와 주소를 같이 읽어야 합니다.','전남대 후문에서 출발한다면 용봉동 업소와 신안동·유동 업소를 구분하고 상호와 주소를 같이 읽어야 합니다.'],
