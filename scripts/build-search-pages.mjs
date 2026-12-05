@@ -106,8 +106,78 @@ function phoneLink(v) {
  const label = sharedPhoneNumbers.has(number) ? '공통 문의전화' : '업소 문의전화';
  return `<a class="venue-call-link" href="tel:${number}" aria-label="${esc(v.name)} ${label}">${label}</a>`;
 }
+// Per-venue alternative text: reflect the registered name, area and only supported business terms.
+// The same image has consistent alternative text in both regional listings and the homepage.
+const venueImageAltBySlug = {
+ "7seven": "광주 상무지구 7seven 등록 이미지",
+ "puppy": "상무지구노래홀 강아지노래홀 등록 이미지",
+ "gisaeng": "광주 상무지구 기생 등록 이미지",
+ "running-rabbit": "광주 상무지구 달리는토끼 등록 이미지",
+ "russian-public": "상무지구퍼블릭 러시아퍼블릭 등록 이미지",
+ "royal": "광주 상무지구 로얄 등록 이미지",
+ "roel-vip": "광주 상무지구 로엘vip 등록 이미지",
+ "rolex": "광주 상무지구 롤렉스 등록 이미지",
+ "ruby-room-cafe": "상무지구룸카페 루비룸카페 등록 이미지",
+ "room-flower-deer": "광주 상무지구 룸꽃사슴 등록 이미지",
+ "room-my-my": "광주 상무지구 룸마이마이 등록 이미지",
+ "room-beauty": "광주 상무지구 룸미인 등록 이미지",
+ "flex-membership": "광주 상무지구 플렉스멤버쉽 등록 이미지",
+ "3no": "광주 상무지구 3no 등록 이미지",
+ "gaeingi": "광주 상무지구 개인기 등록 이미지",
+ "goguryeo": "광주 상무지구 고구려 등록 이미지",
+ "goodshot-business-room": "상무지구 굿샷비즈니스룸 등록 이미지",
+ "playground": "광주 상무지구 놀이터 등록 이미지",
+ "multinational-pool-salon": "상무지구가라오케 다국적-가라오케 등록 이미지",
+ "running-puppy": "광주 상무지구 달리는강아지 등록 이미지",
+ "baseball": "광주 상무지구 야구장 등록 이미지",
+ "you-and-me": "광주 상무지구 유앤미 등록 이미지",
+ "chocolate": "광주 상무지구 초콜렛 등록 이미지",
+ "art-gallery": "광주 상무지구 미술관 등록 이미지",
+ "salute": "광주 상무지구 샬루트 등록 이미지",
+ "simple-public": "상무지구퍼블릭 심플퍼블릭 등록 이미지",
+ "wangga-joseon": "광주 서구 화정동 왕가구조선 등록 이미지",
+ "youtube": "상무지구가라오케 유튜브가라오케 등록 이미지",
+ "secret-place": "광주 상무지구 은밀한그곳 등록 이미지",
+ "chair-king": "광주 상무지구 의자왕 등록 이미지",
+ "jottang": "광주 상무지구 조땅 등록 이미지",
+ "tiffany": "광주 상무지구 티파니 등록 이미지",
+ "face": "광주 상무지구 페이스 등록 이미지",
+ "fix": "광주 상무지구 픽스 등록 이미지",
+ "homerun": "광주 상무지구 홈런 등록 이미지",
+ "garaoke-sangmu": "상무지구노래방·가라오케상무지구노래방 등록 이미지",
+ "someday": "광주 서구 썸데이 업소 등록 이미지",
+ "elite": "광주 서구 엘리트 업소 등록 이미지",
+ "padam-padam": "광주 용봉동 빠담빠담 등록 이미지",
+ "heart-songhall": "신안동노래홀 안내 - 심쿵노래홀 중흥로 등록 이미지",
+ "fox-songhall": "유동노래홀 여우노래홀 등록 이미지",
+ "ilbeon-songhall": "신안동노래홀 일번노래홀 등록 이미지",
+ "first": "유동노래홀 첫번째 등록 이미지",
+ "kungkungtta-songhall": "신안동노래홀 쿵쿵따노래홀 등록 이미지",
+ "queen": "유동노래홀 퀸 등록 이미지",
+ "taehoo-songhall": "신안동노래홀 태후노래홀 등록 이미지",
+ "hong-songhall": "유동노래홀 홍노래홀 등록 이미지",
+ "top": "용봉동 저불로 top탑 등록 이미지",
+ "cat-songhall": "광주 북구 중흥로 고양이노래홀 등록 이미지",
+ "numberone-songhall": "광주 북구 무등로 넘버원노래홀 등록 이미지",
+ "sweet-karaoke": "신안동노래방 달콤노래방 등록 이미지",
+ "luxury-songhall": "신안동노래홀 명품노래홀 등록 이미지",
+ "hundred-percent-songhall": "신안동노래홀 백프로노래홀 등록 이미지",
+ "boss": "광주 북구 유동 보스 등록 이미지",
+ "bingo-songhall": "신안동노래홀 빙고노래홀 등록 이미지",
+ "orange": "광주 용봉동 오렌지 등록 이미지",
+ "K-1": "첨단지구 쌍암동 K-1 등록 이미지",
+ "geurae-music-hall": "첨단지구음악홀 그래음악홀 등록 이미지",
+ "white-house": "첨단지구 쌍암동 백악관 등록 이미지",
+ "zzang-songhall": "첨단지구노래홀 짱노래홀 등록 이미지",
+ "cheomdan-i": "첨단중앙로 첨단아이 등록 이미지",
+ "king-songhall": "쌍암동노래홀 킹노래홀 등록 이미지",
+ "yeodaesaeng": "첨단지구 여대생 등록 이미지",
+ "partner": "목포·남악 업소 안내 파트너 등록 이미지",
+ "oracle-karaoke-pub": "남악가요주점 오라클가요주점 등록 이미지"
+};
+if(venues.some(v=>!venueImageAltBySlug[v.slug])||Object.keys(venueImageAltBySlug).length!==venues.length||new Set(Object.values(venueImageAltBySlug)).size!==venues.length)throw Error('Venue image ALT coverage or uniqueness mismatch');
 function thumb(v,prefix='../../'){
- return `<ul><li class="venue-list-a11y-item"><h3><a href="${route(v)}">${esc(v.name)}</a></h3><a class="place-thumb-link" aria-label="${esc(v.name)} 지도에서 위치 보기" href="${route(v)}"><img class="place-list-thumb" src="${prefix+v.image.replace(/^\//,'')}" alt="${esc(v.name)} 등록 이미지" loading="lazy" decoding="async" width="960" height="640"></a>${phoneLink(v)}</li></ul>`;
+ return `<ul><li class="venue-list-a11y-item"><h3><a href="${route(v)}">${esc(v.name)}</a></h3><a class="place-thumb-link" aria-label="${esc(v.name)} 지도에서 위치 보기" href="${route(v)}"><img class="place-list-thumb" src="${prefix+v.image.replace(/^\//,'')}" alt="${esc(venueImageAltBySlug[v.slug])}" loading="lazy" decoding="async" width="960" height="640"></a>${phoneLink(v)}</li></ul>`;
 }
 const contact=`<article id="affiliate-contact" class="ab09-partner-card" aria-label="무료제휴 문의"><div class="ab09-partner-card__media"><img src="/img/favicon/apple-touch-icon.png" alt="광주버블여지도" loading="lazy" width="128" height="128"><span class="ab09-partner-card__brand">광주버블여지도</span></div><details><summary><strong>무료제휴 문의</strong><span class="ab09-partner-card__button">상세보기</span></summary><div class="ab09-partner-card__links"><a href="mailto:groogaolove@gmail.com">이메일 · groogaolove@gmail.com</a><a href="https://t.me/medic0111" target="_blank" rel="noopener noreferrer">텔레그램 · @medic0111</a></div></details></article>`;
 function cards(r,items){
@@ -206,7 +276,7 @@ for(const r of Object.values(regions)){
 let home=read('index.html');
 home=block(home,'HERO',nov7.home.hero);
 function homeSpotlight(v,index,total){
- return `<a class="ab09-spotlight" href="${route(v)}" aria-label="${esc(v.name)} 지도 위치 보기"><span class="ab09-spotlight__media"><img src="${esc(v.image)}" alt="${esc(v.name)} 등록 이미지" loading="lazy" decoding="async"></span><span class="ab09-spotlight__veil" aria-hidden="true"></span><span class="ab09-spotlight__content"><span class="ab09-spotlight__eyebrow">VENUE <b>${String(index+1).padStart(2,'0')} / ${String(total).padStart(2,'0')}</b></span><strong class="ab09-spotlight__name">${esc(v.name)}</strong><span class="ab09-spotlight__cta">지도에서 보기 <span aria-hidden="true">↗</span></span></span></a>`;
+ return `<a class="ab09-spotlight" href="${route(v)}" aria-label="${esc(v.name)} 지도 위치 보기"><span class="ab09-spotlight__media"><img src="${esc(v.image)}" alt="${esc(venueImageAltBySlug[v.slug])}" loading="lazy" decoding="async"></span><span class="ab09-spotlight__veil" aria-hidden="true"></span><span class="ab09-spotlight__content"><span class="ab09-spotlight__eyebrow">VENUE <b>${String(index+1).padStart(2,'0')} / ${String(total).padStart(2,'0')}</b></span><strong class="ab09-spotlight__name">${esc(v.name)}</strong><span class="ab09-spotlight__cta">지도에서 보기 <span aria-hidden="true">↗</span></span></span></a>`;
 }
 const homeCards=Object.values(regions).map(r=>{
  const rows=forBoard(r.board);
