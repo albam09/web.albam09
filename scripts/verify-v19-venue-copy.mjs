@@ -18,6 +18,7 @@ for(let i=1;i<=8;i++){
  assert(!html.includes('이 번지에 해당 업소가 실제로 입점했는지는 확인되지 않았습니다'),'Old generic disclaimer appears: '+file);
  assert(!html.includes('등록 연락처'),'Redundant phone label appears: '+file);
  assert(!html.includes('class="directory-phone"'),'Phone repeated inside directory intro: '+file);
+ assert(!html.includes('venue-call-link')&&!html.includes('공통 문의전화')&&!html.includes('업소 문의전화'),'Redundant venue-card phone links are prohibited: '+file);
  assert(!html.includes('directory-location-kind'),'Legacy generic context appears: '+file);
  const inBoard=venues.filter(v=>v.board===`karaoke${i}`);
  const cards=(html.match(/class="business-desc-card"/g)||[]).length;
