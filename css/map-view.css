@@ -110,3 +110,10 @@ body:has(#app){margin:0!important;width:100%!important;height:100%!important;min
  .map-pin-label{font-size:11px;padding:4px 6px}
 }
 @media(max-height:500px) and (max-width:820px){#bar{min-height:0}#panel{max-height:120px}#popup .pop-image{width:40px;height:48px}}
+
+/* Keep zoom controls accessible above the open venue card on narrow maps. */
+@media(max-width:820px){
+ #popup .pop-actions .pop-link{padding-inline:7px}
+ #main:has(#popup:not([hidden])) #zoom{top:10px;bottom:auto}
+ #main:has(#popup:not([hidden])) #scale{top:10px;bottom:auto;left:10px;right:auto}
+}

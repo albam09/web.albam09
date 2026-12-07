@@ -19,7 +19,14 @@
  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const safeUrl=(v,fallback='#')=>{try{const u=new URL(v,location.href);return /^https?:$/.test(u.protocol)||u.protocol==='file:'?u.href:fallback;}catch{return fallback;}};
  const currentBoard=()=>((location.pathname.match(/\/map\/(karaoke[1-8]|room)(?:\/|$)/)||[])[1]||null);
- const filtered=()=>D.filter(rows,visible,search.value);
+ const filtered=()=>{
+  const local=D.filter(rows,visible,search.value);
+  if(!search.value.trim()||visible===null)return local;
+  const all=D.filter(rows,null,search.value),q=D.normalize(search.value);
+  return !local.length||all.some(p=>D.normalize(p.name)===q&&!visible.has(p.slug))?all:local;
+ };
+ let searchTimer=0,follow=false,keepFocus=false;
+ const stopFollowing=()=>{follow=false;};
  const preloaded=Object.fromEntries(rows.filter(p=>p.pinAddress&&D.hasPoint(p)).map(p=>[pointKey(p),p.pinAddress]));
  const addresses=window.ALBAM09_MAP_ADDRESS?.createClient({key:window.ALBAM09_MAP_PROVIDER?.kakaoJavascriptKey||'',platform:window,preloaded});
  const Geo=window.ALBAM09_MAP_LOCATION;
@@ -42,8 +49,8 @@
  toggle.onclick=()=>setCollapsed(!panel.classList.contains('is-collapsed'));setCollapsed(false);
  function setLabel(value,description){title.firstChild.textContent=value;note.textContent=description;}
  function updateQuery(values,path){try{const url=new URL(location.href);if(path)url.pathname=path;for(const [k,v] of Object.entries(values)){if(v===null)url.searchParams.delete(k);else url.searchParams.set(k,v);}history.replaceState(null,'',url.pathname+url.search+url.hash);}catch{}}
- function usable(){const r=main.getBoundingClientRect(),p=panel.getBoundingClientRect();return {left:mobile.matches?10:Math.min(p.width+28,r.width*.48),top:12,right:r.width-12,bottom:r.height-(mobile.matches?p.height+20:26)};}
- function closePopup(){selected=null;popup.hidden=true;popup.style.display='none';popupRows=[];updateQuery({venue:null});renderMarkers();syncActive();}
+ function usable(){const r=main.getBoundingClientRect(),p=panel.getBoundingClientRect();return {left:mobile.matches?10:Math.min(p.width+28,r.width*.48),top:12,right:r.width-12,bottom:r.height-(mobile.matches?p.height+30:26)};}
+ function closePopup(){clearTimeout(searchTimer);selected=null;popup.hidden=true;popup.style.display='none';popupRows=[];updateQuery({venue:null});renderMarkers();syncActive();}
  function syncActive(){list.querySelectorAll('[data-venue]').forEach(el=>{const on=el.dataset.venue===selected?.slug;el.classList.toggle('active',on);el.setAttribute('aria-pressed',String(on));});}
  function renderList(){
   const items=filtered();count.textContent='('+items.length+')';list.replaceChildren();
@@ -59,7 +66,7 @@
  }
  function renderMarkers(){
   for(const marker of markerLayers)marker.remove();markerLayers=[];
-  const items=selected?rows:filtered(),groups=groupPoints(items);
+  const items=selected?(D.hasPoint(selected)?rows:[]):filtered(),groups=groupPoints(items);
   for(const group of groups){
    const p=group.rows[0],active=selected?.slug===p.slug,many=group.rows.length>1,label=many?p.name+' 외 '+(group.rows.length-1)+'곳':p.name;
    const icon=L.divIcon({className:'map-venue-icon'+(active?' is-selected':'')+(many?' is-group':''),iconSize:[44,44],iconAnchor:[22,41],html:`<span class="map-pin-label">${esc(label)}</span><span class="map-pin-shape">${many?`<b>${group.rows.length}</b>`:'<i></i>'}</span>`});
@@ -75,7 +82,9 @@
  }
  function requestMarkers(){if(markerFrame)return;markerFrame=requestAnimationFrame(()=>{markerFrame=0;renderMarkers();});}
  function positionPopup(){
-  if(popup.hidden)return;const u=usable(),w=main.clientWidth,h=main.clientHeight;
+  if(popup.hidden)return;
+  if(selected&&popupKind==='venue'){venueLayout();return;}
+  const u=usable(),w=main.clientWidth,h=main.clientHeight;
   const minLeft=mobile.matches?8:Math.min(u.left,w-260);
   popup.style.maxHeight=Math.max(90,u.bottom-u.top)+'px';
   const point=selected&&D.hasPoint(selected)?map.latLngToContainerPoint([selected.lat,selected.lng]):L.point((u.left+u.right)/2,(u.top+u.bottom)/2);
@@ -83,6 +92,29 @@
   const left=Math.max(8,Math.min(maxLeft,Math.max(minLeft,point.x+18)));
   const top=Math.max(8,Math.min(maxTop,point.y-popup.offsetHeight-26));
   popup.style.left=left+'px';popup.style.top=top+'px';
+ }
+ // Reserve space for the card before projecting the selected pin. The
+ // marker anchor is its tip, about 38px below the label/pin visual center.
+ function venueLayout(){
+  const u=usable(),width=u.right-u.left,height=Math.max(1,u.bottom-u.top);
+  const side=width>=popup.offsetWidth+350;
+  const cardHeight=side?height:Math.max(80,Math.floor(height*.46));
+  popup.style.maxHeight=cardHeight+'px';
+  popup.style.left=Math.round(side?u.right-popup.offsetWidth:(u.left+u.right-popup.offsetWidth)/2)+'px';
+  popup.style.top=Math.round(side?u.top:u.bottom-popup.offsetHeight)+'px';
+  const right=side?u.right-popup.offsetWidth-12:u.right;
+  const bottom=side?u.bottom:u.bottom-cardHeight-8;
+  return L.point((u.left+right)/2,Math.min(bottom-5,(u.top+bottom)/2+38));
+ }
+ function centerVenue(){
+  if(!selected||popup.hidden||!keepFocus)return;
+  const target=venueLayout(),hasPin=D.hasPoint(selected);
+  const chip=hasPin?null:[...document.querySelectorAll('#quick .chip')].find(el=>D.boards[el.textContent.trim()]===selected.board);
+  const point=hasPin?selected:chip?{lat:Number(chip.dataset.lat),lng:Number(chip.dataset.lng)}:null;
+  if(!D.hasPoint(point))return;
+  const zoom=hasPin?Math.max(18,map.getZoom()):14;
+  const center=map.project([point.lat,point.lng],zoom).add(map.getSize().divideBy(2)).subtract(target);
+  map.setView(map.unproject(center,zoom),zoom,{animate:false});
  }
  function showGroup(){
   popup.hidden=false;popup.style.display='block';popup.setAttribute('role','dialog');popup.setAttribute('aria-label','같은 위치의 업소 선택');
@@ -93,7 +125,7 @@
   const lookup=D.lookup(p),digits=String(p.phone||'').replace(/\D/g,'');
   const same=rows.filter(x=>x.slug!==p.slug&&D.hasPoint(x)&&D.hasPoint(p)&&D.distance(x,p)<2);
   popupKind='venue';popup.hidden=false;popup.style.display='block';popup.setAttribute('role','dialog');popup.setAttribute('aria-label',p.name+' 업소 정보');
-  popup.innerHTML=`<button class="map-popup-close" type="button" aria-label="정보창 닫기">×</button><div class="pop-top"><img class="pop-image" src="${esc(safeUrl(p.image))}" alt="${esc([p.area&&!String(p.name).includes(p.area)?p.area:"",p.name,p.imageKind==="illustration"?"AI 제작 예시 이미지 (실제 업소 사진 아님)":"등록 이미지"].filter(Boolean).join(" "))}"><div><h2 class="pop-title">${esc(p.name)}</h2><div class="pop-sub">${esc(p.area)}</div>${p.imageKind==="illustration"?'<small class="venue-image-disclosure">AI 제작 예시 이미지 (실제 업소 사진 아님)</small>':""}</div></div><div class="pop-sub pop-address">등록 정보 · ${esc(p.address)}</div>${D.hasPoint(p)?'<div class="pop-pin-address" aria-live="polite"></div>':'<p class="pop-sub">등록 좌표가 없습니다.</p>'}<div class="pop-actions">${lookup.url?`<a class="pop-link" href="${esc(lookup.url)}" target="_blank" rel="noopener noreferrer">${esc(lookup.label)}</a>`:''}<button class="pop-link pop-copy-address" type="button" hidden>주소 복사</button>${digits?`<a class="pop-link pop-phone" href="tel:${digits}">전화 ${esc(D.formatPhone(p.phone))}</a>`:''}${p.detailPending?'<span class="pop-link" aria-disabled="true">상세페이지 준비 중</span>':`<a class="pop-link" href="${esc(safeUrl(p.url))}" rel="nofollow noopener">상세보기</a>`}</div>${same.length?'<details class="map-same-location"><summary>같은 등록 위치의 다른 업소</summary>'+same.map(x=>`<button type="button" data-group-venue="${esc(x.slug)}">${esc(x.name)}</button>`).join('')+'</details>':''}`;
+  popup.innerHTML=`<button class="map-popup-close" type="button" aria-label="정보창 닫기">×</button><div class="pop-top"><img class="pop-image" src="${esc(safeUrl(p.image))}" alt="${esc([p.area&&!String(p.name).includes(p.area)?p.area:"",p.name,p.imageKind==="illustration"?"AI 제작 예시 이미지 (실제 업소 사진 아님)":"등록 이미지"].filter(Boolean).join(" "))}"><div><h2 class="pop-title">${esc(p.name)}</h2><div class="pop-sub">${esc(p.area)}</div>${p.imageKind==="illustration"?'<small class="venue-image-disclosure">AI 제작 예시 이미지 (실제 업소 사진 아님)</small>':""}</div></div><div class="pop-sub pop-address">${p.pinKind==='building-address-reference'?'등록 건물 기준':'등록 정보'} · ${esc(p.address)}</div>${p.pinKind==='building-address-reference'&&!p.pinAddress?'':D.hasPoint(p)?'<div class="pop-pin-address" aria-live="polite"></div>':'<p class="pop-sub">정확한 위치를 확인하지 못해 지역 지도만 표시합니다. 길 안내에서 업소를 검색해 주세요.</p>'}<div class="pop-actions">${lookup.url?`<a class="pop-link" href="${esc(lookup.url)}" target="_blank" rel="noopener noreferrer">${esc(lookup.label)}</a>`:''}<button class="pop-link pop-copy-address" type="button" hidden>주소 복사</button>${digits?`<a class="pop-link pop-phone" href="tel:${digits}">전화 ${esc(D.formatPhone(p.phone))}</a>`:''}${p.detailPending?'<span class="pop-link" aria-disabled="true">상세페이지 준비 중</span>':`<a class="pop-link" href="${esc(safeUrl(p.url))}" rel="nofollow noopener">상세보기</a>`}</div>${same.length?'<details class="map-same-location"><summary>같은 등록 위치의 다른 업소</summary>'+same.map(x=>`<button type="button" data-group-venue="${esc(x.slug)}">${esc(x.name)}</button>`).join('')+'</details>':''}`;
   popup.querySelector('.map-popup-close').onclick=closePopup;popup.querySelectorAll('[data-group-venue]').forEach(b=>b.onclick=()=>select(bySlug.get(b.dataset.groupVenue),true));
   popup.querySelectorAll('img').forEach(img=>img.addEventListener('load',positionPopup,{once:true}));positionPopup();
   resolvePinAddress(p);
@@ -118,39 +150,55 @@
  }
  function fit(items,maxZoom=16){const points=items.filter(D.hasPoint);if(!points.length)return;const u=usable();map.stop();map.fitBounds(L.latLngBounds(points.map(p=>[p.lat,p.lng])),{paddingTopLeft:[u.left,u.top+32],paddingBottomRight:[main.clientWidth-u.right,main.clientHeight-u.bottom],maxZoom,animate:false});}
  function select(p,focus){
-  if(!p)return;map.stop();selected=p;
-  if(visible!==null&&!visible.has(p.slug)){visible=new Set(rows.filter(x=>x.board===p.board).map(x=>x.slug));setLabel(p.area+' 지도 · 업소 ',p.area+' 업소 목록입니다.');search.value='';}
+  if(!p)return;clearTimeout(searchTimer);stopFollowing();map.stop();selected=p;keepFocus=!!focus;
+  if(visible!==null&&!visible.has(p.slug)){visible=new Set(rows.filter(x=>x.board===p.board).map(x=>x.slug));setLabel(p.area+' 지도 · 업소 ',p.area+' 업소 목록입니다.');}
   if(mobile.matches)setCollapsed(true);
   renderList();renderMarkers();
-  if(focus&&D.hasPoint(p)){map.setView([p.lat,p.lng],Math.max(18,map.getZoom()),{animate:false});const u=usable();map.panBy([main.clientWidth/2-(u.left+u.right)/2,main.clientHeight/2-(u.top+u.bottom)/2],{animate:false});}
-  showPopup(p);syncActive();
+  showPopup(p);popup.scrollTop=0;centerVenue();syncActive();
+  const active=list.querySelector('.active');
+  if(active&&!mobile.matches)list.scrollTop=active.offsetTop-list.offsetTop-list.clientHeight/2+active.offsetHeight/2;
   updateQuery({venue:p.slug,area:null,scope:null},'/map/'+p.board+'/');
   const canonical=document.querySelector('link[rel="canonical"]');if(canonical)canonical.href='https://albam09.com/map/'+p.board+'/';
   document.title=p.name+' 위치 지도 | 광주버블여지도';
  }
  function markChip(chip){document.querySelectorAll('#quick .chip').forEach(b=>{const on=b===chip;b.classList.toggle('selected-area',on);b.setAttribute('aria-pressed',String(on));});}
- function showArea(chip){
+ function showArea(chip){clearTimeout(searchTimer);
   selected=null;popup.hidden=true;popup.style.display='none';search.value='';const label=chip.textContent.trim(),point={lat:Number(chip.dataset.lat),lng:Number(chip.dataset.lng)},items=D.region(rows,label,point);
   visible=new Set(items.map(p=>p.slug));markChip(chip);setCollapsed(false);setLabel(label+(D.boards[label]?' 등록 업소 ':' 인근 업소 '),items.length?label+'에서 찾는 업소 '+items.length+'곳입니다.':'현재 이 지역에 등록된 업소가 없습니다.');renderList();renderMarkers();
   if(items.some(D.hasPoint))fit(items);else if(D.hasPoint(point))map.setView([point.lat,point.lng],15,{animate:false});
   updateQuery({venue:null,area:label,scope:null});
  }
- function restore(all){
+ function restore(all){clearTimeout(searchTimer);
   selected=null;popup.hidden=true;popup.style.display='none';search.value='';const board=currentBoard();visible=all||!board?null:new Set(rows.filter(p=>p.board===board).map(p=>p.slug));
-  if(!all&&board==='room')visible=new Set(config.initialRegionSlugs||[]);
   markChip(null);setCollapsed(false);setLabel(all?'전체 지역 지도 · 업소 ':baseTitle,baseNote);renderList();renderMarkers();fit(filtered(),all?15:17);updateQuery({venue:null,area:null,scope:all?'all':null});
  }
  document.getElementById('plus').onclick=()=>{map.stop();map.zoomIn();};document.getElementById('minus').onclick=()=>{map.stop();map.zoomOut();};
  document.getElementById('allBtn').onclick=()=>restore(true);document.getElementById('sangmuBtn').onclick=()=>restore(false);
  document.querySelectorAll('#quick .chip').forEach(chip=>{chip.onclick=()=>showArea(chip);chip.setAttribute('aria-pressed','false');});
  search.setAttribute('aria-label','업소명·지역명·주소 검색');search.setAttribute('placeholder','업소명 · 지역명 · 주소 검색');
- let searchTimer=0;search.addEventListener('input',()=>{clearTimeout(searchTimer);searchTimer=setTimeout(()=>{selected=null;popup.hidden=true;popup.style.display='none';setCollapsed(false);renderList();renderMarkers();if(search.value.trim())fit(filtered(),17);updateQuery({venue:null});},120);});
- search.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();clearTimeout(searchTimer);selected=null;popup.hidden=true;popup.style.display='none';setCollapsed(false);renderList();renderMarkers();fit(filtered(),17);updateQuery({venue:null});search.blur();}});
+ function runSearch(submit){
+  clearTimeout(searchTimer);stopFollowing();
+  const q=D.normalize(search.value),items=filtered();
+  const exact=items.filter(p=>D.normalize(p.name)===q);
+  const match=exact.length===1?exact[0]:items.length===1?items[0]:null;
+  if(q&&match){select(match,true);if(submit)search.blur();return;}
+  selected=null;popup.hidden=true;popup.style.display='none';setCollapsed(false);
+  renderList();renderMarkers();fit(items,17);updateQuery({venue:null});
+  if(submit)search.blur();
+ }
+ search.addEventListener('input',e=>{
+  clearTimeout(searchTimer);
+  if(!e.isComposing)searchTimer=setTimeout(()=>runSearch(false),240);
+ });
+ search.addEventListener('compositionend',()=>{clearTimeout(searchTimer);searchTimer=setTimeout(()=>runSearch(false),240);});
+ search.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){e.preventDefault();runSearch(true);}});
+ map.on('dragstart',()=>{keepFocus=false;});
+ host.addEventListener('wheel',()=>{keepFocus=false;},{passive:true});
  map.on('move',positionPopup);map.on('moveend zoomend',()=>{document.getElementById('scale').textContent='확대 '+map.getZoom();requestMarkers();positionPopup();});
  map.on('click',()=>{if(!popup.hidden)closePopup();});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!popup.hidden)closePopup();});
- function scheduleResize(){if(resizeFrame)return;resizeFrame=requestAnimationFrame(()=>{resizeFrame=0;map.invalidateSize({pan:true,animate:false,debounceMoveend:true});positionPopup();requestMarkers();});}
- if('ResizeObserver' in window)new ResizeObserver(scheduleResize).observe(main);
+ function scheduleResize(){if(resizeFrame)return;resizeFrame=requestAnimationFrame(()=>{resizeFrame=0;map.invalidateSize({pan:true,animate:false,debounceMoveend:true});centerVenue();positionPopup();requestMarkers();});}
+ if('ResizeObserver' in window){const observer=new ResizeObserver(scheduleResize);observer.observe(main);observer.observe(panel);}
  window.addEventListener('resize',scheduleResize);window.visualViewport?.addEventListener('resize',scheduleResize);window.addEventListener('pageshow',scheduleResize);document.addEventListener('visibilitychange',()=>{if(!document.hidden)scheduleResize();});
  mobile.addEventListener('change',scheduleResize);
  popup.hidden=true;renderList();renderMarkers();fit(filtered(),visible===null?15:17);
@@ -164,7 +212,7 @@
   toolbar.innerHTML='<div class="map-personal-actions"><button type="button" id="map-locate">◎ 내 위치 확인</button><button type="button" id="map-heading">➤ 바라보는 방향</button><button type="button" id="map-location-stop" hidden>표시 끄기</button></div><p class="map-personal-status" aria-live="polite">위치와 방향은 버튼을 눌러 확인하세요.</p>';
   document.getElementById('quick').after(toolbar);
   const locateButton=toolbar.querySelector('#map-locate'),headingButton=toolbar.querySelector('#map-heading'),stopButton=toolbar.querySelector('#map-location-stop'),statusLine=toolbar.querySelector('.map-personal-status');
-  let userMarker=null,accuracyCircle=null,lastPosition=null,follow=false,currentHeading=null,locationMessage='',headingMessage='';
+  let userMarker=null,accuracyCircle=null,lastPosition=null,currentHeading=null,locationMessage='',headingMessage='';
   const updateStatus=()=>{statusLine.textContent=[locationMessage,headingMessage].filter(Boolean).join(' · ')||'위치와 방향은 버튼을 눌러 확인하세요.';};
   function renderHeading(value){
    currentHeading=value;const el=userMarker?.getElement();if(!el)return;
@@ -188,7 +236,7 @@
   locateButton.onclick=()=>{closePopup();if(mobile.matches)setCollapsed(true);follow=true;centerUser();stopButton.hidden=false;controller.locate();};
   headingButton.onclick=()=>{stopButton.hidden=false;controller.enableHeading();if(!lastPosition){closePopup();if(mobile.matches)setCollapsed(true);follow=true;controller.locate();}};
   stopButton.onclick=()=>{controller.stop();if(userMarker)userMarker.remove();if(accuracyCircle)accuracyCircle.remove();userMarker=null;accuracyCircle=null;lastPosition=null;follow=false;currentHeading=null;stopButton.hidden=true;locateButton.textContent='◎ 내 위치 확인';};
-  const stopFollowing=()=>{follow=false;};
+
   map.on('dragstart',stopFollowing);host.addEventListener('pointerdown',stopFollowing,{passive:true});host.addEventListener('wheel',stopFollowing,{passive:true});
   for(const el of [list,document.getElementById('quick'),document.getElementById('allBtn'),document.getElementById('sangmuBtn'),document.getElementById('plus'),document.getElementById('minus')])el.addEventListener('click',stopFollowing);
  }

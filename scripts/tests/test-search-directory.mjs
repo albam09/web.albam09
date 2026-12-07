@@ -61,11 +61,23 @@ for(const [board,count] of Object.entries(counts)){
   new vm.Script(body,{filename:`map/${board}/inline.js`});
  }
 }
+for(const v of directory.filter(v=>v.board==='room')){
+ assert.ok(read('page/room/index.html').includes('/map/room/?venue='+v.slug));
+ seen.add(v.slug);
+}
 assert.equal(seen.size,directory.length);
 assert.equal(directory.find(v=>v.slug==='boss').board,'karaoke3');
 assert.equal(directory.find(v=>v.slug==='padam-padam').board,'karaoke4');
-assert.equal(directory.filter(v=>v.coordinateStatus==='address-coordinate-conflict').length,8);
-assert.equal(directory.filter(v=>v.coordinateStatus==='building-address-reference').length,3,'Only independently geocoded buildings may be corrected');
+const mapRows=JSON.parse(read('map/room/index.html').match(/const places=(\[[\s\S]*?\]);/)[1]);
+for(const v of directory){
+ const mapped=mapRows.find(p=>p.slug===v.slug);
+ assert.ok(mapped,'Missing map entry '+v.slug);
+ assert.deepEqual([mapped.lat,mapped.lng],[v.lat,v.lng]);
+ if(v.coordinateStatus==='building-address-reference'){
+  assert.ok(Number.isFinite(v.lat)&&Number.isFinite(v.lng)&&v.buildingAddressCrosschecked);
+  assert.match(v.coordinateEvidenceUrl||v.addressEvidenceUrl,/^https:\/\//);
+ }
+}
 assert.ok(directory.filter(v=>v.coordinateStatus==='address-coordinate-conflict').every(v=>v.lat===null&&v.lng===null));
 const home=read('index.html');
 assert.match(home.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1],/상무지구/,'The restored November 7 home heading remains in place');
@@ -74,7 +86,7 @@ assert.doesNotMatch(home,/class="business-desc-card"/,'Do not repeat all regiona
 const nearest=read('js/nearest.js');
 const start=nearest.indexOf('function listPagePlaces('),end=nearest.indexOf('function renderDistanceResults(',start);
 const rows=vm.runInNewContext(nearest.slice(start,end)+';listPagePlaces("ALL");',{
- normalizeRegion:s=>s,
+ PAGE_REGION_MAP:{room:"룸소주방"},normalizeRegion:s=>s,
  getPlaces:()=>[{name:'null',lat:null,lng:null},{name:'empty',lat:'',lng:''},{name:'bad',lat:NaN,lng:126},{name:'valid',lat:35.1,lng:126.8}]
 });
 assert.equal(rows.length,1);assert.equal(rows[0].name,'valid');

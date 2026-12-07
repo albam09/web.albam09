@@ -283,6 +283,7 @@ for(const board of ['index',...Object.keys(regions),'room']){
  s=s.replace(/(<span id="count">)[\s\S]*?(<\/span>)/,'$1('+items.length+')$2');
  const fallback=items.map(v=>{const area=v.area+(pinFor(v)&&!/\d/.test(v.addressSearchText||v.address||'')?' · 지도 기준':'');return `<div class="place-item"><a class="place-name" href="/page/${v.board}/#venue-${esc(v.slug)}">${esc(v.name)}</a><div class="place-meta">${esc(area)}<br>${esc(displayAddress(v))}</div></div>`;}).join('')||'<p class="panel-note">현재 공개된 업소 정보가 없습니다.</p>';
  s=s.replace(/(<div\b[^>]*\bid="placeList"[^>]*>)[\s\S]*?(<\/div>\s*<\/aside>)/,`$1${fallback}$2`);
+ s=s.replace(/(js\/map-view\.js|css\/map-view\.css)(?:\?[^"']*)?/g,`$1?v=${release}`);
  const mapUrl='https://albam09.com/'+(board==='index'?'map/':`map/${board}/`);
  s=head(s,{title:label+' 업소 위치 지도 | 광주버블여지도',description:`${label} 업소 ${items.length}곳의 위치 단서와 지도. 업소명·주소로 찾아보고 해당 지역 안내와 비교하세요.`,url:mapUrl,schema:{'@context':'https://schema.org','@type':'CollectionPage',url:mapUrl,name:label+' 업소 위치 지도',isPartOf:{'@id':homeUrl+'#website'},mainEntity:{'@type':'ItemList',numberOfItems:items.length,itemListElement:items.map((v,i)=>({'@type':'ListItem',position:i+1,name:v.name,url:'https://albam09.com/page/'+v.board+'/#venue-'+v.slug}))}}});
  write(file,s);
