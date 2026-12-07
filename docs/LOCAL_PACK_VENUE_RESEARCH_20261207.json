@@ -9,8 +9,8 @@
     "Returned order is local pack display order, not an explicit provider rank.",
     "Do not infer missing third results or assign a business to a region just because it appeared for that query.",
     "Exclude exact existing businesses; similar names alone are not duplicates.",
-    "No individual business phone numbers collected. Any central site contact must be described as site contact, not official venue phone.",
-    "Coordinates, image rights or clearly marked illustrative images, region assignment, unique factual copy, and regression tests must be verified before production."
+    "Coordinates, image rights or clearly marked illustrative images, region assignment, unique factual copy, and regression tests must be verified before production.",
+    "New listings use the existing site-wide contact, explicitly labeled as site contact, not venue telephone."
   ],
   "queries": [
     {
@@ -120,7 +120,8 @@
         "publication": "excluded as alias",
         "existingSlug": "youtube",
         "evidenceUrl": "https://bizsurfing.com/p/969991/%EC%9C%A0%ED%8A%9C%EB%B8%8C-%EA%B0%80%EB%9D%BC%EC%98%A4%EC%BC%80",
-        "result": "same registered trading name and search address; no duplicate record created"
+        "result": "same registered trading name and search address; no duplicate record created",
+        "contactPolicy": "No individual venue telephone numbers; imported listings use the site-wide contact."
       }
     },
     {
@@ -143,11 +144,11 @@
         "imageKind": "illustration",
         "publication": "included in release source; production deployment must be verified",
         "checkedAt": "2026-12-08",
-        "phoneSource": "Google Maps public business listing",
         "imageResolution": "960x640",
         "coordinates": "unverified; null",
         "slug": "seven-coin-sangmu",
-        "secondaryDetailStatus": "not-published"
+        "secondaryDetailStatus": "not-published",
+        "contactPolicy": "No individual venue telephone numbers; imported listings use the site-wide contact."
       }
     },
     {
@@ -187,7 +188,7 @@
         "detailUrl": "/place/padam-sangmu/",
         "secondaryDetailStatus": "not-published",
         "imageResolution": "760x503-505",
-        "phone": null
+        "contactPolicy": "No individual venue telephone numbers; imported listings use the site-wide contact."
       }
     },
     {
@@ -221,7 +222,7 @@
         "secondaryDetailStatus": "not-published",
         "imageKind": "illustration",
         "imageResolution": "760x503-505",
-        "phone": null
+        "contactPolicy": "No individual venue telephone numbers; imported listings use the site-wide contact."
       }
     },
     {
@@ -246,10 +247,8 @@
         "address": "광주광역시 서구 시청로60번길 17-7, 4층",
         "lat": 35.1544905,
         "lng": 126.8535524,
-        "phone": "01050423116",
         "category": "노래방",
         "coordinateSource": "Google Business Profile via OpenSEO; published pin, not surveyed",
-        "phoneSource": "Google Business Profile public business contact",
         "googleMapsUrl": "https://www.google.com/maps?cid=11341140600492265302",
         "result": "exact profile matched; current operation not independently confirmed",
         "checkedAt": "2026-12-08",
@@ -259,7 +258,8 @@
         "detailUrl": "/place/vietnam-song-club-sangmu/",
         "secondaryDetailStatus": "not-published",
         "imageKind": "illustration",
-        "imageResolution": "760x503-505"
+        "imageResolution": "760x503-505",
+        "contactPolicy": "No individual venue telephone numbers; imported listings use the site-wide contact."
       }
     },
     {
@@ -287,7 +287,7 @@
         "secondaryDetailStatus": "not-published",
         "imageKind": "illustration",
         "imageResolution": "760x503-505",
-        "phone": null
+        "contactPolicy": "No individual venue telephone numbers; imported listings use the site-wide contact."
       }
     },
     {
@@ -305,7 +305,8 @@
         "mapPlaceId": "ChIJjbfrskSJcTURJoccpyTNG4M",
         "result": "exact map name found; precise district and address unavailable",
         "checkedAt": "2026-12-08",
-        "publication": "hold: Gwangju metropolitan city address not verified; search finds Gyeonggi Gwangju namesake"
+        "publication": "hold: Gwangju metropolitan city address not verified; search finds Gyeonggi Gwangju namesake",
+        "contactPolicy": "No individual venue telephone numbers; imported listings use the site-wide contact."
       }
     },
     {
@@ -323,8 +324,6 @@
         "board": "karaoke1",
         "address": "광주광역시 서구 치평동 1228-9, 4층",
         "mapPlaceId": "ChIJFQ-wNhSJcTURK6arXajIvk0",
-        "phone": "01036041470",
-        "phoneSource": "Google Maps business listing",
         "result": "exact map name and address; corrected region from 광천동 search",
         "publication": "included in release source; production deployment must be verified",
         "checkedAt": "2026-12-08",
@@ -334,7 +333,8 @@
         "detailUrl": "/place/global-karaoke-sangmu/",
         "secondaryDetailStatus": "not-published",
         "imageKind": "illustration",
-        "imageResolution": "760x503-505"
+        "imageResolution": "760x503-505",
+        "contactPolicy": "No individual venue telephone numbers; imported listings use the site-wide contact."
       }
     },
     {
@@ -362,7 +362,7 @@
         "secondaryDetailStatus": "not-published",
         "imageKind": "illustration",
         "imageResolution": "760x503-505",
-        "phone": null
+        "contactPolicy": "No individual venue telephone numbers; imported listings use the site-wide contact."
       }
     },
     {
@@ -383,7 +383,8 @@
         "evidenceUrl": "https://place.clariosync.com/region/%EC%A0%84%EB%82%A8%EA%B4%91%EC%A3%BC%ED%86%B5%ED%95%A9%ED%8A%B9%EB%B3%84%EC%8B%9C/%EC%84%9C%EA%B5%AC/%EA%B4%91%EC%B2%9C%EB%8F%99/%EB%85%B8%EB%9E%98%EB%B0%A9",
         "result": "secondary public-license directory reports closed; do not list as operating",
         "publication": "hold: public license directory reports closed",
-        "checkedAt": "2026-12-08"
+        "checkedAt": "2026-12-08",
+        "contactPolicy": "No individual venue telephone numbers; imported listings use the site-wide contact."
       }
     },
     {
@@ -402,7 +403,8 @@
         "evidenceUrl": "https://fst.purpleo.co.kr/view/11095",
         "result": "address matched; source listings disagree about floor; outside requested regions",
         "publication": "hold: Wunam-dong, outside requested region; no matching regional route",
-        "checkedAt": "2026-12-08"
+        "checkedAt": "2026-12-08",
+        "contactPolicy": "No individual venue telephone numbers; imported listings use the site-wide contact."
       }
     },
     {
@@ -439,10 +441,8 @@
         "address": "광주광역시 북구 중흥로 75",
         "lat": 35.1641382,
         "lng": 126.9026745,
-        "phone": "0625144226",
         "category": "주점",
         "coordinateSource": "Google Business Profile via OpenSEO; published pin, not surveyed",
-        "phoneSource": "Google Business Profile public business contact",
         "googleMapsUrl": "https://www.google.com/maps?cid=17663641200257394663",
         "result": "exact profile matched; current operation not independently confirmed",
         "checkedAt": "2026-12-08",
@@ -452,7 +452,8 @@
         "detailUrl": "/place/kingkong-song-pub/",
         "secondaryDetailStatus": "not-published",
         "imageKind": "illustration",
-        "imageResolution": "760x503-505"
+        "imageResolution": "760x503-505",
+        "contactPolicy": "No individual venue telephone numbers; imported listings use the site-wide contact."
       }
     },
     {
@@ -477,10 +478,8 @@
         "address": "광주광역시 북구 신안동 210-6",
         "lat": 35.1708902,
         "lng": 126.9045278,
-        "phone": "0625255090",
         "category": "노래방",
         "coordinateSource": "Google Business Profile via OpenSEO; published pin, not surveyed",
-        "phoneSource": "Google Business Profile public business contact",
         "googleMapsUrl": "https://www.google.com/maps?cid=531644883804081267",
         "result": "exact profile matched; current operation not independently confirmed",
         "checkedAt": "2026-12-08",
@@ -490,7 +489,8 @@
         "detailUrl": "/place/lotto-karaoke-sinan/",
         "secondaryDetailStatus": "not-published",
         "imageKind": "illustration",
-        "imageResolution": "760x503-505"
+        "imageResolution": "760x503-505",
+        "contactPolicy": "No individual venue telephone numbers; imported listings use the site-wide contact."
       }
     },
     {
@@ -507,7 +507,8 @@
       "verification": {
         "profileLookup": "exact name returned no profile; not proof of closure",
         "checkedAt": "2026-12-08",
-        "publication": "hold: conflicting address: historical license lists Jini at Jungheung-ro 77, Jiji at Jadongcha-ro 68; identity unresolved"
+        "publication": "hold: conflicting address: historical license lists Jini at Jungheung-ro 77, Jiji at Jadongcha-ro 68; identity unresolved",
+        "contactPolicy": "No individual venue telephone numbers; imported listings use the site-wide contact."
       }
     },
     {
@@ -526,10 +527,8 @@
         "address": "광주광역시 북구 용봉동 156-11",
         "lat": 35.1768479,
         "lng": 126.9142866,
-        "phone": "0622513275",
         "category": "노래방",
         "coordinateSource": "Google Business Profile via OpenSEO; published pin, not surveyed",
-        "phoneSource": "Google Business Profile public business contact",
         "googleMapsUrl": "https://www.google.com/maps?cid=9723174207737328579",
         "result": "exact profile matched; current operation not independently confirmed",
         "checkedAt": "2026-12-08",
@@ -539,7 +538,8 @@
         "detailUrl": "/place/jilleo-karaoke-yongbong/",
         "secondaryDetailStatus": "not-published",
         "imageKind": "illustration",
-        "imageResolution": "760x503-505"
+        "imageResolution": "760x503-505",
+        "contactPolicy": "No individual venue telephone numbers; imported listings use the site-wide contact."
       }
     },
     {
@@ -566,7 +566,7 @@
         "secondaryDetailStatus": "not-published",
         "imageKind": "illustration",
         "imageResolution": "760x503-505",
-        "phone": null
+        "contactPolicy": "No individual venue telephone numbers; imported listings use the site-wide contact."
       }
     },
     {
@@ -585,10 +585,8 @@
         "address": "광주광역시 북구 용봉동 153-14, 하동 1층",
         "lat": 35.1770592,
         "lng": 126.9140313,
-        "phone": "0622612324",
         "category": "노래방",
         "coordinateSource": "Google Business Profile via OpenSEO; published pin, not surveyed",
-        "phoneSource": "Google Business Profile public business contact",
         "googleMapsUrl": "https://www.google.com/maps?cid=13074612913199213123",
         "result": "exact profile matched; current operation not independently confirmed",
         "checkedAt": "2026-12-08",
@@ -598,7 +596,8 @@
         "detailUrl": "/place/fun-karaoke-yongbong/",
         "secondaryDetailStatus": "not-published",
         "imageKind": "illustration",
-        "imageResolution": "760x503-505"
+        "imageResolution": "760x503-505",
+        "contactPolicy": "No individual venue telephone numbers; imported listings use the site-wide contact."
       }
     },
     {
@@ -623,10 +622,8 @@
         "address": "광주광역시 광산구 첨단중앙로152번길 31-5, 2층",
         "lat": 35.2194358,
         "lng": 126.8438213,
-        "phone": "01079777285",
         "category": "유흥주점",
         "coordinateSource": "Google Business Profile via OpenSEO; published pin, not surveyed",
-        "phoneSource": "Google Business Profile public business contact",
         "googleMapsUrl": "https://www.google.com/maps?cid=16031396322868551592",
         "result": "exact profile matched; current operation not independently confirmed",
         "checkedAt": "2026-12-08",
@@ -636,7 +633,8 @@
         "detailUrl": "/place/ktv-vietnam-cheomdan/",
         "secondaryDetailStatus": "not-published",
         "imageKind": "illustration",
-        "imageResolution": "760x503-505"
+        "imageResolution": "760x503-505",
+        "contactPolicy": "No individual venue telephone numbers; imported listings use the site-wide contact."
       }
     },
     {
@@ -669,7 +667,7 @@
         "secondaryDetailStatus": "not-published",
         "imageKind": "illustration",
         "imageResolution": "760x503-505",
-        "phone": null
+        "contactPolicy": "No individual venue telephone numbers; imported listings use the site-wide contact."
       }
     },
     {
@@ -688,10 +686,8 @@
         "address": "광주광역시 광산구 첨단2동 월계로 173-5",
         "lat": 35.2139604,
         "lng": 126.8443904,
-        "phone": null,
         "category": "전자오락실·코인노래방",
         "coordinateSource": "Google Business Profile via OpenSEO; published pin, not surveyed",
-        "phoneSource": null,
         "googleMapsUrl": "https://www.google.com/maps?cid=711482210131308786",
         "result": "exact profile matched; current operation not independently confirmed",
         "checkedAt": "2026-12-08",
@@ -701,7 +697,8 @@
         "detailUrl": "/place/rockhue-theme-cheomdan/",
         "secondaryDetailStatus": "not-published",
         "imageKind": "illustration",
-        "imageResolution": "760x503-505"
+        "imageResolution": "760x503-505",
+        "contactPolicy": "No individual venue telephone numbers; imported listings use the site-wide contact."
       }
     },
     {
@@ -718,7 +715,8 @@
       "verification": {
         "profileLookup": "exact name returned no profile; not proof of closure",
         "checkedAt": "2026-12-08",
-        "publication": "hold: no independently established venue identity"
+        "publication": "hold: no independently established venue identity",
+        "contactPolicy": "No individual venue telephone numbers; imported listings use the site-wide contact."
       }
     },
     {
@@ -743,10 +741,8 @@
         "address": "목포시 (상세 주소 미확인)",
         "lat": 34.81696,
         "lng": 126.3979514,
-        "phone": "0612770081",
         "category": "노래방",
         "coordinateSource": "Google Business Profile via OpenSEO; published pin, not surveyed",
-        "phoneSource": "Google Business Profile public business contact",
         "googleMapsUrl": "https://www.google.com/maps?cid=12590788180863764919",
         "result": "exact profile matched; current operation not independently confirmed",
         "checkedAt": "2026-12-08",
@@ -756,7 +752,8 @@
         "detailUrl": "/place/whale-karaoke-mokpo/",
         "secondaryDetailStatus": "not-published",
         "imageKind": "illustration",
-        "imageResolution": "760x503-505"
+        "imageResolution": "760x503-505",
+        "contactPolicy": "No individual venue telephone numbers; imported listings use the site-wide contact."
       }
     },
     {
@@ -783,7 +780,7 @@
         "secondaryDetailStatus": "not-published",
         "imageKind": "illustration",
         "imageResolution": "760x503-505",
-        "phone": null
+        "contactPolicy": "No individual venue telephone numbers; imported listings use the site-wide contact."
       }
     },
     {
@@ -808,10 +805,8 @@
         "address": "목포시 상락동2가 3-6",
         "lat": 34.7894032,
         "lng": 126.3864749,
-        "phone": null,
         "category": "단란주점",
         "coordinateSource": "Google Business Profile via OpenSEO; published pin, not surveyed",
-        "phoneSource": null,
         "googleMapsUrl": "https://www.google.com/maps?cid=8509534197725623034",
         "result": "exact profile matched; current operation not independently confirmed",
         "checkedAt": "2026-12-08",
@@ -821,7 +816,8 @@
         "detailUrl": "/place/young-pub-mokpo/",
         "secondaryDetailStatus": "not-published",
         "imageKind": "illustration",
-        "imageResolution": "960x640"
+        "imageResolution": "960x640",
+        "contactPolicy": "No individual venue telephone numbers; imported listings use the site-wide contact."
       }
     },
     {
@@ -844,16 +840,15 @@
         "publication": "included in release source; production deployment must be verified",
         "lat": 34.8056467,
         "lng": 126.3746916,
-        "phone": null,
         "category": "코인노래연습장",
         "coordinateSource": "Google Business Profile via OpenSEO; published pin, not surveyed",
-        "phoneSource": null,
         "googleMapsUrl": "https://www.google.com/maps?cid=2844299449822782405",
         "slug": "heart-coin-mokpo",
         "detailUrl": "/place/heart-coin-mokpo/",
         "secondaryDetailStatus": "not-published",
         "imageKind": "illustration",
-        "imageResolution": "960x640"
+        "imageResolution": "960x640",
+        "contactPolicy": "No individual venue telephone numbers; imported listings use the site-wide contact."
       }
     }
   ],
