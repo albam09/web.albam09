@@ -368,6 +368,31 @@ sitemap=sitemap.replace(/<url>[\s\S]*?<\/url>/g,entry=>{
  if(!changedPaths.has(loc))return entry;
  return /<lastmod>/.test(entry)?entry.replace(/<lastmod>[^<]*<\/lastmod>/,`<lastmod>${updated}</lastmod>`):entry.replace('</url>',`<lastmod>${updated}</lastmod></url>`);
 });
+// Keep image discovery in sync with the authoritative directory on every build.
+// Only list images actually rendered on their regional landing page.
+for(const r of Object.values(regions)){
+ const url=regionUrl(r.board);
+ const items=forBoard(r.board);
+ if(!items.length)continue;
+ const page=read('page/'+r.board+'/index.html');
+ const urls=new Set();
+ for(const v of items){
+  const img=String(v.image||'');
+  if(!/^\/(?:thumbs|img)\/[a-zA-Z0-9_./%-]+\.(?:webp|avif|jpg|jpeg|png|gif)$/i.test(img)||img.split('/').includes('..'))throw Error('Invalid venue image path: '+v.slug);
+  if(!fs.statSync(path.join(root,img.slice(1))).isFile())throw Error('Missing venue image: '+v.slug);
+  if(!page.includes(esc(img.replace(/^\//,''))))throw Error('Venue image missing from regional HTML: '+v.slug);
+  urls.add(new URL(img,'https://albam09.com').href);
+ }
+ let found=false;
+ sitemap=sitemap.replace(/<url>[\s\S]*?<\/url>/g,entry=>{
+  if(!entry.includes('<loc>'+url+'</loc>'))return entry;
+  found=true;
+  const existing=new Set([...entry.matchAll(/<image:loc>([^<]+)<\/image:loc>/g)].map(m=>m[1]));
+  const add=[...urls].filter(u=>!existing.has(esc(u))).map(u=>'    <image:image><image:loc>'+esc(u)+'</image:loc></image:image>').join('\n');
+  return add?entry.replace('</url>','\n'+add+'\n  </url>'):entry;
+ });
+ if(!found)throw Error('Regional image sitemap landing page missing: '+url);
+}
 write('sitemap.xml',sitemap);
 write('data/release.json',JSON.stringify({release,updatedAt:updated,directorySha256:createHash('sha256').update(serial(venues)).digest('hex'),venueCount:venues.length,regions:Object.fromEntries(Object.keys(regions).map(b=>[b,forBoard(b).length]))},null,2)+'\n');
 console.log(`[search-build] ${release}: ${venues.length} venues; `+Object.keys(regions).map(b=>`${b}=${forBoard(b).length}`).join(', '));
