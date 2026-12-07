@@ -125,7 +125,17 @@
           "displayOrder": 3,
           "address": "치평동 시청로56번길 8"
         }
-      ]
+      ],
+      "verification": {
+        "board": "karaoke1",
+        "address": "광주광역시 서구 시청로56번길 8",
+        "mapPlaceId": "ChIJiV2yzSaJcTURK9huodb7dck",
+        "evidenceUrl": "https://www.placeview.co.kr/id/MjExNTY0Nzk5MiAg",
+        "result": "address-corroborated",
+        "imageKind": "illustration",
+        "publication": "pending image and integration validation",
+        "checkedAt": "2026-12-08"
+      }
     },
     {
       "name": "빠담빠담 노래방 상무지구점",
@@ -149,7 +159,17 @@
           "displayOrder": 1,
           "address": "광주광역시 서구"
         }
-      ]
+      ],
+      "verification": {
+        "board": "karaoke1",
+        "address": "광주광역시 서구 상무연하로 29",
+        "mapPlaceId": "ChIJda5DEgCJcTURinCTKzzMg48",
+        "evidenceUrl": "https://bizsurfing.com/p/960844/빠담빠담",
+        "result": "address-corroborated",
+        "imageKind": "illustration",
+        "publication": "pending image and integration validation",
+        "checkedAt": "2026-12-08"
+      }
     },
     {
       "name": "데일리 룸소주방 광주본점",
@@ -233,7 +253,15 @@
           "displayOrder": 1,
           "address": "서구 광천동 106-46"
         }
-      ]
+      ],
+      "verification": {
+        "board": "karaoke2",
+        "address": "광주광역시 서구 광천동 106-46",
+        "mapPlaceId": "ChIJmwPa2RGMcTURFQft6doV6bU",
+        "result": "map listing matches original research; independent record not established",
+        "publication": "pending independent address check and image",
+        "checkedAt": "2026-12-08"
+      }
     },
     {
       "name": "울랄라노래방",
@@ -245,7 +273,16 @@
           "displayOrder": 2,
           "address": "서구 광천동 57-12"
         }
-      ]
+      ],
+      "verification": {
+        "board": "karaoke2",
+        "address": "광주광역시 서구 죽봉대로97번길 1 지하1층",
+        "mapPlaceId": "ChIJTxPtEw6McTURXZ3NkFVQnsU",
+        "evidenceUrl": "https://place.clariosync.com/region/%EC%A0%84%EB%82%A8%EA%B4%91%EC%A3%BC%ED%86%B5%ED%95%A9%ED%8A%B9%EB%B3%84%EC%8B%9C/%EC%84%9C%EA%B5%AC/%EA%B4%91%EC%B2%9C%EB%8F%99/%EB%85%B8%EB%9E%98%EB%B0%A9",
+        "result": "address matches; possible closure reported by secondary directory",
+        "publication": "hold until current operation independently verified",
+        "checkedAt": "2026-12-08"
+      }
     },
     {
       "name": "풀빛섬노래방",
