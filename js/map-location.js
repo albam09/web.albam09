@@ -8,7 +8,7 @@
    if(Number.isFinite(event.webkitCompassAccuracy)&&event.webkitCompassAccuracy<0)return null;
    return wrap(event.webkitCompassHeading+screenAngle);
   }
-  if(event.absolute!==true||!Number.isFinite(event.alpha))return null;
+  if((event.absolute!==true&&event.type!=='deviceorientationabsolute')||!Number.isFinite(event.alpha))return null;
   const {alpha,beta,gamma}=event;
   if(!Number.isFinite(beta)||!Number.isFinite(gamma))return wrap(360-alpha+screenAngle);
   // Project the screen's top edge onto the ground. As it points skyward,
@@ -23,6 +23,18 @@
   const x=east*(1-blend)-blend*(ca*sg+sa*sb*cg);
   const y=north*(1-blend)+blend*(-sa*sg+ca*sb*cg);
   return Math.hypot(x,y)<.05?null:wrap(Math.atan2(x,y)/rad);
+ }
+ // Generic Sensor fallback: quaternion maps device axes to Earth east/north/up.
+ function quaternionHeading(q,screenAngle=0){
+  if(!q||q.length!==4||!Array.from(q).every(Number.isFinite))return null;
+  const norm=Math.hypot(...q);if(norm<.01)return null;
+  const [x,y,z,w]=Array.from(q,v=>v/norm),t=screenAngle*Math.PI/180,sx=Math.sin(t),sy=Math.cos(t);
+  const east=sx*(1-2*(y*y+z*z))+sy*2*(x*y-z*w);
+  const north=sx*2*(x*y+z*w)+sy*(1-2*(x*x+z*z));
+  const up=sx*2*(x*z-y*w)+sy*2*(y*z+x*w);
+  const blend=Math.max(0,Math.min(1,(up-.6)/.35));
+  const e=east*(1-blend)-2*(x*z+y*w)*blend,n=north*(1-blend)-2*(y*z-x*w)*blend;
+  return Math.hypot(e,n)<.05?null:wrap(Math.atan2(e,n)*180/Math.PI);
  }
  const smooth=(previous,next,factor=.28)=>previous===null?next:wrap(previous+(wrap(next-previous+180)-180)*factor);
  const cardinal=value=>['북','북동','동','남동','남','남서','서','북서'][Math.round(wrap(value)/45)%8];
@@ -46,7 +58,7 @@
   return {bearing:targetBearing,relative,label:relative===null?cardinal(targetBearing)+'쪽 '+(Math.round(targetBearing)%360)+'° (북쪽 기준)':turnText(facing,targetBearing)};
  }
  function createController({platform,onPosition=()=>{},onHeading=()=>{},onState=()=>{}}){
-  const w=platform;let watch=null,watchGeneration=0,wantLocation=false,wantHeading=false,headingGranted=false,permissionPending=null,listening=false,lastHeading=null,headingTimer=null,disposed=false,lastSensor=null;
+  const w=platform;let watch=null,watchGeneration=0,wantLocation=false,wantHeading=false,headingGranted=false,permissionPending=null,listening=false,lastHeading=null,headingTimer=null,disposed=false,lastSensor=null,generic=null,genericTimer=null,relativeSeen=false,genericError=null;
   const state=(kind,status,extra={})=>onState({kind,status,...extra});
   const angle=()=>Number.isFinite(w.screen?.orientation?.angle)?w.screen.orientation.angle:(Number.isFinite(w.orientation)?w.orientation:0);
   function clearWatch(){watchGeneration++;if(watch!==null){w.navigator.geolocation.clearWatch(watch);watch=null;}}
@@ -68,27 +80,54 @@
    if(generation===watchGeneration)watch=id;else w.navigator.geolocation.clearWatch(id);
   }
   function locate(){wantLocation=true;startWatch();}
+  function clearGeneric(){
+   w.clearTimeout(genericTimer);genericTimer=null;
+   if(generic){const instance=generic;generic=null;try{instance.stop();}catch{}}
+  }
+  function unavailableStatus(){return genericError==='NotAllowedError'||genericError==='SecurityError'?'sensor-blocked':relativeSeen?'relative-only':'unsupported';}
+  function accept(value,sample){
+   if(value===null||!wantHeading||disposed||w.document.hidden)return;
+   lastSensor=sample;
+   const next=wrap(Math.round(value));
+   if(next!==lastHeading){lastHeading=next;onHeading(next);state('heading','ready',{heading:next});}
+   w.clearTimeout(headingTimer);headingTimer=w.setTimeout(()=>{
+    lastHeading=null;lastSensor=null;onHeading(null);state('heading','unavailable');
+    if(!generic)startGeneric();
+   },15000);
+  }
+  function startGeneric(){
+   if(generic||!wantHeading||disposed||w.document.hidden||typeof w.AbsoluteOrientationSensor!=='function')return;
+   let instance;
+   try{
+    instance=new w.AbsoluteOrientationSensor({frequency:12,referenceFrame:'device'});generic=instance;
+    instance.addEventListener('reading',()=>{
+     if(generic!==instance||!instance.quaternion)return;
+     const q=Array.from(instance.quaternion);accept(quaternionHeading(q,angle()),{quaternion:q});
+    });
+    instance.addEventListener('error',e=>{
+     if(generic!==instance)return;
+     genericError=e.error?.name||'NotReadableError';clearGeneric();
+     if(lastSensor?.quaternion){w.clearTimeout(headingTimer);lastHeading=null;lastSensor=null;onHeading(null);state('heading',unavailableStatus());}
+    });
+    instance.start();
+   }catch(e){genericError=e?.name||'NotReadableError';clearGeneric();}
+  }
   function sensor(event){
    if(!wantHeading||disposed||w.document.hidden)return;
    const value=heading(event,angle());
    if(value===null){
-    if(lastHeading!==null&&Number.isFinite(event.webkitCompassAccuracy)&&event.webkitCompassAccuracy<0){
-     w.clearTimeout(headingTimer);lastHeading=null;lastSensor=null;onHeading(null);state('heading','unavailable');
+    if(Number.isFinite(event.alpha)&&event.absolute!==true&&event.type!=='deviceorientationabsolute')relativeSeen=true;
+    if(lastHeading!==null&&!lastSensor?.quaternion&&Number.isFinite(event.webkitCompassAccuracy)&&event.webkitCompassAccuracy<0){
+     w.clearTimeout(headingTimer);lastHeading=null;lastSensor=null;onHeading(null);state('heading','unavailable');startGeneric();
     }
     return;
    }
-   // Keep the last reading accurate even if the sensor stops after a turn.
-   // The map animates the shortest arc between samples.
-   lastSensor={absolute:event.absolute,alpha:event.alpha,beta:event.beta,gamma:event.gamma,webkitCompassHeading:event.webkitCompassHeading,webkitCompassAccuracy:event.webkitCompassAccuracy};
-   const next=wrap(Math.round(value));
-   if(next!==lastHeading){
-    lastHeading=next;onHeading(next);state('heading','ready',{heading:next});
-   }
-   w.clearTimeout(headingTimer);headingTimer=w.setTimeout(()=>{lastHeading=null;lastSensor=null;onHeading(null);state('heading','unavailable');},15000);
+   clearGeneric();
+   accept(value,{type:event.type,absolute:event.absolute,alpha:event.alpha,beta:event.beta,gamma:event.gamma,webkitCompassHeading:event.webkitCompassHeading,webkitCompassAccuracy:event.webkitCompassAccuracy});
   }
   function screenTurn(){
    if(!wantHeading||disposed||w.document.hidden||!lastSensor||lastHeading===null)return;
-   const value=heading(lastSensor,angle());
+   const value=lastSensor.quaternion?quaternionHeading(lastSensor.quaternion,angle()):heading(lastSensor,angle());
    if(value===null)return;
    const next=wrap(Math.round(value));
    if(next!==lastHeading){lastHeading=next;onHeading(next);state('heading','ready',{heading:next});}
@@ -99,7 +138,7 @@
     w.screen?.orientation?.removeEventListener?.('change',screenTurn);
     w.removeEventListener('orientationchange',screenTurn);listening=false;
    }
-   w.clearTimeout(headingTimer);lastHeading=null;lastSensor=null;onHeading(null);
+   clearGeneric();w.clearTimeout(headingTimer);lastHeading=null;lastSensor=null;relativeSeen=false;genericError=null;onHeading(null);
   }
   function attach(){
    if(listening||!wantHeading||disposed||w.document.hidden)return;listening=true;
@@ -109,18 +148,19 @@
    waitForReading();
   }
   function waitForReading(){
-   w.clearTimeout(headingTimer);state('heading','waiting');
-   headingTimer=w.setTimeout(()=>state('heading','unsupported'),6500);
+   clearGeneric();w.clearTimeout(headingTimer);relativeSeen=false;genericError=null;state('heading','waiting');
+   if(typeof w.AbsoluteOrientationSensor==='function')genericTimer=w.setTimeout(()=>{genericTimer=null;startGeneric();},1200);
+   headingTimer=w.setTimeout(()=>{if(lastHeading===null){clearGeneric();state('heading',unavailableStatus());}},6500);
   }
   async function enableHeading(){
    if(disposed)return;
    if(!w.isSecureContext){state('heading','insecure');return;}
    const Device=w.DeviceOrientationEvent;
-   if(!Device){state('heading','unsupported');return;}
+   if(!Device&&typeof w.AbsoluteOrientationSensor!=='function'){state('heading','unsupported');return;}
    wantHeading=true;
    try{
     // Called before any await so iOS sees the actual user activation.
-    if(typeof Device.requestPermission==='function'&&!headingGranted){
+    if(typeof Device?.requestPermission==='function'&&!headingGranted){
      if(!permissionPending)permissionPending=Promise.resolve(Device.requestPermission(true)).finally(()=>{permissionPending=null;});
      const permission=await permissionPending;
      if(permission!=='granted'){wantHeading=false;state('heading','denied');return;}
@@ -136,5 +176,5 @@
   function destroy(){stop();disposed=true;w.document.removeEventListener('visibilitychange',visibility);w.removeEventListener('pagehide',pagehide);w.removeEventListener('pageshow',pageshow);}
   return {locate,enableHeading,stop,destroy};
  }
- return {wrap,heading,smooth,cardinal,bearing,turnText,guidance,createController};
+ return {wrap,heading,quaternionHeading,smooth,cardinal,bearing,turnText,guidance,createController};
 });

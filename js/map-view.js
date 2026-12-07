@@ -253,7 +253,7 @@
    el.setAttribute('aria-label',ready?'내 현재 위치 · '+label:'내 현재 위치');
   }
   function centerUser(){if(!lastPosition)return;const p=lastPosition;map.stop();map.setView([p.lat,p.lng],p.accuracy<80?18:p.accuracy<400?16:p.accuracy<2000?14:p.accuracy<20000?11:8,{animate:false});const u=usable();map.panBy([main.clientWidth/2-(u.left+u.right)/2,main.clientHeight/2-(u.top+u.bottom)/2],{animate:false});}
-  const labels={location:{locating:'위치를 확인하고 있습니다',denied:'위치 권한이 차단되어 있습니다',timeout:'위치 확인 시간 초과 · 다시 눌러 주세요',unavailable:'현재 위치를 확인할 수 없습니다',unsupported:'이 기기는 위치 확인을 지원하지 않습니다',insecure:'HTTPS 주소에서 위치를 확인해 주세요',paused:'위치 확인 일시 정지',off:''},heading:{waiting:'휴대폰을 수평으로 들고 방향을 확인해 주세요',denied:'브라우저에서 동작 및 방향 권한을 허용한 뒤 다시 눌러 주세요',unsupported:'나침반 신호가 없습니다. 방향 센서가 있는 휴대폰에서 권한을 확인해 주세요',unavailable:'방향 신호가 불안정합니다. 휴대폰을 천천히 돌려 주세요',insecure:'HTTPS 주소에서 방향을 확인해 주세요',off:''}};
+  const labels={location:{locating:'위치를 확인하고 있습니다',denied:'위치 권한이 차단되어 있습니다',timeout:'위치 확인 시간 초과 · 다시 눌러 주세요',unavailable:'현재 위치를 확인할 수 없습니다',unsupported:'이 기기는 위치 확인을 지원하지 않습니다',insecure:'HTTPS 주소에서 위치를 확인해 주세요',paused:'위치 확인 일시 정지',off:''},heading:{waiting:'나침반 센서 연결 중 · 휴대폰을 천천히 돌려 주세요',denied:'브라우저에서 동작 및 방향 권한을 허용한 뒤 다시 눌러 주세요',unsupported:'나침반 신호를 받지 못했습니다. 휴대폰 기본 브라우저에서 동작 센서 권한을 확인한 뒤 다시 눌러 주세요','relative-only':'회전 센서는 연결됐지만 북쪽 방향 정보가 없습니다. 나침반 보정 또는 브라우저 센서 권한을 확인해 주세요','sensor-blocked':'브라우저에서 나침반 센서 접근을 차단했습니다. 사이트 설정에서 동작 센서를 허용해 주세요',unavailable:'방향 신호가 불안정합니다. 휴대폰을 천천히 돌려 주세요',insecure:'HTTPS 주소에서 방향을 확인해 주세요',off:''}};
   const controller=Geo.createController({platform:window,onPosition:p=>{
    lastPosition=p;positionReady=true;
    if(!accuracyCircle)accuracyCircle=L.circle([p.lat,p.lng],{radius:p.accuracy,color:'#2c91ff',weight:1,fillColor:'#52a6ff',fillOpacity:.12,interactive:false}).addTo(map);
@@ -263,7 +263,7 @@
    renderHeading(currentHeading);if(follow)centerUser();locateButton.textContent='◎ 내 위치로 이동';stopButton.hidden=false;
   },onHeading:renderHeading,onState:s=>{
    if(s.kind==='location'){positionReady=s.status==='ready';locationMessage=positionReady?'내 위치 · 오차 약 '+Math.round(s.accuracy).toLocaleString()+'m':labels.location[s.status]||'';refreshDirection();}
-   else headingMessage=s.status==='ready'?'지도 위는 북쪽 · 화살표는 휴대폰 방향':labels.heading[s.status]||'';
+   else {headingMessage=s.status==='ready'?'지도 위는 북쪽 · 화살표는 휴대폰 방향':labels.heading[s.status]||'';if(s.status!=='ready')headingText.textContent=s.status==='waiting'?'방향 연결 중…':s.status==='off'?'바라보는 방향':'방향 다시 확인';}
    updateStatus();
   }});
   locateButton.onclick=()=>{closePopup(true);if(mobile.matches)setCollapsed(true);follow=true;centerUser();stopButton.hidden=false;controller.locate();};

@@ -21,6 +21,11 @@ assert.throws(()=>A.parse([],p),{code:'no-address'});
 assert.equal(A.parse([{address:{address_name:'테스트 지번 30'}}],p).road,'');
 assert.equal(G.heading({alpha:90,absolute:false}),null,'Relative alpha must not pretend to be north');
 assert.equal(G.heading({alpha:null,absolute:true}),null);
+assert.equal(G.heading({type:'deviceorientationabsolute',alpha:270,beta:0,gamma:0}),90);
+assert.equal(G.quaternionHeading([0,0,0,1]),0);
+assert.equal(Math.round(G.quaternionHeading([0,0,-Math.SQRT1_2,Math.SQRT1_2])),90);
+assert.equal(Math.round(G.quaternionHeading([0,0,0,1],90)),90);
+assert.equal(G.quaternionHeading([0,0,0,0]),null);
 assert.equal(G.heading({alpha:270,beta:0,gamma:0,absolute:true}),90);
 assert.equal(G.heading({alpha:0,beta:60,gamma:0,absolute:true}),0);
 assert.equal(G.heading({webkitCompassHeading:0,webkitCompassAccuracy:10}),0);
@@ -72,6 +77,22 @@ fail({code:1});assert.equal(states.at(-1).status,'denied');assert.deepEqual(clea
 control.stop();assert.equal(handlers.has('deviceorientationabsolute'),false);assert.equal(handlers.has('orientationchange'),false);
 const old=positions.length;success({coords:{latitude:40,longitude:127,accuracy:1},timestamp:124});assert.equal(positions.length,old,'Ignore callbacks after stopping');
 control.destroy();assert.equal(docHandlers.size,0);
+// Android Generic Sensor fallback with no absolute event, and permission failure.
+let genericInstance,genStopped=0;const genHandlers=new Map();
+class Generic {constructor(options){assert.equal(options.referenceFrame,'device');genericInstance=this;this.events=new Map();}addEventListener(k,f){this.events.set(k,f)}start(){}stop(){genStopped++;}}
+const fallbackStates=[],fallbackValues=[];
+const fake={...w,DeviceOrientationEvent:undefined,AbsoluteOrientationSensor:Generic,screen:{orientation:{angle:0}},addEventListener:(k,f)=>genHandlers.set(k,f),removeEventListener:k=>genHandlers.delete(k),document:{hidden:false,addEventListener(){},removeEventListener(){}}};
+const fallback=G.createController({platform:fake,onHeading:v=>fallbackValues.push(v),onState:s=>fallbackStates.push(s)});
+await fallback.enableHeading();
+const pending=[...timers.values()];pending[0]();
+genericInstance.quaternion=[0,0,-Math.SQRT1_2,Math.SQRT1_2];genericInstance.events.get('reading')();
+assert.equal(fallbackValues.at(-1),90);assert.equal(fallbackStates.at(-1).status,'ready');
+fallback.stop();assert.equal(genStopped,1);
+const beforeLate=fallbackValues.length;genericInstance.events.get('reading')();assert.equal(fallbackValues.length,beforeLate);
+fallback.destroy();
+const relative=G.createController({platform:{...fake,DeviceOrientationEvent:{},AbsoluteOrientationSensor:undefined},onState:s=>fallbackStates.push(s),onHeading:v=>fallbackValues.push(v)});
+await relative.enableHeading();genHandlers.get('deviceorientation')({alpha:90,absolute:false});[...timers.values()].at(-1)();
+assert.equal(fallbackStates.at(-1).status,'relative-only');relative.destroy();
 for(const file of ['map/index.html',...Array.from({length:8},(_,i)=>`map/karaoke${i+1}/index.html`),'map/room/index.html']){
  const html=fs.readFileSync(file,'utf8');const quick=html.match(/<div id="quick">([\s\S]*?)<\/div>/)[1];const labels=[...quick.matchAll(/<button\b[^>]*>([^<]+)<\/button>/g)].map(m=>m[1]);assert.equal(labels.at(-1),'목포·남악',`${file}: Mokpo must be last`);assert.deepEqual(labels.slice(0,3),['상무지구','광천동','용봉동']);for(const name of ['map-provider-config','map-address','map-location'])assert.ok(html.includes(name+'.js'));
 }
