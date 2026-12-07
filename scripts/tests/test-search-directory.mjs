@@ -28,7 +28,9 @@ for(const [board,count] of Object.entries(counts)){
  assert.equal((html.match(/class="business-desc-card"/g)||[]).length,count,'Detailed facts must match cards');
  assert.equal((html.match(/class="directory-map-pin"/g)||[]).length,count,'Every card retains a directions button');
  const js=scriptData(`data/pages/${board}.js`,'PUBLIC_PAGE_VENUES');
- assert.equal(js.length,count);
+ const callableRows=rows.filter(v=>!v.secondaryDetailUrl||String(v.phone||'').replace(/\D/g,'').length>=8);
+ assert.equal(js.length,callableRows.length,'Telephone-only page data must exclude new entries without public phone numbers');
+ assert.deepEqual(js.map(v=>v.slug).sort(),callableRows.map(v=>v.slug).sort());
  assert.equal(JSON.stringify(js),JSON.stringify(JSON.parse(read(`data/pages/${board}.json`))));
  assert.ok(js.every(v=>v.board===board));
  assert.ok(html.includes(`href="https://albam09.com/page/${board}/" rel="canonical"`));

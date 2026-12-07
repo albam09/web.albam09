@@ -139,7 +139,11 @@ const publicRows=venues.map(v=>({slug:v.slug,id:v.id,name:v.name,title:v.title,r
 write('data/public-venues.json',JSON.stringify(publicRows)+'\n');
 write('data/public-venues.js',`/* Generated from venue-directory.json: ${release} */\nwindow.PUBLIC_VENUES=${serial(publicRows)};\n`);
 for(const board of ['index',...Object.keys(regions),'room']){
- const rows=board==='index'?publicRows:publicRows.filter(v=>v.board===board);
+ // The regional page payload is consumed by the existing telephone-only TOP12 widgets.
+  // Preserve every previous entry; new directory-only listings without a public phone
+  // remain visible in the full directory and map, not as empty tel: links.
+  const phoneEligible=new Set(venues.filter(v=>!v.secondaryDetailUrl||String(v.phone||'').replace(/\D/g,'').length>=8).map(v=>v.slug));
+  const rows=publicRows.filter(v=>phoneEligible.has(v.slug)&&(board==='index'||v.board===board));
  write(`data/pages/${board}.json`,JSON.stringify(rows)+'\n');
  write(`data/pages/${board}.js`,`/* Generated ${release}: ${board} */\nwindow.PUBLIC_PAGE_VENUES=${serial(rows)};\n`);
 }
