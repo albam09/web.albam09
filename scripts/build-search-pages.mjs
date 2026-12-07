@@ -93,8 +93,15 @@ function schemaFor(r,items){
 function hero(r){
  return `<section title=""><h1 class="daum-wm-title">${esc(r.h1)}</h1><p class="hero-keyline">${esc(r.label)} · 위치와 이용 정보</p><p class="daum-wm-content hero-desc hero-intro-teaser">${esc(r.intro)}</p><details class="hero-intro-details"><summary><span class="hero-intro-open">+ 더보기</span><span class="hero-intro-close">− 접기</span></summary><p class="daum-wm-content hero-desc hero-intro-rest">${esc(r.more)}</p></details></section>`;
 }
+// Image descriptions are derived from the same venue record as the visible card.
+// Do not describe a generated illustration as a photograph of the actual venue.
+function venueImageAlt(v){
+ const name=String(v.name||'').trim(),area=String(v.area||'').trim();
+ const location=area&&!name.includes(area)?area+' ':'';
+ return location+name+(v.imageKind==='illustration'?' AI 제작 예시 이미지 (실제 업소 사진 아님)':' 등록 이미지');
+}
 function thumb(v,prefix='../../'){
- return `<ul><li class="venue-list-a11y-item"><h3><a href="${route(v)}">${esc(v.name)}</a></h3><a class="place-thumb-link" aria-label="${esc(v.name)} 지도에서 위치 보기" href="${route(v)}"><img class="place-list-thumb" src="${prefix+v.image.replace(/^\//,'')}" alt="${esc(v.name)} 등록 이미지" loading="lazy" decoding="async" width="960" height="640"></a></li></ul>`;
+ return `<ul><li class="venue-list-a11y-item"><h3><a href="${route(v)}">${esc(v.name)}</a></h3><a class="place-thumb-link" aria-label="${esc(v.name)} 지도에서 위치 보기" href="${route(v)}"><img class="place-list-thumb" src="${prefix+v.image.replace(/^\//,'')}" alt="${esc(venueImageAlt(v))}" loading="lazy" decoding="async" width="960" height="640"></a>${v.imageKind==='illustration'?'<small class="venue-image-disclosure">AI 제작 예시 이미지 (실제 업소 사진 아님)</small>':''}</li></ul>`;
 }
 const contact=`<article id="affiliate-contact" class="ab09-partner-card" aria-label="무료제휴 문의"><div class="ab09-partner-card__media"><img src="/img/favicon/apple-touch-icon.png" alt="광주버블여지도" loading="lazy" width="128" height="128"><span class="ab09-partner-card__brand">광주버블여지도</span></div><details><summary><strong>무료제휴 문의</strong><span class="ab09-partner-card__button">상세보기</span></summary><div class="ab09-partner-card__links"><a href="mailto:groogaolove@gmail.com">이메일 · groogaolove@gmail.com</a><a href="https://t.me/medic0111" target="_blank" rel="noopener noreferrer">텔레그램 · @medic0111</a></div></details></article>`;
 function cards(r,items){
@@ -193,7 +200,7 @@ for(const r of Object.values(regions)){
 let home=read('index.html');
 home=block(home,'HERO',nov7.home.hero);
 function homeSpotlight(v,index,total){
- return `<a class="ab09-spotlight" href="${route(v)}" aria-label="${esc(v.name)} 지도 위치 보기"><span class="ab09-spotlight__media"><img src="${esc(v.image)}" alt="${esc(v.name)} 등록 이미지" loading="lazy" decoding="async"></span><span class="ab09-spotlight__veil" aria-hidden="true"></span><span class="ab09-spotlight__content"><span class="ab09-spotlight__eyebrow">VENUE <b>${String(index+1).padStart(2,'0')} / ${String(total).padStart(2,'0')}</b></span><strong class="ab09-spotlight__name">${esc(v.name)}</strong><span class="ab09-spotlight__cta">지도에서 보기 <span aria-hidden="true">↗</span></span></span></a>`;
+ return `<a class="ab09-spotlight" href="${route(v)}" aria-label="${esc(v.name)} 지도 위치 보기"><span class="ab09-spotlight__media"><img src="${esc(v.image)}" alt="${esc(venueImageAlt(v))}" loading="lazy" decoding="async"></span><span class="ab09-spotlight__veil" aria-hidden="true"></span><span class="ab09-spotlight__content"><span class="ab09-spotlight__eyebrow">VENUE <b>${String(index+1).padStart(2,'0')} / ${String(total).padStart(2,'0')}</b></span><strong class="ab09-spotlight__name">${esc(v.name)}</strong>${v.imageKind==='illustration'?'<small class="venue-image-disclosure">AI 제작 예시 이미지</small>':''}<span class="ab09-spotlight__cta">지도에서 보기 <span aria-hidden="true">↗</span></span></span></a>`;
 }
 const homeCards=Object.values(regions).map(r=>{
  const rows=forBoard(r.board);
