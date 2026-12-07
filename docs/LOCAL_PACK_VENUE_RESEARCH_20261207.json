@@ -165,12 +165,12 @@
       ],
       "verification": {
         "board": "karaoke1",
-        "address": "광주광역시 서구 상무연하로 29",
+        "address": "광주광역시 서구 상무연하로 29, 2층",
         "mapPlaceId": "ChIJda5DEgCJcTURinCTKzzMg48",
         "evidenceUrl": "https://bizsurfing.com/p/960844/빠담빠담",
-        "result": "address-corroborated",
+        "result": "address-corroborated; same street address as existing garaoke-sangmu; distinct identity not yet confirmed",
         "imageKind": "illustration",
-        "publication": "pending image and integration validation",
+        "publication": "pending remaining validation",
         "checkedAt": "2026-12-08"
       }
     },
@@ -190,7 +190,15 @@
           "displayOrder": 1,
           "address": "시청로56번길 23 소주한잔3F"
         }
-      ]
+      ],
+      "verification": {
+        "board": "karaoke1",
+        "address": "광주광역시 서구 시청로56번길 23, 3층",
+        "mapPlaceId": "ChIJ1xlYbpOJcTUR1SXkxaX84hE",
+        "result": "exact map name and street address matched; corrected region from search-result region",
+        "checkedAt": "2026-12-08",
+        "publication": "pending remaining validation"
+      }
     },
     {
       "name": "상무지구 베트남 노래클럽",
@@ -220,7 +228,15 @@
           "displayOrder": 2,
           "address": "광주광역시 서구"
         }
-      ]
+      ],
+      "verification": {
+        "board": "karaoke1",
+        "address": "광주광역시 서구 치평동 1178-6",
+        "mapPlaceId": "ChIJU-Gk9ECJcTURxE4vX1bswoA",
+        "result": "exact map name and parcel matched; floor and telephone require verification",
+        "checkedAt": "2026-12-08",
+        "publication": "pending remaining validation"
+      }
     },
     {
       "name": "스타킹노래방",
@@ -232,7 +248,13 @@
           "displayOrder": 2,
           "address": "광주광역시"
         }
-      ]
+      ],
+      "verification": {
+        "mapPlaceId": "ChIJjbfrskSJcTURJoccpyTNG4M",
+        "result": "exact map name found; precise district and address unavailable",
+        "checkedAt": "2026-12-08",
+        "publication": "pending remaining validation"
+      }
     },
     {
       "name": "글로벌노래방",
@@ -279,11 +301,11 @@
       ],
       "verification": {
         "board": "karaoke2",
-        "address": "광주광역시 서구 죽봉대로97번길 1 지하1층",
+        "address": "광주광역시 서구 죽봉대로97번길 1, 지하1층",
         "mapPlaceId": "ChIJTxPtEw6McTURXZ3NkFVQnsU",
         "evidenceUrl": "https://place.clariosync.com/region/%EC%A0%84%EB%82%A8%EA%B4%91%EC%A3%BC%ED%86%B5%ED%95%A9%ED%8A%B9%EB%B3%84%EC%8B%9C/%EC%84%9C%EA%B5%AC/%EA%B4%91%EC%B2%9C%EB%8F%99/%EB%85%B8%EB%9E%98%EB%B0%A9",
-        "result": "address matches; possible closure reported by secondary directory",
-        "publication": "hold until current operation independently verified",
+        "result": "secondary public-license directory reports closed; do not list as operating",
+        "publication": "hold: reported closed",
         "checkedAt": "2026-12-08"
       }
     },
@@ -483,7 +505,15 @@
           "displayOrder": 2,
           "address": "무안동 6-16"
         }
-      ]
+      ],
+      "verification": {
+        "board": "karaoke6",
+        "address": "목포시 해안로249번길 39 (무안동)",
+        "result": "public-license directory matches name and street address; license status listed operating",
+        "evidenceUrl": "https://db114.kr/place/food/%EC%A0%84%EB%82%A8/%EB%AA%A9%ED%8F%AC%EC%8B%9C/%EB%8B%A8%EB%9E%80%EC%A3%BC%EC%A0%90%EC%98%81%EC%97%85?page=9",
+        "checkedAt": "2026-12-08",
+        "publication": "pending remaining validation"
+      }
     },
     {
       "name": "영단란주점",
@@ -513,7 +543,15 @@
           "displayOrder": 2,
           "address": "산정동 1773-13 2층"
         }
-      ]
+      ],
+      "verification": {
+        "board": "karaoke6",
+        "address": "목포시 원산로59번길 11, 2층 (산정동)",
+        "result": "public-license and business-directory name/address matched under 심쿵코인노래연습장",
+        "evidenceUrl": "https://place.clariosync.com/p/6891586/%EC%8B%AC%EC%BF%B5%EC%BD%94%EC%9D%B8%EB%85%B8%EB%9E%98%EC%97%B0%EC%8A%B5%EC%9E%A5",
+        "checkedAt": "2026-12-08",
+        "publication": "pending remaining validation"
+      }
     }
   ]
 }
