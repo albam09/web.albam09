@@ -33,5 +33,26 @@ if(JSON.stringify(regionLabels)!==JSON.stringify(expectedLabels)){
 console.log('[package-public] PASS: all eight deployed region names and venue counts match the directory');
 console.log(`[package-public] PASS: public-only dist with ${dirs.length} asset/page directories; build source/SQL excluded`);
 
+// Final image discovery gate: inspect the actual output, not just the source sitemap.
+const imageSitemap=await fs.readFile(path.join(out,'sitemap.xml'),'utf8');
+const imageEntries=[...imageSitemap.matchAll(/<url>[\s\S]*?<\/url>/g)].map(m=>m[0]);
+const imageOrigin='https://albam09.com';
+const imagePageCache=new Map();
+const xmlEscape=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+for(const v of venueDirectory){
+ const landing=imageOrigin+'/page/'+v.board+'/';
+ const entry=imageEntries.find(e=>e.includes('<loc>'+landing+'</loc>'));
+ const expectedImage=xmlEscape(new URL(v.image,imageOrigin).href);
+ if(!entry||!entry.includes('<image:loc>'+expectedImage+'</image:loc>'))throw new Error('[package-public] Missing regional sitemap image: '+v.slug);
+ const asset=await fs.stat(path.join(out,v.image.replace(/^\//,''))).catch(()=>null);
+ if(!asset||!asset.isFile()||!asset.size)throw new Error('[package-public] Missing or empty published image: '+v.slug);
+ if(!imagePageCache.has(v.board))imagePageCache.set(v.board,await fs.readFile(path.join(out,'page',v.board,'index.html'),'utf8'));
+ const page=imagePageCache.get(v.board);
+ const imageTags=[...page.matchAll(/<img\b[^>]*>/gi)].map(m=>m[0]);
+ const matching=imageTags.filter(tag=>{const src=tag.match(/\bsrc=["']([^"']+)["']/i)?.[1];return src&&new URL(src,landing).href===new URL(v.image,imageOrigin).href;});
+ if(!matching.some(tag=>{const alt=tag.match(/\balt=["']([^"']+)["']/i)?.[1];return alt&&alt.trim()&&alt.includes(xmlEscape(v.name))&&(v.imageKind!=='illustration'||alt.includes('AI 제작 예시 이미지'));}))throw new Error('[package-public] Missing descriptive image ALT: '+v.slug);
+}
+console.log('[package-public] PASS: all '+venueDirectory.length+' venue images exist in dist, have descriptive ALT, and are in their regional sitemap entry');
+
 const snapshot=JSON.parse(await fs.readFile(path.join(root,'data/build/public-content-snapshot.json'),'utf8'));
 await fs.writeFile(path.join(out,'site-version.json'),JSON.stringify({version:'20261118-venue-exteriors',builtAt:new Date().toISOString(),publicContentVerifiedAt:snapshot.fetchedAt,venueCount:venueDirectory.length,mapRegions:10,commitRef:process.env.COMMIT_REF||null},null,2)+'\n');
