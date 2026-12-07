@@ -30,6 +30,9 @@ for(const n of [1,2,3,4,5,6,7,8]){
  const h=(s.match(/class="business-desc-fact business-desc-fact--hours"/g)||[]).length;
  hours+=h;
 }
+const room=read('page/room/index.html');
+totalCards+=(room.match(/class="business-desc-card"/g)||[]).length;
+hours+=(room.match(/class="business-desc-fact business-desc-fact--hours"/g)||[]).length;
 check(totalCards===v.length,'Missing venue information cards '+totalCards);
 for(const item of v){
  const s=read(`page/${item.board}/index.html`);

@@ -12,15 +12,15 @@ assert(Object.keys(promo).length===venues.length,'One individual introduction pe
 assert(new Set(Object.values(promo)).size===venues.length,'Duplicated venue intros detected');
 const escape=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let found=0;
-for(let i=1;i<=8;i++){
- const file=`page/karaoke${i}/index.html`,html=read(file);
+for(const board of ['room',...Array.from({length:8},(_,i)=>'karaoke'+(i+1))]){
+ const file=`page/${board}/index.html`,html=read(file);
  assert(!html.includes('지도 핀 좌표를 역조회한 위치입니다'),'Old pin warning appears: '+file);
  assert(!html.includes('이 번지에 해당 업소가 실제로 입점했는지는 확인되지 않았습니다'),'Old generic disclaimer appears: '+file);
  assert(!html.includes('등록 연락처'),'Redundant phone label appears: '+file);
  assert(!html.includes('class="directory-phone"'),'Phone repeated inside directory intro: '+file);
  assert(!html.includes('venue-call-link')&&!html.includes('공통 문의전화')&&!html.includes('업소 문의전화'),'Redundant venue-card phone links are prohibited: '+file);
  assert(!html.includes('directory-location-kind'),'Legacy generic context appears: '+file);
- const inBoard=venues.filter(v=>v.board===`karaoke${i}`);
+ const inBoard=venues.filter(v=>v.board===board);
  const cards=(html.match(/class="business-desc-card"/g)||[]).length;
  const intros=(html.match(/class="business-desc-card__intro"/g)||[]).length;
  assert(cards===inBoard.length&&intros===inBoard.length,`Card/intro mismatch in ${file}: ${cards}/${intros}/${inBoard.length}`);

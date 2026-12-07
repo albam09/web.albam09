@@ -51,7 +51,7 @@ const oldMapView=read('js/map-view.js');
 if(!pinMarker.test(oldMapView))throw Error('Map address data marker is missing');
 write('js/map-view.js',oldMapView.replace(pinMarker,()=>`/* PIN_ADDRESS_DATA_START */${serial(pinAddresses)}/* PIN_ADDRESS_DATA_END */`));
 for(const v of venues){
- if(!regions[v.board]||v.region!==regions[v.board].region)throw Error(`Region mismatch: ${v.slug}`);
+ if(v.region!==regions[v.board==='room'?v.originalBoard:v.board]?.region)throw Error(`Region mismatch: ${v.slug}`);
  if(!/^[a-z0-9_-]+$/i.test(v.slug)||!v.name)throw Error('Invalid directory entry');
  if(v.coordinateStatus==='address-coordinate-conflict'&&(v.lat!==null||v.lng!==null))throw Error('Conflicting coordinate must not be used as a map pin');
 }
@@ -202,6 +202,10 @@ for(const r of Object.values(regions)){
  write(file,s);
 }
 
+const roomItems=forBoard('room');
+let roomPage=block(read('page/room/index.html'),'ROOM_LIST',roomItems.map(v=>thumb(v)).join(''));
+roomPage=block(roomPage,'ROOM_INFO',businessInfo({label:'룸소주방 · 노래방'},roomItems));
+write('page/room/index.html',roomPage);
 let home=read('index.html');
 home=block(home,'HERO',nov7.home.hero);
 function homeSpotlight(v,index,total){
@@ -242,9 +246,9 @@ function homepageIntro(slug, text) {
  return text;
 }
 const copiedIntros=venues.filter(v=>venueIntros[v.slug]);
-const introCards=copiedIntros.map(v=>`<article class="ab09-index-intro-card"><h3>${esc(v.name)} · ${esc(regions[v.board].label)}</h3><p>${esc(homepageIntro(v.slug, venueIntros[v.slug]))}</p><a href="/page/${v.board}/#venue-${esc(v.slug)}">${esc(regions[v.board].label)} 위치 정보 확인</a></article>`).join('');
+const introCards=copiedIntros.map(v=>`<article class="ab09-index-intro-card"><h3>${esc(v.name)} · ${esc(v.board==='room'?v.area:regions[v.board].label)}</h3><p>${esc(homepageIntro(v.slug, venueIntros[v.slug]))}</p><a href="/page/${v.board}/#venue-${esc(v.slug)}">${esc(v.board==='room'?v.area:regions[v.board].label)} 위치 정보 확인</a></article>`).join('');
 const importedVenues=venues.filter(v=>v.secondaryDetailUrl);
-const importedIntroCards=importedVenues.map(v=>`<article class="ab09-index-intro-card ab09-index-new-intro-card"><h3>${esc(v.name)} · ${esc(regions[v.board].label)}</h3><p>${esc(uniqueVenueIntros[v.slug])}</p><a href="/page/${v.board}/#venue-${esc(v.slug)}">지역 안내 보기</a></article>`).join('');
+const importedIntroCards=importedVenues.map(v=>`<article class="ab09-index-intro-card ab09-index-new-intro-card"><h3>${esc(v.name)} · ${esc(v.board==='room'?v.area:regions[v.board].label)}</h3><p>${esc(uniqueVenueIntros[v.slug])}</p><a href="/page/${v.board}/#venue-${esc(v.slug)}">지역 안내 보기</a></article>`).join('');
 home=block(home,'HOME_DIRECTORY',`<section id="index-original-intros" class="business-description-section business-description-showcase info-fold-card info-guide-card"><details class="business-description-fold"><summary><span>등록 업소 소개 더보기 (${copiedIntros.length+importedVenues.length}건)</span><span class="business-description-fold__action" aria-hidden="true">보기</span></summary><div class="business-description-fold__content"><h2>광주·목포 등록 업소 기존 소개</h2><p class="directory-note">업소 상세 페이지의 소개 문구 중 일부 표현을 다듬었습니다. 이 내용은 업소 측의 소개 자료이며 사실 검증된 운영·가격 보증이 아닙니다.</p><div class="ab09-index-intro-grid">${introCards}</div>${importedVenues.length?`<h2>공개 등록 자료로 추가된 업소 안내</h2><p class="directory-note">아래 소개는 공개 지도 및 인허가 등록 자료를 바탕으로 작성했습니다. 현장 영업 및 시설 확인을 의미하지 않습니다.</p><div class="ab09-index-intro-grid">${importedIntroCards}</div>`:''}</div></details></section>`);
 home=block(home,'HOME_SECONDARY',nov7.home.secondary_guide.replaceAll('{{KARAOKE1_COUNT}}',String(forBoard('karaoke1').length)));
 const homeUrl='https://albam09.com/';
@@ -376,7 +380,7 @@ netlify=netlify.replace('command = "node scripts/check-release.mjs && node scrip
 write('netlify.toml',netlify);
 
 let sitemap=read('sitemap.xml');
-const changedPaths=new Set(['/',...Object.keys(regions).map(b=>`/page/${b}/`),'/map/',...Object.keys(regions).map(b=>`/map/${b}/`),...changedBbsPaths]);
+const changedPaths=new Set(['/','/page/room/','/map/room/',...Object.keys(regions).map(b=>`/page/${b}/`),'/map/',...Object.keys(regions).map(b=>`/map/${b}/`),...changedBbsPaths]);
 sitemap=sitemap.replace(/<url>[\s\S]*?<\/url>/g,entry=>{
  const loc=entry.match(/<loc>https:\/\/albam09\.com([^<]*)<\/loc>/)?.[1];
  if(!changedPaths.has(loc))return entry;
@@ -384,7 +388,7 @@ sitemap=sitemap.replace(/<url>[\s\S]*?<\/url>/g,entry=>{
 });
 // Keep image discovery in sync with the authoritative directory on every build.
 // Only list images actually rendered on their regional landing page.
-for(const r of Object.values(regions)){
+for(const r of [...Object.values(regions),{board:'room'}]){
  const url=regionUrl(r.board);
  const items=forBoard(r.board);
  if(!items.length)continue;
@@ -401,6 +405,10 @@ for(const r of Object.values(regions)){
  sitemap=sitemap.replace(/<url>[\s\S]*?<\/url>/g,entry=>{
   if(!entry.includes('<loc>'+url+'</loc>'))return entry;
   found=true;
+  entry=entry.replace(/<image:image>[\s\S]*?<\/image:image>/g,tag=>{
+   const src=tag.match(/<image:loc>([^<]+)<\/image:loc>/)?.[1];
+   return venues.some(v=>'https://albam09.com'+v.image===src)&&!urls.has(src)?'':tag;
+  });
   const existing=new Set([...entry.matchAll(/<image:loc>([^<]+)<\/image:loc>/g)].map(m=>m[1]));
   const add=[...urls].filter(u=>!existing.has(esc(u))).map(u=>'    <image:image><image:loc>'+esc(u)+'</image:loc></image:image>').join('\n');
   return add?entry.replace('</url>','\n'+add+'\n  </url>'):entry;
@@ -408,5 +416,5 @@ for(const r of Object.values(regions)){
  if(!found)throw Error('Regional image sitemap landing page missing: '+url);
 }
 write('sitemap.xml',sitemap);
-write('data/release.json',JSON.stringify({release,updatedAt:updated,directorySha256:createHash('sha256').update(serial(venues)).digest('hex'),venueCount:venues.length,regions:Object.fromEntries(Object.keys(regions).map(b=>[b,forBoard(b).length]))},null,2)+'\n');
+write('data/release.json',JSON.stringify({release,updatedAt:updated,directorySha256:createHash('sha256').update(serial(venues)).digest('hex'),venueCount:venues.length,regions:Object.fromEntries([...Object.keys(regions),'room'].map(b=>[b,forBoard(b).length]))},null,2)+'\n');
 console.log(`[search-build] ${release}: ${venues.length} venues; `+Object.keys(regions).map(b=>`${b}=${forBoard(b).length}`).join(', '));
