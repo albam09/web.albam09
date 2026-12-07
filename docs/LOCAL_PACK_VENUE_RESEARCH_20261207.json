@@ -1,6 +1,6 @@
 {
   "date": "2026-12-07",
-  "status": "profile-cross-check-in-progress",
+  "status": "release-source-prepared",
   "source": "OpenSEO Google mobile local_pack results; Gwangju and Mokpo search locations",
   "baseCommit": "fe2edd23ca312ca520bb357c05df90dc5ff93515",
   "existingDirectoryCount": 65,
@@ -105,7 +105,7 @@
     },
     {
       "name": "상무지구 노래방 유튜브",
-      "status": "pending-verification",
+      "status": "existing-alias-address-matched",
       "hits": [
         {
           "page": "index",
@@ -117,12 +117,15 @@
       "verification": {
         "profileLookup": "exact name returned no profile; not proof of closure",
         "checkedAt": "2026-12-08",
-        "publication": "hold until identity confirmed"
+        "publication": "excluded as alias",
+        "existingSlug": "youtube",
+        "evidenceUrl": "https://bizsurfing.com/p/969991/%EC%9C%A0%ED%8A%9C%EB%B8%8C-%EA%B0%80%EB%9D%BC%EC%98%A4%EC%BC%80",
+        "result": "same registered trading name and search address; no duplicate record created"
       }
     },
     {
       "name": "세븐코인노래방 광주상무점",
-      "status": "pending-verification",
+      "status": "source-prepared",
       "hits": [
         {
           "page": "index",
@@ -138,16 +141,18 @@
         "evidenceUrl": "https://www.placeview.co.kr/id/MjExNTY0Nzk5MiAg",
         "result": "address-corroborated",
         "imageKind": "illustration",
-        "publication": "included in source commit; live deployment not verified",
+        "publication": "included in release source; production deployment must be verified",
         "checkedAt": "2026-12-08",
         "phoneSource": "Google Maps public business listing",
-        "imageResolution": "320x213 provisional thumbnail",
-        "coordinates": "unverified; null"
+        "imageResolution": "960x640",
+        "coordinates": "unverified; null",
+        "slug": "seven-coin-sangmu",
+        "secondaryDetailStatus": "not-published"
       }
     },
     {
       "name": "빠담빠담 노래방 상무지구점",
-      "status": "pending-verification",
+      "status": "source-prepared",
       "hits": [
         {
           "page": "index",
@@ -172,16 +177,22 @@
         "board": "karaoke1",
         "address": "광주광역시 서구 상무연하로 29, 2층",
         "mapPlaceId": "ChIJda5DEgCJcTURinCTKzzMg48",
-        "evidenceUrl": "https://bizsurfing.com/p/960844/빠담빠담",
+        "evidenceUrl": "https://opengo.kr/5601fb590e887edf2cea2261",
         "result": "address-corroborated; same street address as existing garaoke-sangmu; distinct identity not yet confirmed",
         "imageKind": "illustration",
-        "publication": "pending remaining validation",
-        "checkedAt": "2026-12-08"
+        "publication": "included in release source; production deployment must be verified",
+        "checkedAt": "2026-12-08",
+        "category": "유흥주점",
+        "slug": "padam-sangmu",
+        "detailUrl": "/place/padam-sangmu/",
+        "secondaryDetailStatus": "not-published",
+        "imageResolution": "760x503-505",
+        "phone": null
       }
     },
     {
       "name": "데일리 룸소주방 광주본점",
-      "status": "pending-verification",
+      "status": "source-prepared",
       "hits": [
         {
           "page": "index",
@@ -202,12 +213,20 @@
         "mapPlaceId": "ChIJ1xlYbpOJcTUR1SXkxaX84hE",
         "result": "exact map name and street address matched; corrected region from search-result region",
         "checkedAt": "2026-12-08",
-        "publication": "pending remaining validation"
+        "publication": "included in release source; production deployment must be verified",
+        "category": "룸소주방",
+        "evidenceUrl": null,
+        "slug": "daily-room-gwangju",
+        "detailUrl": "/place/daily-room-gwangju/",
+        "secondaryDetailStatus": "not-published",
+        "imageKind": "illustration",
+        "imageResolution": "760x503-505",
+        "phone": null
       }
     },
     {
       "name": "상무지구 베트남 노래클럽",
-      "status": "pending-verification",
+      "status": "source-prepared",
       "hits": [
         {
           "page": "karaoke1",
@@ -234,12 +253,18 @@
         "googleMapsUrl": "https://www.google.com/maps?cid=11341140600492265302",
         "result": "exact profile matched; current operation not independently confirmed",
         "checkedAt": "2026-12-08",
-        "publication": "pending image and build verification"
+        "publication": "included in release source; production deployment must be verified",
+        "evidenceUrl": null,
+        "slug": "vietnam-song-club-sangmu",
+        "detailUrl": "/place/vietnam-song-club-sangmu/",
+        "secondaryDetailStatus": "not-published",
+        "imageKind": "illustration",
+        "imageResolution": "760x503-505"
       }
     },
     {
       "name": "코인싱어노래방",
-      "status": "pending-verification",
+      "status": "source-prepared",
       "hits": [
         {
           "page": "karaoke1",
@@ -254,12 +279,20 @@
         "mapPlaceId": "ChIJU-Gk9ECJcTURxE4vX1bswoA",
         "result": "exact map name and parcel matched; floor and telephone require verification",
         "checkedAt": "2026-12-08",
-        "publication": "pending remaining validation"
+        "publication": "included in release source; production deployment must be verified",
+        "category": "코인노래방",
+        "evidenceUrl": null,
+        "slug": "coin-singer-sangmu",
+        "detailUrl": "/place/coin-singer-sangmu/",
+        "secondaryDetailStatus": "not-published",
+        "imageKind": "illustration",
+        "imageResolution": "760x503-505",
+        "phone": null
       }
     },
     {
       "name": "스타킹노래방",
-      "status": "pending-verification",
+      "status": "held",
       "hits": [
         {
           "page": "karaoke2",
@@ -272,12 +305,12 @@
         "mapPlaceId": "ChIJjbfrskSJcTURJoccpyTNG4M",
         "result": "exact map name found; precise district and address unavailable",
         "checkedAt": "2026-12-08",
-        "publication": "pending remaining validation"
+        "publication": "hold: Gwangju metropolitan city address not verified; search finds Gyeonggi Gwangju namesake"
       }
     },
     {
       "name": "글로벌노래방",
-      "status": "pending-verification",
+      "status": "source-prepared",
       "hits": [
         {
           "page": "karaoke2",
@@ -293,13 +326,20 @@
         "phone": "01036041470",
         "phoneSource": "Google Maps business listing",
         "result": "exact map name and address; corrected region from 광천동 search",
-        "publication": "pending image and build verification",
-        "checkedAt": "2026-12-08"
+        "publication": "included in release source; production deployment must be verified",
+        "checkedAt": "2026-12-08",
+        "category": "노래방",
+        "evidenceUrl": null,
+        "slug": "global-karaoke-sangmu",
+        "detailUrl": "/place/global-karaoke-sangmu/",
+        "secondaryDetailStatus": "not-published",
+        "imageKind": "illustration",
+        "imageResolution": "760x503-505"
       }
     },
     {
       "name": "광천노래방",
-      "status": "pending-verification",
+      "status": "source-prepared",
       "hits": [
         {
           "page": "karaoke2",
@@ -313,14 +353,21 @@
         "address": "광주광역시 서구 광천동 106-46, 2층",
         "mapPlaceId": "ChIJmwPa2RGMcTURFQft6doV6bU",
         "result": "public-license address matched, trading name and current operation need check",
-        "publication": "pending independent address check and image",
+        "publication": "included in release source; production deployment must be verified",
         "checkedAt": "2026-12-08",
-        "evidenceUrl": "https://fst.purpleo.co.kr/view/10731"
+        "evidenceUrl": "https://fst.purpleo.co.kr/view/10731",
+        "category": "노래연습장",
+        "slug": "gwangcheon-karaoke",
+        "detailUrl": "/place/gwangcheon-karaoke/",
+        "secondaryDetailStatus": "not-published",
+        "imageKind": "illustration",
+        "imageResolution": "760x503-505",
+        "phone": null
       }
     },
     {
       "name": "울랄라노래방",
-      "status": "pending-verification",
+      "status": "held",
       "hits": [
         {
           "page": "karaoke2",
@@ -335,13 +382,13 @@
         "mapPlaceId": "ChIJTxPtEw6McTURXZ3NkFVQnsU",
         "evidenceUrl": "https://place.clariosync.com/region/%EC%A0%84%EB%82%A8%EA%B4%91%EC%A3%BC%ED%86%B5%ED%95%A9%ED%8A%B9%EB%B3%84%EC%8B%9C/%EC%84%9C%EA%B5%AC/%EA%B4%91%EC%B2%9C%EB%8F%99/%EB%85%B8%EB%9E%98%EB%B0%A9",
         "result": "secondary public-license directory reports closed; do not list as operating",
-        "publication": "hold: reported closed",
+        "publication": "hold: public license directory reports closed",
         "checkedAt": "2026-12-08"
       }
     },
     {
       "name": "풀빛섬노래방",
-      "status": "pending-verification",
+      "status": "held",
       "hits": [
         {
           "page": "karaoke2",
@@ -354,7 +401,7 @@
         "address": "광주광역시 북구 운용로 11 (운암동 111-3)",
         "evidenceUrl": "https://fst.purpleo.co.kr/view/11095",
         "result": "address matched; source listings disagree about floor; outside requested regions",
-        "publication": "hold: correct regional route needed",
+        "publication": "hold: Wunam-dong, outside requested region; no matching regional route",
         "checkedAt": "2026-12-08"
       }
     },
@@ -372,7 +419,7 @@
     },
     {
       "name": "술마시는킹콩노래방",
-      "status": "pending-verification",
+      "status": "source-prepared",
       "hits": [
         {
           "page": "karaoke3",
@@ -393,18 +440,24 @@
         "lat": 35.1641382,
         "lng": 126.9026745,
         "phone": "0625144226",
-        "category": "술집",
+        "category": "주점",
         "coordinateSource": "Google Business Profile via OpenSEO; published pin, not surveyed",
         "phoneSource": "Google Business Profile public business contact",
         "googleMapsUrl": "https://www.google.com/maps?cid=17663641200257394663",
         "result": "exact profile matched; current operation not independently confirmed",
         "checkedAt": "2026-12-08",
-        "publication": "pending image and build verification"
+        "publication": "included in release source; production deployment must be verified",
+        "evidenceUrl": null,
+        "slug": "kingkong-song-pub",
+        "detailUrl": "/place/kingkong-song-pub/",
+        "secondaryDetailStatus": "not-published",
+        "imageKind": "illustration",
+        "imageResolution": "760x503-505"
       }
     },
     {
       "name": "로또노래방",
-      "status": "pending-verification",
+      "status": "source-prepared",
       "hits": [
         {
           "page": "karaoke3",
@@ -431,12 +484,18 @@
         "googleMapsUrl": "https://www.google.com/maps?cid=531644883804081267",
         "result": "exact profile matched; current operation not independently confirmed",
         "checkedAt": "2026-12-08",
-        "publication": "pending image and build verification"
+        "publication": "included in release source; production deployment must be verified",
+        "evidenceUrl": null,
+        "slug": "lotto-karaoke-sinan",
+        "detailUrl": "/place/lotto-karaoke-sinan/",
+        "secondaryDetailStatus": "not-published",
+        "imageKind": "illustration",
+        "imageResolution": "760x503-505"
       }
     },
     {
       "name": "지니노래홀",
-      "status": "pending-verification",
+      "status": "held",
       "hits": [
         {
           "page": "karaoke3",
@@ -448,12 +507,12 @@
       "verification": {
         "profileLookup": "exact name returned no profile; not proof of closure",
         "checkedAt": "2026-12-08",
-        "publication": "hold until identity confirmed"
+        "publication": "hold: conflicting address: historical license lists Jini at Jungheung-ro 77, Jiji at Jadongcha-ro 68; identity unresolved"
       }
     },
     {
       "name": "질러노래방",
-      "status": "pending-verification",
+      "status": "source-prepared",
       "hits": [
         {
           "page": "karaoke4",
@@ -474,12 +533,18 @@
         "googleMapsUrl": "https://www.google.com/maps?cid=9723174207737328579",
         "result": "exact profile matched; current operation not independently confirmed",
         "checkedAt": "2026-12-08",
-        "publication": "pending image and build verification"
+        "publication": "included in release source; production deployment must be verified",
+        "evidenceUrl": null,
+        "slug": "jilleo-karaoke-yongbong",
+        "detailUrl": "/place/jilleo-karaoke-yongbong/",
+        "secondaryDetailStatus": "not-published",
+        "imageKind": "illustration",
+        "imageResolution": "760x503-505"
       }
     },
     {
       "name": "오렌지룸소주방",
-      "status": "pending-verification",
+      "status": "source-prepared",
       "hits": [
         {
           "page": "karaoke4",
@@ -491,12 +556,22 @@
       "verification": {
         "profileLookup": "exact name returned no profile; not proof of closure",
         "checkedAt": "2026-12-08",
-        "publication": "hold until identity confirmed"
+        "publication": "included in release source; production deployment must be verified",
+        "board": "karaoke4",
+        "address": "광주광역시 북구 저불로 60, 지상3층 (용봉동)",
+        "category": "유흥주점",
+        "evidenceUrl": "https://xn--hq1bk10a0wb12g.kr/facility/nightlife-facility-12n9gt3/",
+        "slug": "orange-room-yongbong",
+        "detailUrl": "/place/orange-room-yongbong/",
+        "secondaryDetailStatus": "not-published",
+        "imageKind": "illustration",
+        "imageResolution": "760x503-505",
+        "phone": null
       }
     },
     {
       "name": "펀노래방",
-      "status": "pending-verification",
+      "status": "source-prepared",
       "hits": [
         {
           "page": "karaoke4",
@@ -517,12 +592,18 @@
         "googleMapsUrl": "https://www.google.com/maps?cid=13074612913199213123",
         "result": "exact profile matched; current operation not independently confirmed",
         "checkedAt": "2026-12-08",
-        "publication": "pending image and build verification"
+        "publication": "included in release source; production deployment must be verified",
+        "evidenceUrl": null,
+        "slug": "fun-karaoke-yongbong",
+        "detailUrl": "/place/fun-karaoke-yongbong/",
+        "secondaryDetailStatus": "not-published",
+        "imageKind": "illustration",
+        "imageResolution": "760x503-505"
       }
     },
     {
       "name": "KTV베트남 노래방",
-      "status": "pending-verification",
+      "status": "source-prepared",
       "hits": [
         {
           "page": "karaoke5",
@@ -543,18 +624,24 @@
         "lat": 35.2194358,
         "lng": 126.8438213,
         "phone": "01079777285",
-        "category": "유흥업소",
+        "category": "유흥주점",
         "coordinateSource": "Google Business Profile via OpenSEO; published pin, not surveyed",
         "phoneSource": "Google Business Profile public business contact",
         "googleMapsUrl": "https://www.google.com/maps?cid=16031396322868551592",
         "result": "exact profile matched; current operation not independently confirmed",
         "checkedAt": "2026-12-08",
-        "publication": "pending image and build verification"
+        "publication": "included in release source; production deployment must be verified",
+        "evidenceUrl": null,
+        "slug": "ktv-vietnam-cheomdan",
+        "detailUrl": "/place/ktv-vietnam-cheomdan/",
+        "secondaryDetailStatus": "not-published",
+        "imageKind": "illustration",
+        "imageResolution": "760x503-505"
       }
     },
     {
       "name": "진주노래방",
-      "status": "pending-verification",
+      "status": "source-prepared",
       "hits": [
         {
           "page": "karaoke5",
@@ -572,12 +659,22 @@
       "verification": {
         "profileLookup": "exact name returned no profile; not proof of closure",
         "checkedAt": "2026-12-08",
-        "publication": "hold until identity confirmed"
+        "publication": "included in release source; production deployment must be verified",
+        "board": "karaoke5",
+        "address": "광주광역시 광산구 첨단중앙로170번길 36, 2층 (쌍암동)",
+        "category": "유흥주점",
+        "evidenceUrl": "https://db114.kr/place/food/%EC%A0%84%EB%82%A8/%EA%B4%91%EC%82%B0%EA%B5%AC/%EC%9C%A0%ED%9D%A5%EC%A3%BC%EC%A0%90%EC%98%81%EC%97%85?page=4",
+        "slug": "jinju-cheomdan",
+        "detailUrl": "/place/jinju-cheomdan/",
+        "secondaryDetailStatus": "not-published",
+        "imageKind": "illustration",
+        "imageResolution": "760x503-505",
+        "phone": null
       }
     },
     {
       "name": "락휴 테마파크",
-      "status": "pending-verification",
+      "status": "source-prepared",
       "hits": [
         {
           "page": "karaoke5",
@@ -592,18 +689,24 @@
         "lat": 35.2139604,
         "lng": 126.8443904,
         "phone": null,
-        "category": "전자오락실",
+        "category": "전자오락실·코인노래방",
         "coordinateSource": "Google Business Profile via OpenSEO; published pin, not surveyed",
         "phoneSource": null,
         "googleMapsUrl": "https://www.google.com/maps?cid=711482210131308786",
         "result": "exact profile matched; current operation not independently confirmed",
         "checkedAt": "2026-12-08",
-        "publication": "pending image and build verification"
+        "publication": "included in release source; production deployment must be verified",
+        "evidenceUrl": "https://shadowneo.net/2407",
+        "slug": "rockhue-theme-cheomdan",
+        "detailUrl": "/place/rockhue-theme-cheomdan/",
+        "secondaryDetailStatus": "not-published",
+        "imageKind": "illustration",
+        "imageResolution": "760x503-505"
       }
     },
     {
       "name": "광주 노래방 한국인20대",
-      "status": "pending-verification",
+      "status": "held",
       "hits": [
         {
           "page": "karaoke5",
@@ -615,12 +718,12 @@
       "verification": {
         "profileLookup": "exact name returned no profile; not proof of closure",
         "checkedAt": "2026-12-08",
-        "publication": "hold until identity confirmed"
+        "publication": "hold: no independently established venue identity"
       }
     },
     {
       "name": "고래노래방",
-      "status": "pending-verification",
+      "status": "source-prepared",
       "hits": [
         {
           "page": "karaoke6",
@@ -647,12 +750,18 @@
         "googleMapsUrl": "https://www.google.com/maps?cid=12590788180863764919",
         "result": "exact profile matched; current operation not independently confirmed",
         "checkedAt": "2026-12-08",
-        "publication": "pending image and build verification"
+        "publication": "included in release source; production deployment must be verified",
+        "evidenceUrl": null,
+        "slug": "whale-karaoke-mokpo",
+        "detailUrl": "/place/whale-karaoke-mokpo/",
+        "secondaryDetailStatus": "not-published",
+        "imageKind": "illustration",
+        "imageResolution": "760x503-505"
       }
     },
     {
       "name": "키스노래홀단란주점",
-      "status": "pending-verification",
+      "status": "source-prepared",
       "hits": [
         {
           "page": "karaoke6",
@@ -667,12 +776,19 @@
         "result": "public-license directory matches name and street address; license status listed operating",
         "evidenceUrl": "https://db114.kr/place/food/%EC%A0%84%EB%82%A8/%EB%AA%A9%ED%8F%AC%EC%8B%9C/%EB%8B%A8%EB%9E%80%EC%A3%BC%EC%A0%90%EC%98%81%EC%97%85?page=9",
         "checkedAt": "2026-12-08",
-        "publication": "pending remaining validation"
+        "publication": "included in release source; production deployment must be verified",
+        "category": "단란주점",
+        "slug": "kiss-songhall-mokpo",
+        "detailUrl": "/place/kiss-songhall-mokpo/",
+        "secondaryDetailStatus": "not-published",
+        "imageKind": "illustration",
+        "imageResolution": "760x503-505",
+        "phone": null
       }
     },
     {
       "name": "영단란주점",
-      "status": "pending-verification",
+      "status": "source-prepared",
       "hits": [
         {
           "page": "karaoke6",
@@ -699,12 +815,18 @@
         "googleMapsUrl": "https://www.google.com/maps?cid=8509534197725623034",
         "result": "exact profile matched; current operation not independently confirmed",
         "checkedAt": "2026-12-08",
-        "publication": "pending image and build verification"
+        "publication": "included in release source; production deployment must be verified",
+        "evidenceUrl": null,
+        "slug": "young-pub-mokpo",
+        "detailUrl": "/place/young-pub-mokpo/",
+        "secondaryDetailStatus": "not-published",
+        "imageKind": "illustration",
+        "imageResolution": "960x640"
       }
     },
     {
       "name": "심쿵코인노래방",
-      "status": "pending-verification",
+      "status": "source-prepared",
       "hits": [
         {
           "page": "karaoke6",
@@ -719,16 +841,30 @@
         "result": "exact profile matched; current operation not independently confirmed",
         "evidenceUrl": "https://place.clariosync.com/p/6891586/%EC%8B%AC%EC%BF%B5%EC%BD%94%EC%9D%B8%EB%85%B8%EB%9E%98%EC%97%B0%EC%8A%B5%EC%9E%A5",
         "checkedAt": "2026-12-08",
-        "publication": "pending image and build verification",
+        "publication": "included in release source; production deployment must be verified",
         "lat": 34.8056467,
         "lng": 126.3746916,
         "phone": null,
-        "category": "노래방",
+        "category": "코인노래연습장",
         "coordinateSource": "Google Business Profile via OpenSEO; published pin, not surveyed",
         "phoneSource": null,
-        "googleMapsUrl": "https://www.google.com/maps?cid=2844299449822782405"
+        "googleMapsUrl": "https://www.google.com/maps?cid=2844299449822782405",
+        "slug": "heart-coin-mokpo",
+        "detailUrl": "/place/heart-coin-mokpo/",
+        "secondaryDetailStatus": "not-published",
+        "imageKind": "illustration",
+        "imageResolution": "960x640"
       }
     }
   ],
-  "profileLookupLimit": "OpenSEO organization credits exhausted on the final lookup; no further paid lookup attempted."
+  "profileLookupLimit": "OpenSEO organization credits exhausted on the final lookup; no further paid lookup attempted.",
+  "summary": {
+    "candidateCount": 27,
+    "existingOrAlias": 3,
+    "releaseListings": 19,
+    "held": 5,
+    "directoryCount": 84,
+    "secondaryDeployment": "not-published",
+    "deploymentVerification": "pending"
+  }
 }

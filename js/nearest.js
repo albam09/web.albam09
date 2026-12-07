@@ -309,7 +309,7 @@
   function listPagePlaces(regionFilter) {
     var region = normalizeRegion(regionFilter);
     var places = getPlaces().filter(function (p) {
-      return p && p.lat!==null && p.lng!==null && p.lat!=='' && p.lng!=='' &&
+      return p && String(p.phone || '').replace(/\D/g,'').length >= 8 && p.lat!==null && p.lng!==null && p.lat!=='' && p.lng!=='' &&
         Number.isFinite(Number(p.lat)) && Number.isFinite(Number(p.lng)) &&
         Math.abs(Number(p.lat))<=90 && Math.abs(Number(p.lng))<=180;
     });
