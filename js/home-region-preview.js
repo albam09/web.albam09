@@ -14,12 +14,14 @@
   const venueLink=v=>'/map/'+encodeURIComponent(v.board)+'/?venue='+encodeURIComponent(v.slug);
   function cardMarkup(v,index,total){
     const img=String(v.image||'');
+    const illustration=v.imageKind==='illustration';
+    const alt=[v.area&&!String(v.name).includes(v.area)?v.area:'',v.name,illustration?'AI 제작 예시 이미지 (실제 업소 사진 아님)':'등록 이미지'].filter(Boolean).join(' ');
     return '<a class="ab09-spotlight" href="'+attr(venueLink(v))+'" aria-label="'+attr(v.name)+' 지도 위치 보기">'+
-      '<span class="ab09-spotlight__media"><img src="'+attr(img)+'" alt="'+attr(v.name)+' 등록 이미지" loading="lazy" decoding="async"></span>'+
+      '<span class="ab09-spotlight__media"><img src="'+attr(img)+'" alt="'+attr(alt)+'" loading="lazy" decoding="async"></span>'+
       '<span class="ab09-spotlight__veil" aria-hidden="true"></span>'+
       '<span class="ab09-spotlight__content">'+
         '<span class="ab09-spotlight__eyebrow">VENUE <b>'+String(index+1).padStart(2,'0')+' / '+String(total).padStart(2,'0')+'</b></span>'+
-        '<strong class="ab09-spotlight__name">'+esc(v.name)+'</strong>'+
+        '<strong class="ab09-spotlight__name">'+esc(v.name)+'</strong>'+(illustration?'<small class="venue-image-disclosure">AI 제작 예시 이미지</small>':'')+
         '<span class="ab09-spotlight__cta">지도에서 보기 <span aria-hidden="true">↗</span></span>'+
       '</span></a>';
   }
