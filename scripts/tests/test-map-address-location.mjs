@@ -28,6 +28,14 @@ assert.equal(G.heading({webkitCompassHeading:0,webkitCompassAccuracy:-1}),null);
 assert.equal(G.heading({alpha:0,beta:0,gamma:0,absolute:true},90),90);
 assert.equal(G.cardinal(0),'북');assert.equal(G.cardinal(90),'동');assert.equal(G.cardinal(180),'남');assert.equal(G.cardinal(270),'서');
 assert.ok(G.smooth(359,1) >359,'Cross north on the short arc');
+assert.equal(G.heading({alpha:0,beta:0,gamma:45,absolute:true}),0,'Sideways tilt must not turn north into west');
+assert.equal(G.heading({alpha:270,beta:90,gamma:0,absolute:true}),90);
+assert.equal(G.heading({webkitCompassHeading:355},90),85);
+assert.equal(G.bearing({lat:0,lng:0},{lat:0,lng:1}),90);
+assert.equal(G.turnText(350,10),'오른쪽 약 20°');
+assert.equal(G.turnText(10,350),'왼쪽 약 20°');
+assert.equal(G.turnText(359,1),'정면');
+assert.equal(G.turnText(0,180),'뒤쪽');
 const handlers=new Map(),docHandlers=new Map(),timers=new Map(),positions=[],headings=[],states=[],cleared=[];
 let sequence=0,timerId=0,success,fail,permissionCalls=0;
 const w={isSecureContext:true,screen:{orientation:{angle:0}},navigator:{geolocation:{watchPosition(ok,no,options){sequence++;success=ok;fail=no;assert.equal(options.enableHighAccuracy,true);return sequence;},clearWatch(id){cleared.push(id);}}},
@@ -43,6 +51,8 @@ assert.equal(positions[0].accuracy,27);assert.equal(headings.length,0,'GPS trave
 await Promise.all([control.enableHeading(),control.enableHeading()]);assert.equal(permissionCalls,1);
 handlers.get('deviceorientation')({alpha:90,absolute:false});assert.equal(headings.length,0);
 handlers.get('deviceorientationabsolute')({alpha:270,beta:0,gamma:0,absolute:true});assert.equal(headings.at(-1),90);
+handlers.get('deviceorientationabsolute')({alpha:180,beta:0,gamma:0,absolute:true});assert.equal(headings.at(-1),180,'A single turn must reach its final bearing');
+handlers.get('deviceorientation')({webkitCompassHeading:0,webkitCompassAccuracy:-1});assert.equal(headings.at(-1),null);
 w.document.hidden=true;docHandlers.get('visibilitychange')();assert.deepEqual(cleared,[1]);assert.equal(headings.at(-1),null);
 w.document.hidden=false;docHandlers.get('visibilitychange')();assert.equal(sequence,2);
 fail({code:1});assert.equal(states.at(-1).status,'denied');assert.deepEqual(cleared,[1,2]);

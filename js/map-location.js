@@ -10,17 +10,32 @@
   }
   if(event.absolute!==true||!Number.isFinite(event.alpha))return null;
   const {alpha,beta,gamma}=event;
-  // W3C's back-of-screen vector when the device is held upright.
-  if(Number.isFinite(beta)&&Number.isFinite(gamma)&&(Math.abs(beta)>30||Math.abs(gamma)>30)){
-   const a=alpha*Math.PI/180,b=beta*Math.PI/180,g=gamma*Math.PI/180;
-   const x=-Math.cos(a)*Math.sin(g)-Math.sin(a)*Math.sin(b)*Math.cos(g);
-   const y=-Math.sin(a)*Math.sin(g)+Math.cos(a)*Math.sin(b)*Math.cos(g);
-   if(Math.hypot(x,y)>.25)return wrap(Math.atan2(x,y)*180/Math.PI);
-  }
-  return wrap(360-alpha+screenAngle);
+  if(!Number.isFinite(beta)||!Number.isFinite(gamma))return wrap(360-alpha+screenAngle);
+  // Project the screen's top edge onto the ground. As it points skyward,
+  // blend toward the rear camera axis. Sideways roll alone is not a turn.
+  const rad=Math.PI/180,a=alpha*rad,b=beta*rad,g=gamma*rad,t=screenAngle*rad;
+  const sa=Math.sin(a),ca=Math.cos(a),sb=Math.sin(b),cb=Math.cos(b),sg=Math.sin(g),cg=Math.cos(g);
+  const sx=Math.sin(t),sy=Math.cos(t);
+  const east=sx*(ca*cg-sa*sb*sg)-sy*sa*cb;
+  const north=sx*(sa*cg+ca*sb*sg)+sy*ca*cb;
+  const up=-sx*cb*sg+sy*sb;
+  const blend=Math.max(0,Math.min(1,(up-.6)/.35));
+  const x=east*(1-blend)-blend*(ca*sg+sa*sb*cg);
+  const y=north*(1-blend)+blend*(-sa*sg+ca*sb*cg);
+  return Math.hypot(x,y)<.05?null:wrap(Math.atan2(x,y)/rad);
  }
  const smooth=(previous,next,factor=.28)=>previous===null?next:wrap(previous+(wrap(next-previous+180)-180)*factor);
  const cardinal=value=>['북','북동','동','남동','남','남서','서','북서'][Math.round(wrap(value)/45)%8];
+ function bearing(from,to){
+  const rad=Math.PI/180,a=from.lat*rad,b=to.lat*rad,d=(to.lng-from.lng)*rad;
+  return wrap(Math.atan2(Math.sin(d)*Math.cos(b),Math.cos(a)*Math.sin(b)-Math.sin(a)*Math.cos(b)*Math.cos(d))/rad);
+ }
+ function turnText(facing,target){
+  const delta=wrap(target-facing+180)-180,amount=Math.round(Math.abs(delta));
+  if(amount<=12)return '정면';
+  if(amount>=168)return '뒤쪽';
+  return (delta>0?'오른쪽':'왼쪽')+' 약 '+amount+'°';
+ }
  function createController({platform,onPosition=()=>{},onHeading=()=>{},onState=()=>{}}){
   const w=platform;let watch=null,watchGeneration=0,wantLocation=false,wantHeading=false,headingGranted=false,permissionPending=null,listening=false,lastHeading=null,headingTimer=null,disposed=false;
   const state=(kind,status,extra={})=>onState({kind,status,...extra});
@@ -45,15 +60,31 @@
   }
   function locate(){wantLocation=true;startWatch();}
   function sensor(event){
-   if(!wantHeading||disposed)return;const value=heading(event,angle());if(value===null)return;
-   lastHeading=smooth(lastHeading,value);onHeading(lastHeading);state('heading','ready',{heading:lastHeading});
+   if(!wantHeading||disposed)return;
+   const value=heading(event,angle());
+   if(value===null){
+    if(lastHeading!==null&&Number.isFinite(event.webkitCompassAccuracy)&&event.webkitCompassAccuracy<0){
+     w.clearTimeout(headingTimer);lastHeading=null;onHeading(null);state('heading','unavailable');
+    }
+    return;
+   }
+   // Keep the last reading accurate even if the sensor stops after a turn.
+   // The map animates the shortest arc between samples.
+   const next=wrap(Math.round(value));
+   if(next!==lastHeading){
+    lastHeading=next;onHeading(next);state('heading','ready',{heading:next});
+   }
    w.clearTimeout(headingTimer);headingTimer=w.setTimeout(()=>{lastHeading=null;onHeading(null);state('heading','unavailable');},15000);
   }
   function detach(){if(listening){w.removeEventListener('deviceorientationabsolute',sensor);w.removeEventListener('deviceorientation',sensor);listening=false;}w.clearTimeout(headingTimer);lastHeading=null;onHeading(null);}
   function attach(){
    if(listening||!wantHeading||disposed)return;listening=true;
    w.addEventListener('deviceorientationabsolute',sensor);w.addEventListener('deviceorientation',sensor);
-   state('heading','waiting');headingTimer=w.setTimeout(()=>state('heading','unsupported'),6500);
+   waitForReading();
+  }
+  function waitForReading(){
+   w.clearTimeout(headingTimer);state('heading','waiting');
+   headingTimer=w.setTimeout(()=>state('heading','unsupported'),6500);
   }
   async function enableHeading(){
    if(disposed)return;
@@ -68,16 +99,16 @@
      const permission=await permissionPending;
      if(permission!=='granted'){wantHeading=false;state('heading','denied');return;}
     }
-    headingGranted=true;if(wantHeading&&!disposed)attach();
+    headingGranted=true;if(wantHeading&&!disposed){if(listening&&lastHeading===null)waitForReading();else attach();}
    }catch{wantHeading=false;state('heading','denied');}
   }
   function stop(){wantLocation=false;wantHeading=false;clearWatch();detach();state('location','off');state('heading','off');}
-  function visibility(){if(w.document.hidden){clearWatch();detach();state('location',wantLocation?'paused':'off');}else{if(wantLocation)startWatch();if(wantHeading&&headingGranted)attach();}}
+  function visibility(){if(w.document.hidden){clearWatch();detach();state('heading','off');state('location',wantLocation?'paused':'off');}else{if(wantLocation)startWatch();if(wantHeading&&headingGranted)attach();}}
   function pagehide(){clearWatch();detach();}
   function pageshow(){if(wantLocation)startWatch();if(wantHeading&&headingGranted)attach();}
   w.document.addEventListener('visibilitychange',visibility);w.addEventListener('pagehide',pagehide);w.addEventListener('pageshow',pageshow);
   function destroy(){stop();disposed=true;w.document.removeEventListener('visibilitychange',visibility);w.removeEventListener('pagehide',pagehide);w.removeEventListener('pageshow',pageshow);}
   return {locate,enableHeading,stop,destroy};
  }
- return {wrap,heading,smooth,cardinal,createController};
+ return {wrap,heading,smooth,cardinal,bearing,turnText,createController};
 });

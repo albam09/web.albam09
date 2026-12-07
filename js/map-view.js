@@ -27,6 +27,8 @@
  };
  let searchTimer=0,follow=false,keepFocus=false;
  const stopFollowing=()=>{follow=false;};
+ let directionTarget=null,refreshDirection=()=>{};
+ function setDirectionTarget(p){directionTarget=p&&D.hasPoint(p)?p:null;refreshDirection();}
  const preloaded=Object.fromEntries(rows.filter(p=>p.pinAddress&&D.hasPoint(p)).map(p=>[pointKey(p),p.pinAddress]));
  const addresses=window.ALBAM09_MAP_ADDRESS?.createClient({key:window.ALBAM09_MAP_PROVIDER?.kakaoJavascriptKey||'',platform:window,preloaded});
  const Geo=window.ALBAM09_MAP_LOCATION;
@@ -50,7 +52,7 @@
  function setLabel(value,description){title.firstChild.textContent=value;note.textContent=description;}
  function updateQuery(values,path){try{const url=new URL(location.href);if(path)url.pathname=path;for(const [k,v] of Object.entries(values)){if(v===null)url.searchParams.delete(k);else url.searchParams.set(k,v);}history.replaceState(null,'',url.pathname+url.search+url.hash);}catch{}}
  function usable(){const r=main.getBoundingClientRect(),p=panel.getBoundingClientRect();return {left:mobile.matches?10:Math.min(p.width+28,r.width*.48),top:12,right:r.width-12,bottom:r.height-(mobile.matches?p.height+30:26)};}
- function closePopup(){clearTimeout(searchTimer);selected=null;popup.hidden=true;popup.style.display='none';popupRows=[];updateQuery({venue:null});renderMarkers();syncActive();}
+ function closePopup(){setDirectionTarget(null);clearTimeout(searchTimer);selected=null;popup.hidden=true;popup.style.display='none';popupRows=[];updateQuery({venue:null});renderMarkers();syncActive();}
  function syncActive(){list.querySelectorAll('[data-venue]').forEach(el=>{const on=el.dataset.venue===selected?.slug;el.classList.toggle('active',on);el.setAttribute('aria-pressed',String(on));});}
  function renderList(){
   const items=filtered();count.textContent='('+items.length+')';list.replaceChildren();
@@ -116,7 +118,7 @@
   const center=map.project([point.lat,point.lng],zoom).add(map.getSize().divideBy(2)).subtract(target);
   map.setView(map.unproject(center,zoom),zoom,{animate:false});
  }
- function showGroup(){
+ function showGroup(){setDirectionTarget(null);
   popup.hidden=false;popup.style.display='block';popup.setAttribute('role','dialog');popup.setAttribute('aria-label','같은 위치의 업소 선택');
   popup.innerHTML='<button type="button" class="map-popup-close" aria-label="정보창 닫기">×</button><h2 class="pop-title">같은 위치의 업소</h2><div class="map-group-list">'+popupRows.map(p=>`<button type="button" data-group-venue="${esc(p.slug)}">${esc(p.name)}</button>`).join('')+'</div>';
   popup.querySelector('.map-popup-close').onclick=closePopup;popup.querySelectorAll('[data-group-venue]').forEach(b=>b.onclick=()=>select(bySlug.get(b.dataset.groupVenue),true));positionPopup();
@@ -150,7 +152,7 @@
  }
  function fit(items,maxZoom=16){const points=items.filter(D.hasPoint);if(!points.length)return;const u=usable();map.stop();map.fitBounds(L.latLngBounds(points.map(p=>[p.lat,p.lng])),{paddingTopLeft:[u.left,u.top+32],paddingBottomRight:[main.clientWidth-u.right,main.clientHeight-u.bottom],maxZoom,animate:false});}
  function select(p,focus){
-  if(!p)return;clearTimeout(searchTimer);stopFollowing();map.stop();selected=p;keepFocus=!!focus;
+  if(!p)return;clearTimeout(searchTimer);stopFollowing();map.stop();selected=p;setDirectionTarget(p);keepFocus=!!focus;
   if(visible!==null&&!visible.has(p.slug)){visible=new Set(rows.filter(x=>x.board===p.board).map(x=>x.slug));setLabel(p.area+' 지도 · 업소 ',p.area+' 업소 목록입니다.');}
   if(mobile.matches)setCollapsed(true);
   renderList();renderMarkers();
@@ -162,13 +164,13 @@
   document.title=p.name+' 위치 지도 | 광주버블여지도';
  }
  function markChip(chip){document.querySelectorAll('#quick .chip').forEach(b=>{const on=b===chip;b.classList.toggle('selected-area',on);b.setAttribute('aria-pressed',String(on));});}
- function showArea(chip){clearTimeout(searchTimer);
+ function showArea(chip){setDirectionTarget(null);clearTimeout(searchTimer);
   selected=null;popup.hidden=true;popup.style.display='none';search.value='';const label=chip.textContent.trim(),point={lat:Number(chip.dataset.lat),lng:Number(chip.dataset.lng)},items=D.region(rows,label,point);
   visible=new Set(items.map(p=>p.slug));markChip(chip);setCollapsed(false);setLabel(label+(D.boards[label]?' 등록 업소 ':' 인근 업소 '),items.length?label+'에서 찾는 업소 '+items.length+'곳입니다.':'현재 이 지역에 등록된 업소가 없습니다.');renderList();renderMarkers();
   if(items.some(D.hasPoint))fit(items);else if(D.hasPoint(point))map.setView([point.lat,point.lng],15,{animate:false});
   updateQuery({venue:null,area:label,scope:null});
  }
- function restore(all){clearTimeout(searchTimer);
+ function restore(all){setDirectionTarget(null);clearTimeout(searchTimer);
   selected=null;popup.hidden=true;popup.style.display='none';search.value='';const board=currentBoard();visible=all||!board?null:new Set(rows.filter(p=>p.board===board).map(p=>p.slug));
   markChip(null);setCollapsed(false);setLabel(all?'전체 지역 지도 · 업소 ':baseTitle,baseNote);renderList();renderMarkers();fit(filtered(),all?15:17);updateQuery({venue:null,area:null,scope:all?'all':null});
  }
@@ -182,6 +184,7 @@
   const exact=items.filter(p=>D.normalize(p.name)===q);
   const match=exact.length===1?exact[0]:items.length===1?items[0]:null;
   if(q&&match){select(match,true);if(submit)search.blur();return;}
+  setDirectionTarget(null);
   selected=null;popup.hidden=true;popup.style.display='none';setCollapsed(false);
   renderList();renderMarkers();fit(items,17);updateQuery({venue:null});
   if(submit)search.blur();
@@ -209,33 +212,64 @@
  // Keep the current device's position separate from the venue marker layer.
  if(Geo){
   const toolbar=document.createElement('section');toolbar.className='map-personal-toolbar';toolbar.setAttribute('aria-label','내 위치와 방향');
-  toolbar.innerHTML='<div class="map-personal-actions"><button type="button" id="map-locate">◎ 내 위치 확인</button><button type="button" id="map-heading">➤ 바라보는 방향</button><button type="button" id="map-location-stop" hidden>표시 끄기</button></div><p class="map-personal-status" aria-live="polite">위치와 방향은 버튼을 눌러 확인하세요.</p>';
+  toolbar.innerHTML='<div class="map-personal-actions"><button type="button" id="map-locate">◎ 내 위치 확인</button><button type="button" id="map-heading" aria-label="바라보는 방향 확인 및 내 위치로 이동"><span class="heading-dial" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 2 27 27 16 21 5 27Z" fill="#47cfff" stroke="white" stroke-width="2" stroke-linejoin="round"/></svg></span><span class="heading-text">바라보는 방향</span></button><button type="button" id="map-location-stop" hidden>표시 끄기</button></div><p class="map-target-direction" hidden></p><p class="map-personal-status" aria-live="polite">위치와 방향은 버튼을 눌러 확인하세요.</p>';
   document.getElementById('quick').after(toolbar);
   const locateButton=toolbar.querySelector('#map-locate'),headingButton=toolbar.querySelector('#map-heading'),stopButton=toolbar.querySelector('#map-location-stop'),statusLine=toolbar.querySelector('.map-personal-status');
   let userMarker=null,accuracyCircle=null,lastPosition=null,currentHeading=null,locationMessage='',headingMessage='';
-  const updateStatus=()=>{statusLine.textContent=[locationMessage,headingMessage].filter(Boolean).join(' · ')||'위치와 방향은 버튼을 눌러 확인하세요.';};
+  const headingText=toolbar.querySelector('.heading-text'),targetLine=toolbar.querySelector('.map-target-direction');
+  let rotation=null;
+  function updateStatus(){
+   const text=[locationMessage,headingMessage].filter(Boolean).join(' · ')||'위치와 방향은 버튼을 눌러 확인하세요.';
+   if(statusLine.textContent!==text)statusLine.textContent=text;
+  }
+  refreshDirection=()=>{
+   const show=!!(directionTarget&&lastPosition&&currentHeading!==null);
+   targetLine.hidden=!show;
+   if(!show)return;
+   const dist=D.distance(lastPosition,directionTarget);
+   const distance=dist<1000?Math.round(dist)+'m':(dist/1000).toFixed(1)+'km';
+   const turn=dist<=Math.max(5,lastPosition.accuracy)?'위치 오차 범위 안':Geo.turnText(currentHeading,Geo.bearing(lastPosition,directionTarget));
+   const text=directionTarget.name+' · '+turn+' · 직선 '+distance;
+   if(targetLine.textContent!==text)targetLine.textContent=text;
+  };
   function renderHeading(value){
-   currentHeading=value;const el=userMarker?.getElement();if(!el)return;
-   el.classList.toggle('has-heading',value!==null);el.style.setProperty('--user-heading',(value||0)+'deg');
-   el.setAttribute('aria-label',value===null?'내 현재 위치':'내 현재 위치 · '+Geo.cardinal(value)+'쪽 '+Math.round(value)+'도');
+   currentHeading=value;
+   const ready=value!==null;
+   rotation=ready?(rotation===null?value:rotation+Geo.wrap(value-rotation+180)-180):null;
+   const degrees=(rotation||0)+'deg',label=ready?Geo.cardinal(value)+'쪽 '+(Math.round(value)%360)+'°':'바라보는 방향';
+   headingText.textContent=label;
+   headingButton.style.setProperty('--user-heading',degrees);
+   headingButton.setAttribute('aria-label',label+' 확인 및 내 위치로 이동');
+   headingButton.setAttribute('aria-pressed',String(ready));
+   refreshDirection();
+   const el=userMarker?.getElement();if(!el)return;
+   el.classList.toggle('has-heading',ready);el.style.setProperty('--user-heading',degrees);
+   el.classList.toggle('points-south',ready&&value>120&&value<240);
+   el.setAttribute('aria-label',ready?'내 현재 위치 · '+label:'내 현재 위치');
   }
   function centerUser(){if(!lastPosition)return;const p=lastPosition;map.stop();map.setView([p.lat,p.lng],p.accuracy<80?18:p.accuracy<400?16:p.accuracy<2000?14:p.accuracy<20000?11:8,{animate:false});const u=usable();map.panBy([main.clientWidth/2-(u.left+u.right)/2,main.clientHeight/2-(u.top+u.bottom)/2],{animate:false});}
-  const labels={location:{locating:'위치를 확인하고 있습니다',denied:'위치 권한이 차단되어 있습니다',timeout:'위치 확인 시간 초과 · 다시 눌러 주세요',unavailable:'현재 위치를 확인할 수 없습니다',unsupported:'이 기기는 위치 확인을 지원하지 않습니다',insecure:'HTTPS 주소에서 위치를 확인해 주세요',paused:'위치 확인 일시 정지',off:''},heading:{waiting:'방향 센서 확인 중',denied:'방향 권한이 차단되어 있습니다',unsupported:'이 기기에서 방향 센서 값을 받지 못했습니다',unavailable:'방향 신호를 기다리고 있습니다',insecure:'HTTPS 주소에서 방향을 확인해 주세요',off:''}};
+  const labels={location:{locating:'위치를 확인하고 있습니다',denied:'위치 권한이 차단되어 있습니다',timeout:'위치 확인 시간 초과 · 다시 눌러 주세요',unavailable:'현재 위치를 확인할 수 없습니다',unsupported:'이 기기는 위치 확인을 지원하지 않습니다',insecure:'HTTPS 주소에서 위치를 확인해 주세요',paused:'위치 확인 일시 정지',off:''},heading:{waiting:'휴대폰을 수평으로 들고 방향을 확인해 주세요',denied:'브라우저에서 동작 및 방향 권한을 허용한 뒤 다시 눌러 주세요',unsupported:'나침반 신호가 없습니다. 방향 센서가 있는 휴대폰에서 권한을 확인해 주세요',unavailable:'방향 신호가 불안정합니다. 휴대폰을 천천히 돌려 주세요',insecure:'HTTPS 주소에서 방향을 확인해 주세요',off:''}};
   const controller=Geo.createController({platform:window,onPosition:p=>{
    lastPosition=p;
    if(!accuracyCircle)accuracyCircle=L.circle([p.lat,p.lng],{radius:p.accuracy,color:'#2c91ff',weight:1,fillColor:'#52a6ff',fillOpacity:.12,interactive:false}).addTo(map);
    else accuracyCircle.setLatLng([p.lat,p.lng]).setRadius(p.accuracy);
-   if(!userMarker)userMarker=L.marker([p.lat,p.lng],{interactive:false,zIndexOffset:20000,icon:L.divIcon({className:'map-user-marker',iconSize:[28,28],iconAnchor:[14,14],html:'<span class="map-user-direction"><i></i></span><span class="map-user-dot"></span><span class="map-user-label">내 위치</span>'})}).addTo(map);
+   if(!userMarker)userMarker=L.marker([p.lat,p.lng],{interactive:false,keyboard:false,zIndexOffset:20000,icon:L.divIcon({className:'map-user-marker',iconSize:[28,28],iconAnchor:[14,14],html:'<span class="map-user-direction" aria-hidden="true"><svg viewBox="0 0 160 140" width="160" height="140"><defs><linearGradient id="heading-beam" x1="0" y1="1" x2="0" y2="0"><stop stop-color="#006aff" stop-opacity=".8"/><stop offset="1" stop-color="#00bcff" stop-opacity=".18"/></linearGradient></defs><path d="M80 140 5 32 Q80 -16 155 32Z" fill="url(#heading-beam)" stroke="#0876f4" stroke-width="2"/><path d="M80 32 105 97 80 83 55 97Z" fill="#0064ec" stroke="white" stroke-width="5" stroke-linejoin="round"/></svg></span><span class="map-user-dot"></span><span class="map-user-label">내 위치</span>'})}).addTo(map);
    else userMarker.setLatLng([p.lat,p.lng]);
    renderHeading(currentHeading);if(follow)centerUser();locateButton.textContent='◎ 내 위치로 이동';stopButton.hidden=false;
   },onHeading:renderHeading,onState:s=>{
    if(s.kind==='location')locationMessage=s.status==='ready'?'내 위치 · 오차 약 '+Math.round(s.accuracy).toLocaleString()+'m':labels.location[s.status]||'';
-   else headingMessage=s.status==='ready'?'바라보는 방향 '+Geo.cardinal(s.heading)+' '+Math.round(s.heading)+'°':labels.heading[s.status]||'';
-   headingButton.setAttribute('aria-pressed',String(currentHeading!==null));updateStatus();
+   else headingMessage=s.status==='ready'?'지도 위는 북쪽 · 화살표는 휴대폰 방향':labels.heading[s.status]||'';
+   updateStatus();
   }});
   locateButton.onclick=()=>{closePopup();if(mobile.matches)setCollapsed(true);follow=true;centerUser();stopButton.hidden=false;controller.locate();};
-  headingButton.onclick=()=>{stopButton.hidden=false;controller.enableHeading();if(!lastPosition){closePopup();if(mobile.matches)setCollapsed(true);follow=true;controller.locate();}};
-  stopButton.onclick=()=>{controller.stop();if(userMarker)userMarker.remove();if(accuracyCircle)accuracyCircle.remove();userMarker=null;accuracyCircle=null;lastPosition=null;follow=false;currentHeading=null;stopButton.hidden=true;locateButton.textContent='◎ 내 위치 확인';};
+  headingButton.onclick=()=>{
+   stopButton.hidden=false;controller.enableHeading();
+   const target=directionTarget;
+   closePopup();setDirectionTarget(target);
+   if(mobile.matches)setCollapsed(true);
+   follow=true;centerUser();controller.locate();
+  };
+  stopButton.onclick=()=>{setDirectionTarget(selected);controller.stop();if(userMarker)userMarker.remove();if(accuracyCircle)accuracyCircle.remove();userMarker=null;accuracyCircle=null;lastPosition=null;follow=false;currentHeading=null;stopButton.hidden=true;locateButton.textContent='◎ 내 위치 확인';};
 
   map.on('dragstart',stopFollowing);host.addEventListener('pointerdown',stopFollowing,{passive:true});host.addEventListener('wheel',stopFollowing,{passive:true});
   for(const el of [list,document.getElementById('quick'),document.getElementById('allBtn'),document.getElementById('sangmuBtn'),document.getElementById('plus'),document.getElementById('minus')])el.addEventListener('click',stopFollowing);
