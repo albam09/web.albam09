@@ -101,8 +101,22 @@ function venueImageAlt(v){
  const location=area&&!name.includes(area)?area+' ':'';
  return location+name+(v.imageKind==='illustration'?' AI 제작 예시 이미지 (실제 업소 사진 아님)':' 등록 이미지');
 }
+// A directory area can cover several neighborhoods. Narrow the label only
+// for listings whose address identifies a more specific neighborhood.
+const roomNeighborhoods = {
+ 'gwangcheon-karaoke':'광천동',
+ 'kingkong-song-pub':'신안동',
+ 'lotto-karaoke-sinan':'신안동',
+ 'whale-karaoke-mokpo':'목포',
+ 'heart-coin-mokpo':'목포'
+};
 function thumb(v,prefix='../../'){
- return `<ul><li class="venue-list-a11y-item"><h3><a href="${route(v)}">${esc(v.name)}</a></h3><a class="place-thumb-link" aria-label="${esc(v.name)} 지도에서 위치 보기" href="${route(v)}"><img class="place-list-thumb" src="${prefix+v.image.replace(/^\//,'')}" alt="${esc(venueImageAlt(v))}" loading="lazy" decoding="async" width="960" height="640"></a>${v.imageKind==='illustration'?'<small class="venue-image-disclosure">AI 제작 예시 이미지 (실제 업소 사진 아님)</small>':''}</li></ul>`;
+ const area=v.board==='room' ? roomNeighborhoods[v.slug] || v.area : '';
+ const district=(v.address||'').match(/^광주광역시 (\S+구) /)?.[1];
+ const label=area==='목포' ? (v.address.includes('산정동')?'목포 · 산정동':'목포') : [area,district].filter(Boolean).join(' · ');
+ const attrs=area ? ` data-room-area="${esc(area)}" data-room-slug="${esc(v.slug)}"` : '';
+ const badge=area ? `<span class="room-area-label">${esc(label)}</span>` : '';
+ return `<ul${attrs}><li class="venue-list-a11y-item">${badge}<h3><a href="${route(v)}">${esc(v.name)}</a></h3><a class="place-thumb-link" aria-label="${esc(v.name)} 지도에서 위치 보기" href="${route(v)}"><img class="place-list-thumb" src="${prefix+v.image.replace(/^\//,'')}" alt="${esc(venueImageAlt(v))}" loading="lazy" decoding="async" width="960" height="640"></a>${v.imageKind==='illustration'?'<small class="venue-image-disclosure">AI 제작 예시 이미지 (실제 업소 사진 아님)</small>':''}</li></ul>`;
 }
 const contact=`<article id="affiliate-contact" class="ab09-partner-card" aria-label="무료제휴 문의"><div class="ab09-partner-card__media"><img src="/img/favicon/apple-touch-icon.png" alt="광주버블여지도" loading="lazy" width="128" height="128"><span class="ab09-partner-card__brand">광주버블여지도</span></div><details><summary><strong>무료제휴 문의</strong><span class="ab09-partner-card__button">상세보기</span></summary><div class="ab09-partner-card__links"><a href="mailto:groogaolove@gmail.com">이메일 · groogaolove@gmail.com</a><a href="https://t.me/medic0111" target="_blank" rel="noopener noreferrer">텔레그램 · @medic0111</a></div></details></article>`;
 function cards(r,items){

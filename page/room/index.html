@@ -383,6 +383,63 @@ main section[list] div[wrapper] ul .place-list-thumb {
 main section[list] div[wrapper] ul a.place-thumb-link{background:linear-gradient(135deg,#f8f1ff,#fff)!important;border:1px solid rgba(145,74,214,.16)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.7)!important;}
 main section[list] div[wrapper] ul .place-list-thumb{background:linear-gradient(135deg,#f8f1ff,#fff8fc)!important;}
 </style>
+<style id="room-area-styles">
+#room-areas{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:12px auto 22px;padding:0 8px}
+#room-areas:empty{display:none}
+#room-areas button{appearance:none;position:static;width:auto;height:auto;min-height:42px;margin:0;padding:8px 15px;border:1px solid #d5b9ed;border-radius:24px;background:#fff;color:#602084;font:inherit;font-size:16px;line-height:1.3;cursor:pointer;box-sizing:border-box}
+#room-areas button[aria-pressed="true"]{background:#76249b;border-color:#76249b;color:white}
+#room-areas button:focus-visible{outline:3px solid #57207a;outline-offset:2px}
+main section[list] .room-area-label{display:block;width:fit-content;max-width:95%;margin:14px auto 0;padding:5px 11px;border-radius:16px;background:#f1e5ff;color:#59157e;font-size:16px;font-weight:700;line-height:1.35;text-align:center;word-break:keep-all;box-sizing:border-box}
+main section[list] div[wrapper] ul[data-room-area][hidden],main .business-desc-grid article.business-desc-card[hidden]{display:none!important}
+@media(max-width:500px){
+ #room-areas{gap:6px;padding:0;margin-bottom:14px}
+ #room-areas button{padding:6px 8px!important;font-size:15px!important;min-width:0!important;min-height:42px!important;line-height:1.3!important}
+ main section[list] .room-area-label{font-size:14px;padding:4px 7px}
+}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+ const bar=document.getElementById('room-areas');
+ const cards=Array.from(document.querySelectorAll('ul[data-room-area]'));
+ const counts=new Map([['',cards.length]]);
+ for(const card of cards){
+   const area=card.dataset.roomArea;
+   counts.set(area,(counts.get(area)||0)+1);
+ }
+ function select(area){
+   for(const card of cards){
+     const hide=!!area && card.dataset.roomArea!==area;
+     card.hidden=hide;
+     const info=document.getElementById('venue-'+card.dataset.roomSlug);
+     if(info)info.hidden=hide;
+   }
+   for(const button of bar.children)button.setAttribute('aria-pressed',String(button.value===area));
+ }
+ function restore(){
+   const area=new URL(location.href).searchParams.get('area');
+   const target=cards.find(card=>location.hash==='#venue-'+card.dataset.roomSlug);
+   select(counts.has(area)&&(!target||target.dataset.roomArea===area)?area:'');
+ }
+ for(const [area,count] of counts){
+   const button=document.createElement('button');
+   button.type='button';
+   button.value=area;
+   button.textContent=(area||'전체')+' ('+count+')';
+   button.addEventListener('click',function(){
+     const url=new URL(location.href);
+     if(area)url.searchParams.set('area',area);
+     else url.searchParams.delete('area');
+     if(url.hash.startsWith('#venue-'))url.hash='';
+     history.replaceState(history.state,'',url);
+     select(area);
+   });
+   bar.appendChild(button);
+ }
+ restore();
+ window.addEventListener('hashchange',restore);
+ window.addEventListener('popstate',restore);
+});
+</script>
 </head>
 <body data-current-page="room" class="ui-unified-page">
 <div aria-label="상단 광고 배너 영역" class="top-ad-zone" data-top-ad-zone="true"><div class="top-ad-grid"><div aria-label="광고 배너 1 자리" class="top-ad-slot" data-ad-position="top-1" data-ad-slot="1" data-ad-type="liquor-recruit"><div class="top-ad-recruit top-ad-recruit--liquor"><div class="top-ad-recruit__left"><div class="top-ad-recruit__eyebrow">AD PARTNER</div><div class="top-ad-recruit__title">주류회사 광고모집</div><div class="top-ad-recruit__sub">주류 브랜드 · 유통사 · 지역 제휴 배너 모집</div></div><div aria-hidden="true" class="top-ad-recruit__icon">🥂</div></div></div><div aria-label="광고 배너 2 자리" class="top-ad-slot" data-ad-position="top-2" data-ad-slot="2" data-ad-type="fruit-recruit"><div class="top-ad-recruit top-ad-recruit--fruit"><div class="top-ad-recruit__left"><div class="top-ad-recruit__eyebrow">PARTNERSHIP</div><div class="top-ad-recruit__title">과일 제휴 광고모집</div><div class="top-ad-recruit__sub">과일 · 안주 · 식자재 업체 제휴 배너 모집</div></div><div aria-hidden="true" class="top-ad-recruit__icon">🍓</div></div></div></div></div><header class="site-menu-host">
@@ -417,6 +474,7 @@ main section[list] div[wrapper] ul .place-list-thumb{background:linear-gradient(
 </section><section aria-label="업소 통합검색" class="global-place-search" role="search"><form autocomplete="off" class="global-place-search__form"><span aria-hidden="true" class="global-place-search__icon">⌕</span><input aria-label="업소명 또는 지역명 검색" class="global-place-search__input" inputmode="search" placeholder="업소명·지역명 검색 후 바로 이동" type="search"/><button class="global-place-search__button" type="submit">검색</button></form><div class="global-place-search__suggestions" hidden=""></div></section>
 <section list="">
 <h2 id="spots">룸소주방 · 일반 노래방 · 코인노래방</h2>
+<div id="room-areas" role="group" aria-label="지역별 업소 보기"></div>
 <div wrapper="">
 <!-- SEARCH_ROOM_LIST_START --><!-- SEARCH_ROOM_LIST_END -->
 <div aria-label="무료제휴 문의" class="partner-contact-card index-partner-contact-card" data-partner-contact="telegram"><span class="index-partner-contact-card__title">무료제휴 문의</span><span aria-hidden="true" class="index-partner-contact-card__divider"></span><a class="index-partner-contact-card__sub index-partner-contact-card__email" href="mailto:groogaolove@gmail.com">groogaolove@gmail.com</a><a class="index-partner-contact-card__sub partner-telegram-link" href="https://t.me/medic0111" rel="noopener" target="_blank">텔레그램 @medic0111</a></div>
