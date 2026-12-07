@@ -313,6 +313,10 @@
         Number.isFinite(Number(p.lat)) && Number.isFinite(Number(p.lng)) &&
         Math.abs(Number(p.lat))<=90 && Math.abs(Number(p.lng))<=180;
     });
+    if (region === PAGE_REGION_MAP.room) {
+      // Room listings span multiple geographic regions.
+      return places.filter(function (p) { return p.board === 'room'; });
+    }
     if (region && region !== 'ALL') {
       places = places.filter(function (p) { return String(p.region || '').trim() === region; });
     }

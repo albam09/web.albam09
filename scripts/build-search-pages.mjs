@@ -338,6 +338,7 @@ for(const file of htmlFiles){
  s=s.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'');
  s=s.replace(/(src=["'](?:\.\.\/)*data\/(?:public-venues|pages\/(?:index|karaoke[1-8]|room))\.js)\?[^"']*/g,`$1?v=${release}`);
  s=s.replace(/(src=["'](?:\.\.\/)*js\/(?:nearest|site-search|explorer-post)\.js)(?:\?[^"']*)?/g,`$1?v=${release}`);
+ if(file==='page/room/index.html')s=s.replace('js/nearest.js?v='+release,'js/nearest.js?v='+release+'-room-filter-1');
  s=s.replace(/상무\s*·\s*광천동/g,'광천동·서구권');
  s=s.replace(/광천동·금호동/g,'광천동·서구권');
  write(file,s);

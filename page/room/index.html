@@ -333,7 +333,57 @@ main section[title] > p:not(.hero-keyline), section[title] > p:not(.hero-keyline
 <link rel="stylesheet" href="../../css/albam09-v5-mobile-frame-fix-20261104.css?v=20261104-v6tworows-venues" data-albam09-mobile-frame-v5="1">
 <link rel="stylesheet" href="../../css/albam09-v9-final.css?v=20261108-v9-verified-address-safe" data-ab09-v9="1">
 <link rel="stylesheet" href="/css/albam09-v12-ui.css?v=20261109-v12">
-<link rel="stylesheet" href="../../css/ab09-v18-comprehensive.css?v=20261112"/></head>
+<link rel="stylesheet" href="../../css/ab09-v18-comprehensive.css?v=20261112"/><style id="room-venue-thumbnails">
+/* ===== 업소 목록 썸네일 패치: 각 업소 1번 이미지 노출 ===== */
+main section[list] div[wrapper] ul {
+  overflow: hidden;
+  min-height: 230px;
+  padding: 0 0 14px;
+}
+main section[list] div[wrapper] ul h3 {
+  width: calc(100% - 24px);
+  margin: 14px 12px 10px;
+  position: relative;
+  z-index: 1;
+}
+main section[list] div[wrapper] ul a.place-thumb-link {
+  display: block;
+  width: calc(100% - 20px);
+  height: 145px;
+  margin: 0 10px 0;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #fafafa;
+  border: 1px solid #f1f1f1;
+  text-decoration: none;
+}
+main section[list] div[wrapper] ul a.place-thumb-link:hover {
+  text-decoration: none;
+  border-color: rgba(147,73,255,.28);
+  box-shadow: 0 6px 18px rgba(0,0,0,.08);
+}
+main section[list] div[wrapper] ul .place-list-thumb {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  background: #fff;
+}
+@media (max-width: 780px) {
+  main section[list] div[wrapper] ul { min-height: 210px; }
+  main section[list] div[wrapper] ul a.place-thumb-link { height: 128px; }
+}
+@media (max-width: 500px) {
+  main section[list] div[wrapper] ul { min-height: 185px; padding-bottom: 10px; }
+  main section[list] div[wrapper] ul h3 { width: calc(100% - 16px); margin: 10px 8px 8px; font-size: 1rem; }
+  main section[list] div[wrapper] ul a.place-thumb-link { width: calc(100% - 12px); height: 105px; margin: 0 6px; border-radius: 8px; }
+}
+
+main section[list] div[wrapper] ul a.place-thumb-link{background:linear-gradient(135deg,#f8f1ff,#fff)!important;border:1px solid rgba(145,74,214,.16)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.7)!important;}
+main section[list] div[wrapper] ul .place-list-thumb{background:linear-gradient(135deg,#f8f1ff,#fff8fc)!important;}
+</style>
+</head>
 <body data-current-page="room" class="ui-unified-page">
 <div aria-label="상단 광고 배너 영역" class="top-ad-zone" data-top-ad-zone="true"><div class="top-ad-grid"><div aria-label="광고 배너 1 자리" class="top-ad-slot" data-ad-position="top-1" data-ad-slot="1" data-ad-type="liquor-recruit"><div class="top-ad-recruit top-ad-recruit--liquor"><div class="top-ad-recruit__left"><div class="top-ad-recruit__eyebrow">AD PARTNER</div><div class="top-ad-recruit__title">주류회사 광고모집</div><div class="top-ad-recruit__sub">주류 브랜드 · 유통사 · 지역 제휴 배너 모집</div></div><div aria-hidden="true" class="top-ad-recruit__icon">🥂</div></div></div><div aria-label="광고 배너 2 자리" class="top-ad-slot" data-ad-position="top-2" data-ad-slot="2" data-ad-type="fruit-recruit"><div class="top-ad-recruit top-ad-recruit--fruit"><div class="top-ad-recruit__left"><div class="top-ad-recruit__eyebrow">PARTNERSHIP</div><div class="top-ad-recruit__title">과일 제휴 광고모집</div><div class="top-ad-recruit__sub">과일 · 안주 · 식자재 업체 제휴 배너 모집</div></div><div aria-hidden="true" class="top-ad-recruit__icon">🍓</div></div></div></div></div><header class="site-menu-host">
 <a href="/">
