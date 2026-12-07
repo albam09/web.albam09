@@ -1,6 +1,6 @@
 {
   "date": "2026-12-07",
-  "status": "first-venue-source-prepared",
+  "status": "profile-cross-check-in-progress",
   "source": "OpenSEO Google mobile local_pack results; Gwangju and Mokpo search locations",
   "baseCommit": "fe2edd23ca312ca520bb357c05df90dc5ff93515",
   "existingDirectoryCount": 65,
@@ -113,7 +113,12 @@
           "displayOrder": 2,
           "address": "치평동 1250-4 2층"
         }
-      ]
+      ],
+      "verification": {
+        "profileLookup": "exact name returned no profile; not proof of closure",
+        "checkedAt": "2026-12-08",
+        "publication": "hold until identity confirmed"
+      }
     },
     {
       "name": "세븐코인노래방 광주상무점",
@@ -216,7 +221,21 @@
           "displayOrder": 3,
           "address": "광주광역시"
         }
-      ]
+      ],
+      "verification": {
+        "board": "karaoke1",
+        "address": "광주광역시 서구 시청로60번길 17-7, 4층",
+        "lat": 35.1544905,
+        "lng": 126.8535524,
+        "phone": "01050423116",
+        "category": "노래방",
+        "coordinateSource": "Google Business Profile via OpenSEO; published pin, not surveyed",
+        "phoneSource": "Google Business Profile public business contact",
+        "googleMapsUrl": "https://www.google.com/maps?cid=11341140600492265302",
+        "result": "exact profile matched; current operation not independently confirmed",
+        "checkedAt": "2026-12-08",
+        "publication": "pending image and build verification"
+      }
     },
     {
       "name": "코인싱어노래방",
@@ -266,7 +285,17 @@
           "displayOrder": 3,
           "address": "치평동 1228-9 4층"
         }
-      ]
+      ],
+      "verification": {
+        "board": "karaoke1",
+        "address": "광주광역시 서구 치평동 1228-9, 4층",
+        "mapPlaceId": "ChIJFQ-wNhSJcTURK6arXajIvk0",
+        "phone": "01036041470",
+        "phoneSource": "Google Maps business listing",
+        "result": "exact map name and address; corrected region from 광천동 search",
+        "publication": "pending image and build verification",
+        "checkedAt": "2026-12-08"
+      }
     },
     {
       "name": "광천노래방",
@@ -281,11 +310,12 @@
       ],
       "verification": {
         "board": "karaoke2",
-        "address": "광주광역시 서구 광천동 106-46",
+        "address": "광주광역시 서구 광천동 106-46, 2층",
         "mapPlaceId": "ChIJmwPa2RGMcTURFQft6doV6bU",
-        "result": "map listing matches original research; independent record not established",
+        "result": "public-license address matched, trading name and current operation need check",
         "publication": "pending independent address check and image",
-        "checkedAt": "2026-12-08"
+        "checkedAt": "2026-12-08",
+        "evidenceUrl": "https://fst.purpleo.co.kr/view/10731"
       }
     },
     {
@@ -319,7 +349,14 @@
           "displayOrder": 3,
           "address": "운암동 111-3"
         }
-      ]
+      ],
+      "verification": {
+        "address": "광주광역시 북구 운용로 11 (운암동 111-3)",
+        "evidenceUrl": "https://fst.purpleo.co.kr/view/11095",
+        "result": "address matched; source listings disagree about floor; outside requested regions",
+        "publication": "hold: correct regional route needed",
+        "checkedAt": "2026-12-08"
+      }
     },
     {
       "name": "태후노래홀",
@@ -349,7 +386,21 @@
           "displayOrder": 3,
           "address": "중흥로 75"
         }
-      ]
+      ],
+      "verification": {
+        "board": "karaoke3",
+        "address": "광주광역시 북구 중흥로 75",
+        "lat": 35.1641382,
+        "lng": 126.9026745,
+        "phone": "0625144226",
+        "category": "술집",
+        "coordinateSource": "Google Business Profile via OpenSEO; published pin, not surveyed",
+        "phoneSource": "Google Business Profile public business contact",
+        "googleMapsUrl": "https://www.google.com/maps?cid=17663641200257394663",
+        "result": "exact profile matched; current operation not independently confirmed",
+        "checkedAt": "2026-12-08",
+        "publication": "pending image and build verification"
+      }
     },
     {
       "name": "로또노래방",
@@ -367,7 +418,21 @@
           "displayOrder": 1,
           "address": "신안동 210-6"
         }
-      ]
+      ],
+      "verification": {
+        "board": "karaoke3",
+        "address": "광주광역시 북구 신안동 210-6",
+        "lat": 35.1708902,
+        "lng": 126.9045278,
+        "phone": "0625255090",
+        "category": "노래방",
+        "coordinateSource": "Google Business Profile via OpenSEO; published pin, not surveyed",
+        "phoneSource": "Google Business Profile public business contact",
+        "googleMapsUrl": "https://www.google.com/maps?cid=531644883804081267",
+        "result": "exact profile matched; current operation not independently confirmed",
+        "checkedAt": "2026-12-08",
+        "publication": "pending image and build verification"
+      }
     },
     {
       "name": "지니노래홀",
@@ -379,7 +444,12 @@
           "displayOrder": 2,
           "address": "자동차로 68 2층"
         }
-      ]
+      ],
+      "verification": {
+        "profileLookup": "exact name returned no profile; not proof of closure",
+        "checkedAt": "2026-12-08",
+        "publication": "hold until identity confirmed"
+      }
     },
     {
       "name": "질러노래방",
@@ -391,7 +461,21 @@
           "displayOrder": 1,
           "address": "용봉동 156-11"
         }
-      ]
+      ],
+      "verification": {
+        "board": "karaoke4",
+        "address": "광주광역시 북구 용봉동 156-11",
+        "lat": 35.1768479,
+        "lng": 126.9142866,
+        "phone": "0622513275",
+        "category": "노래방",
+        "coordinateSource": "Google Business Profile via OpenSEO; published pin, not surveyed",
+        "phoneSource": "Google Business Profile public business contact",
+        "googleMapsUrl": "https://www.google.com/maps?cid=9723174207737328579",
+        "result": "exact profile matched; current operation not independently confirmed",
+        "checkedAt": "2026-12-08",
+        "publication": "pending image and build verification"
+      }
     },
     {
       "name": "오렌지룸소주방",
@@ -403,7 +487,12 @@
           "displayOrder": 2,
           "address": "광주광역시"
         }
-      ]
+      ],
+      "verification": {
+        "profileLookup": "exact name returned no profile; not proof of closure",
+        "checkedAt": "2026-12-08",
+        "publication": "hold until identity confirmed"
+      }
     },
     {
       "name": "펀노래방",
@@ -415,7 +504,21 @@
           "displayOrder": 3,
           "address": "북구 용봉동 153-14 하동 1층"
         }
-      ]
+      ],
+      "verification": {
+        "board": "karaoke4",
+        "address": "광주광역시 북구 용봉동 153-14, 하동 1층",
+        "lat": 35.1770592,
+        "lng": 126.9140313,
+        "phone": "0622612324",
+        "category": "노래방",
+        "coordinateSource": "Google Business Profile via OpenSEO; published pin, not surveyed",
+        "phoneSource": "Google Business Profile public business contact",
+        "googleMapsUrl": "https://www.google.com/maps?cid=13074612913199213123",
+        "result": "exact profile matched; current operation not independently confirmed",
+        "checkedAt": "2026-12-08",
+        "publication": "pending image and build verification"
+      }
     },
     {
       "name": "KTV베트남 노래방",
@@ -433,7 +536,21 @@
           "displayOrder": 1,
           "address": "첨단중앙로152번길 31-5 2층"
         }
-      ]
+      ],
+      "verification": {
+        "board": "karaoke5",
+        "address": "광주광역시 광산구 첨단중앙로152번길 31-5, 2층",
+        "lat": 35.2194358,
+        "lng": 126.8438213,
+        "phone": "01079777285",
+        "category": "유흥업소",
+        "coordinateSource": "Google Business Profile via OpenSEO; published pin, not surveyed",
+        "phoneSource": "Google Business Profile public business contact",
+        "googleMapsUrl": "https://www.google.com/maps?cid=16031396322868551592",
+        "result": "exact profile matched; current operation not independently confirmed",
+        "checkedAt": "2026-12-08",
+        "publication": "pending image and build verification"
+      }
     },
     {
       "name": "진주노래방",
@@ -451,7 +568,12 @@
           "displayOrder": 2,
           "address": "첨단중앙로170번길 36 2층"
         }
-      ]
+      ],
+      "verification": {
+        "profileLookup": "exact name returned no profile; not proof of closure",
+        "checkedAt": "2026-12-08",
+        "publication": "hold until identity confirmed"
+      }
     },
     {
       "name": "락휴 테마파크",
@@ -463,7 +585,21 @@
           "displayOrder": 3,
           "address": "첨단2동 월계로 173-5"
         }
-      ]
+      ],
+      "verification": {
+        "board": "karaoke5",
+        "address": "광주광역시 광산구 첨단2동 월계로 173-5",
+        "lat": 35.2139604,
+        "lng": 126.8443904,
+        "phone": null,
+        "category": "전자오락실",
+        "coordinateSource": "Google Business Profile via OpenSEO; published pin, not surveyed",
+        "phoneSource": null,
+        "googleMapsUrl": "https://www.google.com/maps?cid=711482210131308786",
+        "result": "exact profile matched; current operation not independently confirmed",
+        "checkedAt": "2026-12-08",
+        "publication": "pending image and build verification"
+      }
     },
     {
       "name": "광주 노래방 한국인20대",
@@ -475,7 +611,12 @@
           "displayOrder": 3,
           "address": "첨단중앙로152번길 81-1"
         }
-      ]
+      ],
+      "verification": {
+        "profileLookup": "exact name returned no profile; not proof of closure",
+        "checkedAt": "2026-12-08",
+        "publication": "hold until identity confirmed"
+      }
     },
     {
       "name": "고래노래방",
@@ -493,7 +634,21 @@
           "displayOrder": 1,
           "address": "목포시"
         }
-      ]
+      ],
+      "verification": {
+        "board": "karaoke6",
+        "address": "목포시 (상세 주소 미확인)",
+        "lat": 34.81696,
+        "lng": 126.3979514,
+        "phone": "0612770081",
+        "category": "노래방",
+        "coordinateSource": "Google Business Profile via OpenSEO; published pin, not surveyed",
+        "phoneSource": "Google Business Profile public business contact",
+        "googleMapsUrl": "https://www.google.com/maps?cid=12590788180863764919",
+        "result": "exact profile matched; current operation not independently confirmed",
+        "checkedAt": "2026-12-08",
+        "publication": "pending image and build verification"
+      }
     },
     {
       "name": "키스노래홀단란주점",
@@ -531,7 +686,21 @@
           "displayOrder": 3,
           "address": "상락동2가 3-6"
         }
-      ]
+      ],
+      "verification": {
+        "board": "karaoke6",
+        "address": "목포시 상락동2가 3-6",
+        "lat": 34.7894032,
+        "lng": 126.3864749,
+        "phone": null,
+        "category": "단란주점",
+        "coordinateSource": "Google Business Profile via OpenSEO; published pin, not surveyed",
+        "phoneSource": null,
+        "googleMapsUrl": "https://www.google.com/maps?cid=8509534197725623034",
+        "result": "exact profile matched; current operation not independently confirmed",
+        "checkedAt": "2026-12-08",
+        "publication": "pending image and build verification"
+      }
     },
     {
       "name": "심쿵코인노래방",
@@ -546,12 +715,20 @@
       ],
       "verification": {
         "board": "karaoke6",
-        "address": "목포시 원산로59번길 11, 2층 (산정동)",
-        "result": "public-license and business-directory name/address matched under 심쿵코인노래연습장",
+        "address": "목포시 원산로59번길 11, 2층 (산정동 1773-13)",
+        "result": "exact profile matched; current operation not independently confirmed",
         "evidenceUrl": "https://place.clariosync.com/p/6891586/%EC%8B%AC%EC%BF%B5%EC%BD%94%EC%9D%B8%EB%85%B8%EB%9E%98%EC%97%B0%EC%8A%B5%EC%9E%A5",
         "checkedAt": "2026-12-08",
-        "publication": "pending remaining validation"
+        "publication": "pending image and build verification",
+        "lat": 34.8056467,
+        "lng": 126.3746916,
+        "phone": null,
+        "category": "노래방",
+        "coordinateSource": "Google Business Profile via OpenSEO; published pin, not surveyed",
+        "phoneSource": null,
+        "googleMapsUrl": "https://www.google.com/maps?cid=2844299449822782405"
       }
     }
-  ]
+  ],
+  "profileLookupLimit": "OpenSEO organization credits exhausted on the final lookup; no further paid lookup attempted."
 }
