@@ -61,3 +61,24 @@ https://www.albam09.com/* https://albam09.com/:splat 301!
 /page/karaoke6/index.html /page/karaoke6/ 301!
 /page/karaoke7/index.html /page/karaoke7/ 301!
 /page/karaoke8/index.html /page/karaoke8/ 301!
+
+# New venue detail pages belong to ilovebam11; temporary redirects until that deployment is verified.
+/place/seven-coin-sangmu/ /map/karaoke1/?venue=seven-coin-sangmu 302!
+/place/padam-sangmu/ /map/karaoke1/?venue=padam-sangmu 302!
+/place/daily-room-gwangju/ /map/karaoke1/?venue=daily-room-gwangju 302!
+/place/vietnam-song-club-sangmu/ /map/karaoke1/?venue=vietnam-song-club-sangmu 302!
+/place/coin-singer-sangmu/ /map/karaoke1/?venue=coin-singer-sangmu 302!
+/place/global-karaoke-sangmu/ /map/karaoke1/?venue=global-karaoke-sangmu 302!
+/place/gwangcheon-karaoke/ /map/karaoke2/?venue=gwangcheon-karaoke 302!
+/place/kingkong-song-pub/ /map/karaoke3/?venue=kingkong-song-pub 302!
+/place/lotto-karaoke-sinan/ /map/karaoke3/?venue=lotto-karaoke-sinan 302!
+/place/jilleo-karaoke-yongbong/ /map/karaoke4/?venue=jilleo-karaoke-yongbong 302!
+/place/orange-room-yongbong/ /map/karaoke4/?venue=orange-room-yongbong 302!
+/place/fun-karaoke-yongbong/ /map/karaoke4/?venue=fun-karaoke-yongbong 302!
+/place/ktv-vietnam-cheomdan/ /map/karaoke5/?venue=ktv-vietnam-cheomdan 302!
+/place/jinju-cheomdan/ /map/karaoke5/?venue=jinju-cheomdan 302!
+/place/rockhue-theme-cheomdan/ /map/karaoke5/?venue=rockhue-theme-cheomdan 302!
+/place/whale-karaoke-mokpo/ /map/karaoke6/?venue=whale-karaoke-mokpo 302!
+/place/kiss-songhall-mokpo/ /map/karaoke6/?venue=kiss-songhall-mokpo 302!
+/place/young-pub-mokpo/ /map/karaoke6/?venue=young-pub-mokpo 302!
+/place/heart-coin-mokpo/ /map/karaoke6/?venue=heart-coin-mokpo 302!

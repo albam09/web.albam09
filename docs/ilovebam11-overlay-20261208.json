@@ -1,6 +1,6 @@
 {
-  "status": "prepared, not published",
-  "instruction": "Merge each listed HTML page and image into the actual ilovebam11.com site; do not replace existing Netlify site. Merge sitemap URLs after checking current canonical pages. Update albam09 detail links only after live URLs return correct content.",
+  "status": "NOT PUBLISHED; obsolete standalone page design, must replace using actual ilovebam11 template before deployment",
+  "instruction": "Do not deploy this draft. Use existing production ilovebam11 detail-page layout and assets. Once the 19 matching live URLs are verified, mark secondaryDetailStatus published-verified and change the temporary legacy redirects to those URLs.",
   "pages": [
     {
       "slug": "padam-sangmu",

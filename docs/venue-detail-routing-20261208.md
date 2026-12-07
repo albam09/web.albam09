@@ -1,0 +1,2 @@
+# Detail page correction
+Existing 65 venue records and nearest-call code are unchanged. The 19 imported listings have ilovebam11.com detail destinations only. Unapproved standalone albam09 detail files are removed; temporary redirects send old URLs to the same venue map while the proper ilovebam11 pages remain unverified. New directory and map detail buttons indicate pending status rather than linking to missing pages. The old secondary draft is not the approved template. Images remain in the regional image sitemap through the normal build.
