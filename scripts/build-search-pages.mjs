@@ -135,7 +135,7 @@ function guide(r){
 
 // Static HTML and browser data are generated together. A deployment cannot
 // accidentally keep the old nine-venue Yongbong payload after changing its HTML.
-const publicRows=venues.map(v=>({slug:v.slug,id:v.id,name:v.name,title:v.title,region:v.region,board:v.board,phone:v.phone,lat:v.lat,lng:v.lng,address:v.address,displayAddress:displayAddress(v),addressStatus:pinAddressStatus(v),locationHint:v.locationHint,area:v.area,image:v.image,coordinateStatus:v.coordinateStatus,addressSearchText:v.addressSearchText||'',buildingAddressCrosschecked:!!v.buildingAddressCrosschecked,businessLocationVerified:!!v.businessLocationVerified,pinKind:v.pinKind||'none'}));
+const publicRows=venues.map(v=>({slug:v.slug,id:v.id,name:v.name,title:v.title,region:v.region,board:v.board,phone:v.phone,lat:v.lat,lng:v.lng,address:v.address,displayAddress:displayAddress(v),addressStatus:pinAddressStatus(v),locationHint:v.locationHint,area:v.area,image:v.image,imageKind:v.imageKind||'registered',coordinateStatus:v.coordinateStatus,addressSearchText:v.addressSearchText||'',buildingAddressCrosschecked:!!v.buildingAddressCrosschecked,businessLocationVerified:!!v.businessLocationVerified,pinKind:v.pinKind||'none'}));
 write('data/public-venues.json',JSON.stringify(publicRows)+'\n');
 write('data/public-venues.js',`/* Generated from venue-directory.json: ${release} */\nwindow.PUBLIC_VENUES=${serial(publicRows)};\n`);
 for(const board of ['index',...Object.keys(regions),'room']){
@@ -171,8 +171,8 @@ const regionalSearchExperiment = {
 };
 // Replace only the existing visible teaser, not the layout or controls.
 const regionalSearchTeasers = {
-  "karaoke2": '유스퀘어·광주신세계에서 저녁 약속 장소를 찾는다면 광천동 출발지와 실제 방문할 서구권 주소를 구분하세요. 왕가구조선은 화정동, 썸데이와 엘리트는 서구권으로 등록되어 있습니다. <a href="#spots">등록 업소 3곳</a>과 <a href="/map/karaoke2/">서구권 지도</a>를 비교하고, 치평동은 <a href="/page/karaoke1/">상무지구 목록</a>에서 살펴보세요.',
-  "karaoke4": '전대후문에서 모인 일행이 용봉동 노래방을 찾을 때는 저불로와 전철우사거리 방향을 구분하면 좋습니다. 빠담빠담은 용봉동 1365-4, top탑은 저불로 55로 등록되어 있으며 오렌지는 용봉동 단위의 위치 안내가 있습니다. <a href="#spots">등록 업소 3곳</a>과 <a href="/map/karaoke4/">용봉동 지도</a>에서 각각의 위치 정보를 확인하세요.',
+  "karaoke2": '유스퀘어·광주신세계에서 저녁 약속 장소를 찾는다면 광천동 출발지와 실제 방문할 서구권 주소를 구분하세요. 왕가구조선은 화정동, 썸데이와 엘리트는 서구권으로 등록되어 있습니다. <a href="#spots">등록 업소 ${COUNT}</a>과 <a href="/map/karaoke2/">서구권 지도</a>를 비교하고, 치평동은 <a href="/page/karaoke1/">상무지구 목록</a>에서 살펴보세요.',
+  "karaoke4": '전대후문에서 모인 일행이 용봉동 노래방을 찾을 때는 저불로와 전철우사거리 방향을 구분하면 좋습니다. 빠담빠담은 용봉동 1365-4, top탑은 저불로 55로 등록되어 있으며 오렌지는 용봉동 단위의 위치 안내가 있습니다. <a href="#spots">등록 업소 ${COUNT}</a>과 <a href="/map/karaoke4/">용봉동 지도</a>에서 각각의 위치 정보를 확인하세요.',
   "karaoke3": "광주역에서 신안동·유동 노래방을 찾는다면, 중흥로의 심쿵노래홀·고양이노래홀과 경양로의 여우노래홀 등 등록 상호와 건물 주소부터 비교해 보세요. <a href=\"#spots\">등록 업소 목록</a>에서 사진을, <a href=\"/map/karaoke3/\">신안동·유동 지도</a>에서 지도 위치를 확인할 수 있습니다. 주소와 좌표가 일치하지 않는 업소는 지도 핀을 제공하지 않습니다.",
   "karaoke5": "첨단지구에서 모임 장소를 찾고 있나요? 첨단중앙로152번길에 등록된 첨단아이와 엠파이어호텔 부근으로 안내된 그래음악홀은 위치 정보의 구체성이 다릅니다. <a href=\"#spots\">첨단지구 등록 업소</a>의 사진과 상세 안내를 비교하고, <a href=\"/map/karaoke5/\">쌍암동·첨단 지도</a>에서 위치 정보를 확인하세요.",
   "karaoke6": "목포 하당에서 노래방을 찾는 경우와 무안 남악에서 가요주점을 찾는 경우는 목적지가 다릅니다. 현재 등록된 파트너는 방일해장국 부근, 오라클가요주점은 남악이라는 위치 단서가 있습니다. <a href=\"#spots\">두 업소의 사진과 상세 안내</a> 및 <a href=\"/map/karaoke6/\">목포·남악 지도</a>를 먼저 살펴보세요. 정확한 입점 주소는 별도 확인이 필요합니다."
@@ -186,7 +186,7 @@ for(const r of Object.values(regions)){
  if(restoredHero===old.hero)throw Error('Historical region fold missing: '+r.board);
  let s=read(file);
  const teaser=regionalSearchTeasers[r.board];
- const visibleHero=teaser?restoredHero.replace(/(<p class="daum-wm-content hero-desc hero-intro-teaser">)[\s\S]*?(<\/p>)/,(_match,start,end)=>start+teaser+end):restoredHero;
+ const visibleHero=teaser?restoredHero.replace(/(<p class="daum-wm-content hero-desc hero-intro-teaser">)[\s\S]*?(<\/p>)/,(_match,start,end)=>start+teaser.replaceAll('${COUNT}',String(items.length))+end):restoredHero;
  if(teaser&&visibleHero===restoredHero)throw Error('Regional search teaser missing: '+r.board);
  s=block(s,'HERO',visibleHero);s=block(s,'VENUE_CARDS',cards(r,items));s=block(s,'REGION_GUIDE',guide(r));s=block(s,'BUSINESS_INFO',businessInfo(r,items));
  const searchMeta=regionalSearchExperiment[r.board]||old;
@@ -246,7 +246,7 @@ if(!home.includes('js/home-region-preview.js'))home=home.replace('</body>','<scr
 else home=home.replace(/js\/home-region-preview\.js\?v=[^"']+/g,'js/home-region-preview.js?v=20261108-v11');
 write('index.html',home);
 
-const mapRows=venues.map(v=>({name:v.name,area:v.area,address:displayAddress(v),addressStatus:pinAddressStatus(v),lat:v.lat,lng:v.lng,url:v.detailUrl,slug:v.slug,board:v.board,phone:v.phone,image:v.image,addressVerified:!!v.businessLocationVerified,buildingAddressCrosschecked:!!v.buildingAddressCrosschecked,addressSearchText:v.addressSearchText||'',pinKind:v.pinKind||'none',locationStatus:v.coordinateStatus,pinAddress:pinFor(v)}));
+const mapRows=venues.map(v=>({name:v.name,area:v.area,address:displayAddress(v),addressStatus:pinAddressStatus(v),lat:v.lat,lng:v.lng,url:v.detailUrl,slug:v.slug,board:v.board,phone:v.phone,image:v.image,imageKind:v.imageKind||'registered',addressVerified:!!v.businessLocationVerified,buildingAddressCrosschecked:!!v.buildingAddressCrosschecked,addressSearchText:v.addressSearchText||'',pinKind:v.pinKind||'none',locationStatus:v.coordinateStatus,pinAddress:pinFor(v)}));
 for(const board of ['index',...Object.keys(regions),'room']){
  const file=board==='index'?'map/index.html':`map/${board}/index.html`;
  if(!fs.existsSync(path.join(root,file)))continue;
