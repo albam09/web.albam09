@@ -1,6 +1,6 @@
 {
-  "release": "20261118-venue-exteriors",
-  "updatedAt": "2026-11-08",
+  "release": "20261208-venue-directory-01",
+  "updatedAt": "2026-12-08",
   "basis": "V8 자료 + 개별 도로명주소 대조(건물 단위). 사업장 실제 운영/입구 위치는 별도 검증 대상이며 핀 밑 주소를 임의로 업소 주소로 사용하지 않음. 신규 업소는 사용자가 제공한 Google 지도 등록정보를 별도 출처로 기록.",
   "venues": [
     {
@@ -1907,6 +1907,37 @@
       "buildingAddressCrosschecked": false,
       "addressSearchText": "",
       "pinKind": "unverified-approximation"
+    },
+    {
+      "slug": "seven-coin-sangmu",
+      "id": "seven-coin-sangmu",
+      "name": "세븐코인노래방 광주상무점",
+      "title": "세븐코인노래방 광주상무점",
+      "region": "서구1",
+      "phone": "01081175788",
+      "lat": null,
+      "lng": null,
+      "board": "karaoke1",
+      "originalBoard": "karaoke1",
+      "area": "상무지구",
+      "address": "광주광역시 서구 시청로56번길 8 (치평동)",
+      "locationHint": "치평동 시청로56번길 8",
+      "hours": "",
+      "image": "/thumbs/venues/gwangju-sangmu-seven-coin-karaoke.webp",
+      "imageKind": "illustration",
+      "detailUrl": "/place/seven-coin-sangmu/",
+      "addressVerified": false,
+      "coordinateStatus": "unlocated",
+      "locationSource": "Google 지도 공개 상호·주소와 지방행정 인허가 기반 공개 목록 대조",
+      "reviewedAt": "2026-12-08",
+      "phoneLabel": "지도 공개 연락처",
+      "addressPrecision": "street",
+      "businessLocationVerified": false,
+      "buildingAddressCrosschecked": true,
+      "addressSearchText": "광주광역시 서구 시청로56번길 8 (치평동)",
+      "pinKind": "none",
+      "sourceUrl": "https://www.google.com/maps/search/?api=1&query=%EC%84%B8%EB%B8%90%EC%BD%94%EC%9D%B8%EB%85%B8%EB%9E%98%EB%B0%A9%20%EA%B4%91%EC%A3%BC%EC%83%81%EB%AC%B4%EC%A0%90&query_place_id=ChIJiV2yzSaJcTURK9huodb7dck",
+      "addressEvidenceUrl": "https://www.placeview.co.kr/id/MjExNTY0Nzk5MiAg"
     }
   ]
 }

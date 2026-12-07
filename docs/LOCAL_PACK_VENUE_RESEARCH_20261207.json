@@ -1,6 +1,6 @@
 {
   "date": "2026-12-07",
-  "status": "research-only-not-published",
+  "status": "first-venue-source-prepared",
   "source": "OpenSEO Google mobile local_pack results; Gwangju and Mokpo search locations",
   "baseCommit": "fe2edd23ca312ca520bb357c05df90dc5ff93515",
   "existingDirectoryCount": 65,
@@ -133,8 +133,11 @@
         "evidenceUrl": "https://www.placeview.co.kr/id/MjExNTY0Nzk5MiAg",
         "result": "address-corroborated",
         "imageKind": "illustration",
-        "publication": "pending image and integration validation",
-        "checkedAt": "2026-12-08"
+        "publication": "included in source commit; live deployment not verified",
+        "checkedAt": "2026-12-08",
+        "phoneSource": "Google Maps public business listing",
+        "imageResolution": "320x213 provisional thumbnail",
+        "coordinates": "unverified; null"
       }
     },
     {
