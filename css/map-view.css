@@ -84,6 +84,10 @@ body:has(#app){margin:0!important;width:100%!important;height:100%!important;min
 #map-heading[aria-pressed="true"]{background:#005ac4;color:white;border-color:#7edbff;padding-block:5px;font:700 16px/1.2 system-ui,sans-serif}
 .map-personal-toolbar .map-target-direction{margin:5px 0 0;padding:0;color:#ffe66d;font:700 14px/1.4 system-ui,sans-serif;word-break:keep-all}
 .map-personal-toolbar .map-target-direction[hidden]{display:none!important}
+.map-target-arrow{display:inline-flex;vertical-align:middle;width:20px;height:20px;margin-inline-end:5px;color:#ffe66d;flex:none}
+.map-target-arrow[hidden]{display:none!important}
+.map-target-arrow svg{display:block;width:100%;height:100%;transform:rotate(var(--target-heading,0deg));transition:transform .14s linear}
+@media(prefers-reduced-motion:reduce){.map-target-arrow svg{transition:none}}
 .map-personal-toolbar:has(#map-heading[aria-pressed="true"]) .map-personal-status{font-size:12px!important;color:#eefaff}
 @media(prefers-reduced-motion:reduce){.map-user-marker .map-user-direction,.heading-dial svg{transition:none}}
 .map-user-label{position:absolute;top:34px;left:14px;transform:translateX(-50%);padding:4px 7px;color:#fff;background:#146dc2;border:1px solid #bde3ff;border-radius:7px;white-space:nowrap;font:700 11px/1.2 system-ui,sans-serif}

@@ -36,8 +36,17 @@
   if(amount>=168)return '뒤쪽';
   return (delta>0?'오른쪽':'왼쪽')+' 약 '+amount+'°';
  }
+ // Straight-line bearing only. Do not present it as turn-by-turn navigation.
+ function guidance(position,target,facing,dist){
+  if(!position||!target||!Number.isFinite(dist)||dist<0||!Number.isFinite(position.accuracy)||position.accuracy<0)return null;
+  if(![position.lat,position.lng,target.lat,target.lng].every(Number.isFinite))return null;
+  if(dist<=Math.max(5,position.accuracy))return {bearing:null,relative:null,label:'위치 오차 범위 안'};
+  const targetBearing=bearing(position,target);
+  const relative=Number.isFinite(facing)?wrap(targetBearing-facing+180)-180:null;
+  return {bearing:targetBearing,relative,label:relative===null?cardinal(targetBearing)+'쪽 '+(Math.round(targetBearing)%360)+'° (북쪽 기준)':turnText(facing,targetBearing)};
+ }
  function createController({platform,onPosition=()=>{},onHeading=()=>{},onState=()=>{}}){
-  const w=platform;let watch=null,watchGeneration=0,wantLocation=false,wantHeading=false,headingGranted=false,permissionPending=null,listening=false,lastHeading=null,headingTimer=null,disposed=false;
+  const w=platform;let watch=null,watchGeneration=0,wantLocation=false,wantHeading=false,headingGranted=false,permissionPending=null,listening=false,lastHeading=null,headingTimer=null,disposed=false,lastSensor=null;
   const state=(kind,status,extra={})=>onState({kind,status,...extra});
   const angle=()=>Number.isFinite(w.screen?.orientation?.angle)?w.screen.orientation.angle:(Number.isFinite(w.orientation)?w.orientation:0);
   function clearWatch(){watchGeneration++;if(watch!==null){w.navigator.geolocation.clearWatch(watch);watch=null;}}
@@ -60,26 +69,43 @@
   }
   function locate(){wantLocation=true;startWatch();}
   function sensor(event){
-   if(!wantHeading||disposed)return;
+   if(!wantHeading||disposed||w.document.hidden)return;
    const value=heading(event,angle());
    if(value===null){
     if(lastHeading!==null&&Number.isFinite(event.webkitCompassAccuracy)&&event.webkitCompassAccuracy<0){
-     w.clearTimeout(headingTimer);lastHeading=null;onHeading(null);state('heading','unavailable');
+     w.clearTimeout(headingTimer);lastHeading=null;lastSensor=null;onHeading(null);state('heading','unavailable');
     }
     return;
    }
    // Keep the last reading accurate even if the sensor stops after a turn.
    // The map animates the shortest arc between samples.
+   lastSensor={absolute:event.absolute,alpha:event.alpha,beta:event.beta,gamma:event.gamma,webkitCompassHeading:event.webkitCompassHeading,webkitCompassAccuracy:event.webkitCompassAccuracy};
    const next=wrap(Math.round(value));
    if(next!==lastHeading){
     lastHeading=next;onHeading(next);state('heading','ready',{heading:next});
    }
-   w.clearTimeout(headingTimer);headingTimer=w.setTimeout(()=>{lastHeading=null;onHeading(null);state('heading','unavailable');},15000);
+   w.clearTimeout(headingTimer);headingTimer=w.setTimeout(()=>{lastHeading=null;lastSensor=null;onHeading(null);state('heading','unavailable');},15000);
   }
-  function detach(){if(listening){w.removeEventListener('deviceorientationabsolute',sensor);w.removeEventListener('deviceorientation',sensor);listening=false;}w.clearTimeout(headingTimer);lastHeading=null;onHeading(null);}
+  function screenTurn(){
+   if(!wantHeading||disposed||w.document.hidden||!lastSensor||lastHeading===null)return;
+   const value=heading(lastSensor,angle());
+   if(value===null)return;
+   const next=wrap(Math.round(value));
+   if(next!==lastHeading){lastHeading=next;onHeading(next);state('heading','ready',{heading:next});}
+  }
+  function detach(){
+   if(listening){
+    w.removeEventListener('deviceorientationabsolute',sensor);w.removeEventListener('deviceorientation',sensor);
+    w.screen?.orientation?.removeEventListener?.('change',screenTurn);
+    w.removeEventListener('orientationchange',screenTurn);listening=false;
+   }
+   w.clearTimeout(headingTimer);lastHeading=null;lastSensor=null;onHeading(null);
+  }
   function attach(){
-   if(listening||!wantHeading||disposed)return;listening=true;
+   if(listening||!wantHeading||disposed||w.document.hidden)return;listening=true;
    w.addEventListener('deviceorientationabsolute',sensor);w.addEventListener('deviceorientation',sensor);
+   w.screen?.orientation?.addEventListener?.('change',screenTurn);
+   w.addEventListener('orientationchange',screenTurn);
    waitForReading();
   }
   function waitForReading(){
@@ -104,11 +130,11 @@
   }
   function stop(){wantLocation=false;wantHeading=false;clearWatch();detach();state('location','off');state('heading','off');}
   function visibility(){if(w.document.hidden){clearWatch();detach();state('heading','off');state('location',wantLocation?'paused':'off');}else{if(wantLocation)startWatch();if(wantHeading&&headingGranted)attach();}}
-  function pagehide(){clearWatch();detach();}
+  function pagehide(){clearWatch();detach();state('heading','off');state('location',wantLocation?'paused':'off');}
   function pageshow(){if(wantLocation)startWatch();if(wantHeading&&headingGranted)attach();}
   w.document.addEventListener('visibilitychange',visibility);w.addEventListener('pagehide',pagehide);w.addEventListener('pageshow',pageshow);
   function destroy(){stop();disposed=true;w.document.removeEventListener('visibilitychange',visibility);w.removeEventListener('pagehide',pagehide);w.removeEventListener('pageshow',pageshow);}
   return {locate,enableHeading,stop,destroy};
  }
- return {wrap,heading,smooth,cardinal,bearing,turnText,createController};
+ return {wrap,heading,smooth,cardinal,bearing,turnText,guidance,createController};
 });

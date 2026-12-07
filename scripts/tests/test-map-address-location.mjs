@@ -36,6 +36,14 @@ assert.equal(G.turnText(350,10),'오른쪽 약 20°');
 assert.equal(G.turnText(10,350),'왼쪽 약 20°');
 assert.equal(G.turnText(359,1),'정면');
 assert.equal(G.turnText(0,180),'뒤쪽');
+const origin={lat:0,lng:0,accuracy:15},east={lat:0,lng:1};
+assert.equal(G.guidance(origin,east,0,100).relative,90);
+assert.equal(G.guidance(origin,east,100,100).relative,-10);
+assert.equal(G.guidance(origin,east,null,100).label,'동쪽 90° (북쪽 기준)');
+assert.equal(G.guidance(origin,east,null,100).relative,null);
+assert.equal(G.guidance(origin,east,0,15).label,'위치 오차 범위 안');
+assert.equal(G.guidance(origin,east,0,15).relative,null);
+assert.equal(G.guidance({...origin,accuracy:NaN},east,0,100),null);
 const handlers=new Map(),docHandlers=new Map(),timers=new Map(),positions=[],headings=[],states=[],cleared=[];
 let sequence=0,timerId=0,success,fail,permissionCalls=0;
 const w={isSecureContext:true,screen:{orientation:{angle:0}},navigator:{geolocation:{watchPosition(ok,no,options){sequence++;success=ok;fail=no;assert.equal(options.enableHighAccuracy,true);return sequence;},clearWatch(id){cleared.push(id);}}},
@@ -52,11 +60,16 @@ await Promise.all([control.enableHeading(),control.enableHeading()]);assert.equa
 handlers.get('deviceorientation')({alpha:90,absolute:false});assert.equal(headings.length,0);
 handlers.get('deviceorientationabsolute')({alpha:270,beta:0,gamma:0,absolute:true});assert.equal(headings.at(-1),90);
 handlers.get('deviceorientationabsolute')({alpha:180,beta:0,gamma:0,absolute:true});assert.equal(headings.at(-1),180,'A single turn must reach its final bearing');
+w.screen.orientation.angle=90;handlers.get('orientationchange')();
+assert.equal(headings.at(-1),270,'Screen rotation must update the compass without a new sensor event');
+w.screen.orientation.angle=0;handlers.get('orientationchange')();
+assert.equal(headings.at(-1),180);
 handlers.get('deviceorientation')({webkitCompassHeading:0,webkitCompassAccuracy:-1});assert.equal(headings.at(-1),null);
+const invalidLength=headings.length;handlers.get('orientationchange')();assert.equal(headings.length,invalidLength,'Invalid samples must not reappear on screen rotation');
 w.document.hidden=true;docHandlers.get('visibilitychange')();assert.deepEqual(cleared,[1]);assert.equal(headings.at(-1),null);
 w.document.hidden=false;docHandlers.get('visibilitychange')();assert.equal(sequence,2);
 fail({code:1});assert.equal(states.at(-1).status,'denied');assert.deepEqual(cleared,[1,2]);
-control.stop();assert.equal(handlers.has('deviceorientationabsolute'),false);
+control.stop();assert.equal(handlers.has('deviceorientationabsolute'),false);assert.equal(handlers.has('orientationchange'),false);
 const old=positions.length;success({coords:{latitude:40,longitude:127,accuracy:1},timestamp:124});assert.equal(positions.length,old,'Ignore callbacks after stopping');
 control.destroy();assert.equal(docHandlers.size,0);
 for(const file of ['map/index.html',...Array.from({length:8},(_,i)=>`map/karaoke${i+1}/index.html`),'map/room/index.html']){
