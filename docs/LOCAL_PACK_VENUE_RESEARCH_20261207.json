@@ -1,0 +1,479 @@
+{
+  "date": "2026-12-07",
+  "status": "research-only-not-published",
+  "source": "OpenSEO Google mobile local_pack results; Gwangju and Mokpo search locations",
+  "baseCommit": "fe2edd23ca312ca520bb357c05df90dc5ff93515",
+  "existingDirectoryCount": 65,
+  "queryCount": 14,
+  "notes": [
+    "Returned order is local pack display order, not an explicit provider rank.",
+    "Do not infer missing third results or assign a business to a region just because it appeared for that query.",
+    "Exclude exact existing businesses; similar names alone are not duplicates.",
+    "No individual business phone numbers collected. Any central site contact must be described as site contact, not official venue phone.",
+    "Coordinates, image rights or clearly marked illustrative images, region assignment, unique factual copy, and regression tests must be verified before production."
+  ],
+  "queries": [
+    {
+      "page": "index",
+      "keyword": "광주 가라오케",
+      "returned": 3
+    },
+    {
+      "page": "index",
+      "keyword": "광주 노래방",
+      "returned": 2
+    },
+    {
+      "page": "karaoke1",
+      "keyword": "상무지구 가라오케",
+      "returned": 3
+    },
+    {
+      "page": "karaoke1",
+      "keyword": "상무지구 노래방",
+      "returned": 3
+    },
+    {
+      "page": "karaoke2",
+      "keyword": "광천동 가라오케",
+      "returned": 3
+    },
+    {
+      "page": "karaoke2",
+      "keyword": "광천동 노래방",
+      "returned": 3
+    },
+    {
+      "page": "karaoke3",
+      "keyword": "신안동 가라오케",
+      "returned": 3
+    },
+    {
+      "page": "karaoke3",
+      "keyword": "신안동 노래방",
+      "returned": 3
+    },
+    {
+      "page": "karaoke4",
+      "keyword": "용봉동 가라오케",
+      "returned": 0
+    },
+    {
+      "page": "karaoke4",
+      "keyword": "용봉동 노래방",
+      "returned": 3
+    },
+    {
+      "page": "karaoke5",
+      "keyword": "첨단지구 가라오케",
+      "returned": 3
+    },
+    {
+      "page": "karaoke5",
+      "keyword": "첨단지구 노래방",
+      "returned": 3
+    },
+    {
+      "page": "karaoke6",
+      "keyword": "목포 가라오케",
+      "returned": 3
+    },
+    {
+      "page": "karaoke6",
+      "keyword": "목포 노래방",
+      "returned": 3
+    }
+  ],
+  "candidates": [
+    {
+      "name": "가라오케상무지구노래방",
+      "status": "existing-exact-name",
+      "hits": [
+        {
+          "page": "index",
+          "keyword": "광주 가라오케",
+          "displayOrder": 1,
+          "address": "치평동 1250-3"
+        },
+        {
+          "page": "karaoke1",
+          "keyword": "상무지구 가라오케",
+          "displayOrder": 2,
+          "address": "치평동 1250-3"
+        }
+      ]
+    },
+    {
+      "name": "상무지구 노래방 유튜브",
+      "status": "pending-verification",
+      "hits": [
+        {
+          "page": "index",
+          "keyword": "광주 가라오케",
+          "displayOrder": 2,
+          "address": "치평동 1250-4 2층"
+        }
+      ]
+    },
+    {
+      "name": "세븐코인노래방 광주상무점",
+      "status": "pending-verification",
+      "hits": [
+        {
+          "page": "index",
+          "keyword": "광주 가라오케",
+          "displayOrder": 3,
+          "address": "치평동 시청로56번길 8"
+        }
+      ]
+    },
+    {
+      "name": "빠담빠담 노래방 상무지구점",
+      "status": "pending-verification",
+      "hits": [
+        {
+          "page": "index",
+          "keyword": "광주 노래방",
+          "displayOrder": 1,
+          "address": "상무연하로 29"
+        },
+        {
+          "page": "karaoke1",
+          "keyword": "상무지구 가라오케",
+          "displayOrder": 1,
+          "address": "상무연하로 29"
+        },
+        {
+          "page": "karaoke1",
+          "keyword": "상무지구 노래방",
+          "displayOrder": 1,
+          "address": "광주광역시 서구"
+        }
+      ]
+    },
+    {
+      "name": "데일리 룸소주방 광주본점",
+      "status": "pending-verification",
+      "hits": [
+        {
+          "page": "index",
+          "keyword": "광주 노래방",
+          "displayOrder": 2,
+          "address": "시청로56번길 23 소주한잔3F"
+        },
+        {
+          "page": "karaoke2",
+          "keyword": "광천동 가라오케",
+          "displayOrder": 1,
+          "address": "시청로56번길 23 소주한잔3F"
+        }
+      ]
+    },
+    {
+      "name": "상무지구 베트남 노래클럽",
+      "status": "pending-verification",
+      "hits": [
+        {
+          "page": "karaoke1",
+          "keyword": "상무지구 가라오케",
+          "displayOrder": 3,
+          "address": "서구 시청로60번길 17-7 4층"
+        },
+        {
+          "page": "karaoke1",
+          "keyword": "상무지구 노래방",
+          "displayOrder": 3,
+          "address": "광주광역시"
+        }
+      ]
+    },
+    {
+      "name": "코인싱어노래방",
+      "status": "pending-verification",
+      "hits": [
+        {
+          "page": "karaoke1",
+          "keyword": "상무지구 노래방",
+          "displayOrder": 2,
+          "address": "광주광역시 서구"
+        }
+      ]
+    },
+    {
+      "name": "스타킹노래방",
+      "status": "pending-verification",
+      "hits": [
+        {
+          "page": "karaoke2",
+          "keyword": "광천동 가라오케",
+          "displayOrder": 2,
+          "address": "광주광역시"
+        }
+      ]
+    },
+    {
+      "name": "글로벌노래방",
+      "status": "pending-verification",
+      "hits": [
+        {
+          "page": "karaoke2",
+          "keyword": "광천동 가라오케",
+          "displayOrder": 3,
+          "address": "치평동 1228-9 4층"
+        }
+      ]
+    },
+    {
+      "name": "광천노래방",
+      "status": "pending-verification",
+      "hits": [
+        {
+          "page": "karaoke2",
+          "keyword": "광천동 노래방",
+          "displayOrder": 1,
+          "address": "서구 광천동 106-46"
+        }
+      ]
+    },
+    {
+      "name": "울랄라노래방",
+      "status": "pending-verification",
+      "hits": [
+        {
+          "page": "karaoke2",
+          "keyword": "광천동 노래방",
+          "displayOrder": 2,
+          "address": "서구 광천동 57-12"
+        }
+      ]
+    },
+    {
+      "name": "풀빛섬노래방",
+      "status": "pending-verification",
+      "hits": [
+        {
+          "page": "karaoke2",
+          "keyword": "광천동 노래방",
+          "displayOrder": 3,
+          "address": "운암동 111-3"
+        }
+      ]
+    },
+    {
+      "name": "태후노래홀",
+      "status": "existing-exact-name",
+      "hits": [
+        {
+          "page": "karaoke3",
+          "keyword": "신안동 가라오케",
+          "displayOrder": 1,
+          "address": "광주광역시"
+        }
+      ]
+    },
+    {
+      "name": "술마시는킹콩노래방",
+      "status": "pending-verification",
+      "hits": [
+        {
+          "page": "karaoke3",
+          "keyword": "신안동 가라오케",
+          "displayOrder": 2,
+          "address": "중흥로 75"
+        },
+        {
+          "page": "karaoke3",
+          "keyword": "신안동 노래방",
+          "displayOrder": 3,
+          "address": "중흥로 75"
+        }
+      ]
+    },
+    {
+      "name": "로또노래방",
+      "status": "pending-verification",
+      "hits": [
+        {
+          "page": "karaoke3",
+          "keyword": "신안동 가라오케",
+          "displayOrder": 3,
+          "address": "신안동 210-6"
+        },
+        {
+          "page": "karaoke3",
+          "keyword": "신안동 노래방",
+          "displayOrder": 1,
+          "address": "신안동 210-6"
+        }
+      ]
+    },
+    {
+      "name": "지니노래홀",
+      "status": "pending-verification",
+      "hits": [
+        {
+          "page": "karaoke3",
+          "keyword": "신안동 노래방",
+          "displayOrder": 2,
+          "address": "자동차로 68 2층"
+        }
+      ]
+    },
+    {
+      "name": "질러노래방",
+      "status": "pending-verification",
+      "hits": [
+        {
+          "page": "karaoke4",
+          "keyword": "용봉동 노래방",
+          "displayOrder": 1,
+          "address": "용봉동 156-11"
+        }
+      ]
+    },
+    {
+      "name": "오렌지룸소주방",
+      "status": "pending-verification",
+      "hits": [
+        {
+          "page": "karaoke4",
+          "keyword": "용봉동 노래방",
+          "displayOrder": 2,
+          "address": "광주광역시"
+        }
+      ]
+    },
+    {
+      "name": "펀노래방",
+      "status": "pending-verification",
+      "hits": [
+        {
+          "page": "karaoke4",
+          "keyword": "용봉동 노래방",
+          "displayOrder": 3,
+          "address": "북구 용봉동 153-14 하동 1층"
+        }
+      ]
+    },
+    {
+      "name": "KTV베트남 노래방",
+      "status": "pending-verification",
+      "hits": [
+        {
+          "page": "karaoke5",
+          "keyword": "첨단지구 가라오케",
+          "displayOrder": 1,
+          "address": "첨단중앙로152번길 31-5 2층"
+        },
+        {
+          "page": "karaoke5",
+          "keyword": "첨단지구 노래방",
+          "displayOrder": 1,
+          "address": "첨단중앙로152번길 31-5 2층"
+        }
+      ]
+    },
+    {
+      "name": "진주노래방",
+      "status": "pending-verification",
+      "hits": [
+        {
+          "page": "karaoke5",
+          "keyword": "첨단지구 가라오케",
+          "displayOrder": 2,
+          "address": "첨단중앙로170번길 36 2층"
+        },
+        {
+          "page": "karaoke5",
+          "keyword": "첨단지구 노래방",
+          "displayOrder": 2,
+          "address": "첨단중앙로170번길 36 2층"
+        }
+      ]
+    },
+    {
+      "name": "락휴 테마파크",
+      "status": "pending-verification",
+      "hits": [
+        {
+          "page": "karaoke5",
+          "keyword": "첨단지구 가라오케",
+          "displayOrder": 3,
+          "address": "첨단2동 월계로 173-5"
+        }
+      ]
+    },
+    {
+      "name": "광주 노래방 한국인20대",
+      "status": "pending-verification",
+      "hits": [
+        {
+          "page": "karaoke5",
+          "keyword": "첨단지구 노래방",
+          "displayOrder": 3,
+          "address": "첨단중앙로152번길 81-1"
+        }
+      ]
+    },
+    {
+      "name": "고래노래방",
+      "status": "pending-verification",
+      "hits": [
+        {
+          "page": "karaoke6",
+          "keyword": "목포 가라오케",
+          "displayOrder": 1,
+          "address": "목포시"
+        },
+        {
+          "page": "karaoke6",
+          "keyword": "목포 노래방",
+          "displayOrder": 1,
+          "address": "목포시"
+        }
+      ]
+    },
+    {
+      "name": "키스노래홀단란주점",
+      "status": "pending-verification",
+      "hits": [
+        {
+          "page": "karaoke6",
+          "keyword": "목포 가라오케",
+          "displayOrder": 2,
+          "address": "무안동 6-16"
+        }
+      ]
+    },
+    {
+      "name": "영단란주점",
+      "status": "pending-verification",
+      "hits": [
+        {
+          "page": "karaoke6",
+          "keyword": "목포 가라오케",
+          "displayOrder": 3,
+          "address": "상락동2가 3-6"
+        },
+        {
+          "page": "karaoke6",
+          "keyword": "목포 노래방",
+          "displayOrder": 3,
+          "address": "상락동2가 3-6"
+        }
+      ]
+    },
+    {
+      "name": "심쿵코인노래방",
+      "status": "pending-verification",
+      "hits": [
+        {
+          "page": "karaoke6",
+          "keyword": "목포 노래방",
+          "displayOrder": 2,
+          "address": "산정동 1773-13 2층"
+        }
+      ]
+    }
+  ]
+}
