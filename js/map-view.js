@@ -19,7 +19,7 @@
  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const safeUrl=(v,fallback='#')=>{try{const u=new URL(v,location.href);return /^https?:$/.test(u.protocol)||u.protocol==='file:'?u.href:fallback;}catch{return fallback;}};
  const currentBoard=()=>((location.pathname.match(/\/map\/(karaoke[1-8]|room)(?:\/|$)/)||[])[1]||null);
- const filtered=()=>D.filter(rows,visible,search.value);
+ const filtered=()=>D.filter(rows,search.value.trim()?null:visible,search.value);
  const preloaded=Object.fromEntries(rows.filter(p=>p.pinAddress&&D.hasPoint(p)).map(p=>[pointKey(p),p.pinAddress]));
  const addresses=window.ALBAM09_MAP_ADDRESS?.createClient({key:window.ALBAM09_MAP_PROVIDER?.kakaoJavascriptKey||'',platform:window,preloaded});
  const Geo=window.ALBAM09_MAP_LOCATION;
@@ -119,10 +119,10 @@
  function fit(items,maxZoom=16){const points=items.filter(D.hasPoint);if(!points.length)return;const u=usable();map.stop();map.fitBounds(L.latLngBounds(points.map(p=>[p.lat,p.lng])),{paddingTopLeft:[u.left,u.top+32],paddingBottomRight:[main.clientWidth-u.right,main.clientHeight-u.bottom],maxZoom,animate:false});}
  function select(p,focus){
   if(!p)return;map.stop();selected=p;
-  if(visible!==null&&!visible.has(p.slug)){visible=new Set(rows.filter(x=>x.board===p.board).map(x=>x.slug));setLabel(p.area+' 지도 · 업소 ',p.area+' 업소 목록입니다.');search.value='';}
+  if(visible!==null&&!visible.has(p.slug)){visible=new Set(rows.filter(x=>x.board===p.board).map(x=>x.slug));setLabel(p.area+' 지도 · 업소 ',p.area+' 업소 목록입니다.');}
   if(mobile.matches)setCollapsed(true);
   renderList();renderMarkers();
-  if(focus&&D.hasPoint(p)){map.setView([p.lat,p.lng],Math.max(18,map.getZoom()),{animate:false});const u=usable();map.panBy([main.clientWidth/2-(u.left+u.right)/2,main.clientHeight/2-(u.top+u.bottom)/2],{animate:false});}
+  if(focus&&D.hasPoint(p)){map.invalidateSize({pan:false,animate:false});map.setView([p.lat,p.lng],Math.max(18,map.getZoom()),{animate:false});const u=usable();map.panBy([main.clientWidth/2-(u.left+u.right)/2,main.clientHeight/2-(u.top+u.bottom)/2],{animate:false});}
   showPopup(p);syncActive();
   updateQuery({venue:p.slug,area:null,scope:null},'/map/'+p.board+'/');
   const canonical=document.querySelector('link[rel="canonical"]');if(canonical)canonical.href='https://albam09.com/map/'+p.board+'/';
@@ -144,8 +144,23 @@
  document.getElementById('allBtn').onclick=()=>restore(true);document.getElementById('sangmuBtn').onclick=()=>restore(false);
  document.querySelectorAll('#quick .chip').forEach(chip=>{chip.onclick=()=>showArea(chip);chip.setAttribute('aria-pressed','false');});
  search.setAttribute('aria-label','업소명·지역명·주소 검색');search.setAttribute('placeholder','업소명 · 지역명 · 주소 검색');
- let searchTimer=0;search.addEventListener('input',()=>{clearTimeout(searchTimer);searchTimer=setTimeout(()=>{selected=null;popup.hidden=true;popup.style.display='none';setCollapsed(false);renderList();renderMarkers();if(search.value.trim())fit(filtered(),17);updateQuery({venue:null});},120);});
- search.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();clearTimeout(searchTimer);selected=null;popup.hidden=true;popup.style.display='none';setCollapsed(false);renderList();renderMarkers();fit(filtered(),17);updateQuery({venue:null});search.blur();}});
+ let searchTimer=0;
+ function runSearch(commit=false){
+  selected=null;popup.hidden=true;popup.style.display='none';setCollapsed(false);
+  const q=search.value.trim(),items=filtered();
+  if(q){setLabel('전체 지역 검색 · 업소 ','지역과 관계없이 전체 등록 업소를 검색합니다.');markChip(null);}
+  else setLabel(baseTitle,baseNote);
+  renderList();renderMarkers();updateQuery({venue:null});
+  if(q){
+   const exact=items.filter(p=>D.normalize(p.name)===D.normalize(q));
+   const target=exact.length===1?exact[0]:items.length===1?items[0]:null;
+   if(target){select(target,true);if(commit)search.blur();return;}
+   fit(items,17);
+  }else fit(items,17);
+  if(commit)search.blur();
+ }
+ search.addEventListener('input',()=>{clearTimeout(searchTimer);searchTimer=setTimeout(()=>runSearch(),120);});
+ search.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();clearTimeout(searchTimer);runSearch(true);}});
  map.on('move',positionPopup);map.on('moveend zoomend',()=>{document.getElementById('scale').textContent='확대 '+map.getZoom();requestMarkers();positionPopup();});
  map.on('click',()=>{if(!popup.hidden)closePopup();});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!popup.hidden)closePopup();});
