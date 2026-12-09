@@ -50,4 +50,19 @@ if(fixes&&removed)await fs.writeFile(sitemap,xml.replace(/\n[ \t]*\n(?:[ \t]*\n)
 for(let i=1;i<=8;i++)if(!seen.has(`${origin}/page/karaoke${i}/`))throw Error('Missing regional URL: '+i);
 const robots=await fs.readFile(path.join(root,'robots.txt'),'utf8');
 if(!robots.includes(`Sitemap: ${origin}/sitemap.xml`)||/^Disallow:\s*\/\s*$/m.test(robots))throw Error('Crawl directive error');
+// Shared Google/Naver diagnostics: preserve target titles, report editorial risks.
+const regionalTitles=new Map();
+for(const route of ['/',...Array.from({length:8},(_,i)=>'/page/karaoke'+(i+1)+'/')]){
+ const html=await fs.readFile(path.join(root,route.slice(1),'index.html'),'utf8');
+ const title=(html.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)?.[1]||'').trim();
+ const description=[...html.matchAll(/<meta\b[^>]*>/gi)].map(m=>attrs(m[0])).find(m=>m.name?.toLowerCase()==='description')?.content?.trim()||'';
+ if(!title||!description)throw Error('Missing search metadata: '+route);
+ if(regionalTitles.has(title))throw Error('Duplicate regional title: '+route+' and '+regionalTitles.get(title));
+ regionalTitles.set(title,route);
+ if([...title].length>40)console.warn('[seo-naver] Review title length: '+route);
+ if([...description].length>80)console.warn('[seo-naver] Review description length: '+route);
+ if(!/<html\b[^>]*\blang=["']ko(?:-KR)?["']/i.test(html))console.warn('[seo] Review Korean document language: '+route);
+ if(!/<meta\b[^>]*\bname=["']viewport["']/i.test(html))console.warn('[seo] Review mobile viewport: '+route);
+}
+console.log('[seo] Homepage and eight regional titles are unique; descriptions present.');
 console.log(`[seo-check] PASS: ${count} canonical, indexable sitemap pages; ${removed} noindex entries removed; ${privatePages.length} account/authoring screens excluded in HTML and HTTP headers; main headings and robots checked`);
