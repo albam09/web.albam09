@@ -59,7 +59,7 @@
  }
  function renderMarkers(){
   for(const marker of markerLayers)marker.remove();markerLayers=[];
-  const items=selected?rows:filtered(),groups=groupPoints(items);
+  const items=filtered(),groups=groupPoints(items);
   for(const group of groups){
    const p=group.rows[0],active=selected?.slug===p.slug,many=group.rows.length>1,label=many?p.name+' 외 '+(group.rows.length-1)+'곳':p.name;
    const icon=L.divIcon({className:'map-venue-icon'+(active?' is-selected':'')+(many?' is-group':''),iconSize:[44,44],iconAnchor:[22,41],html:`<span class="map-pin-label">${esc(label)}</span><span class="map-pin-shape">${many?`<b>${group.rows.length}</b>`:'<i></i>'}</span>`});
@@ -121,9 +121,8 @@
   if(!p)return;map.stop();selected=p;
   if(visible!==null&&!visible.has(p.slug)){visible=new Set(rows.filter(x=>x.board===p.board).map(x=>x.slug));setLabel(p.area+' 지도 · 업소 ',p.area+' 업소 목록입니다.');}
   if(mobile.matches)setCollapsed(true);
-  renderList();renderMarkers();
   if(focus&&D.hasPoint(p)){map.invalidateSize({pan:false,animate:false});map.setView([p.lat,p.lng],Math.max(18,map.getZoom()),{animate:false});const u=usable();map.panBy([main.clientWidth/2-(u.left+u.right)/2,main.clientHeight/2-(u.top+u.bottom)/2],{animate:false});}
-  showPopup(p);syncActive();
+  showPopup(p);renderList();requestMarkers();
   updateQuery({venue:p.slug,area:null,scope:null},'/map/'+p.board+'/');
   const canonical=document.querySelector('link[rel="canonical"]');if(canonical)canonical.href='https://albam09.com/map/'+p.board+'/';
   document.title=p.name+' 위치 지도 | 광주버블여지도';
@@ -168,7 +167,7 @@
  if('ResizeObserver' in window)new ResizeObserver(scheduleResize).observe(main);
  window.addEventListener('resize',scheduleResize);window.visualViewport?.addEventListener('resize',scheduleResize);window.addEventListener('pageshow',scheduleResize);document.addEventListener('visibilitychange',()=>{if(!document.hidden)scheduleResize();});
  mobile.addEventListener('change',scheduleResize);
- popup.hidden=true;renderList();renderMarkers();fit(filtered(),visible===null?15:17);
+ popup.hidden=true;const initialVenue=bySlug.get(new URLSearchParams(location.search).get('venue'));if(!initialVenue){renderList();requestMarkers();fit(filtered(),visible===null?15:17);}
  const initialChip=[...document.querySelectorAll('#quick .chip')].find(c=>D.boards[c.textContent.trim()]===currentBoard());if(initialChip)markChip(initialChip);
  const params=new URLSearchParams(location.search),target=bySlug.get(params.get('venue')),area=params.get('area');
  if(target){select(target,true);}else if(area){const chip=[...document.querySelectorAll('#quick .chip')].find(c=>c.textContent.trim()===area);if(chip)showArea(chip);}else if(params.get('scope')==='all')restore(true);
