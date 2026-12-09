@@ -11,7 +11,7 @@
   return p.pinAddress?.road||p.pinAddress?.parcel||p.address||'';
  }
  function distance(a,b){const rad=Math.PI/180,dy=(a.lat-b.lat)*rad,dx=(a.lng-b.lng)*rad,h=Math.sin(dy/2)**2+Math.cos(a.lat*rad)*Math.cos(b.lat*rad)*Math.sin(dx/2)**2;return 12742000*Math.asin(Math.min(1,Math.sqrt(h)));}
- function filter(rows,visible,query){const q=normalize(query);return rows.filter(p=>(visible===null||visible.has(p.slug))&&(!q||normalize([p.name,p.area,p.address,p.addressSearchText,p.pinAddress?.road,p.pinAddress?.parcel].join(' ')).includes(q)));}
+ function filter(rows,visible,query){const q=normalize(query);return rows.filter(p=>(q||visible===null||visible.has(p.slug))&&(!q||normalize([p.name,p.area,p.address,p.addressSearchText,p.pinAddress?.road,p.pinAddress?.parcel].join(' ')).includes(q)));}
  function region(rows,label,point){if(boards[label])return rows.filter(p=>p.board===boards[label]);return hasPoint(point)?rows.filter(p=>hasPoint(p)&&distance(p,point)<=1500):[];}
  function lookup(p){
   if(hasPoint(p))return {label:'길 안내',url:'https://map.kakao.com/link/map/'+encodeURIComponent(p.name||'선택한 장소')+','+p.lat+','+p.lng,kind:'pin'};
