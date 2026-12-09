@@ -1090,8 +1090,8 @@
       "title": "빠담빠담",
       "region": "북구1",
       "phone": "050371528028",
-      "lat": null,
-      "lng": null,
+      "lat": 35.180016575903,
+      "lng": 126.8952003856,
       "board": "karaoke4",
       "originalBoard": "karaoke3",
       "area": "용봉동",
@@ -1101,9 +1101,9 @@
       "image": "/thumbs/venues/padam-padam.webp",
       "detailUrl": "https://ilovebam11.com/place/padam-padam/",
       "addressVerified": false,
-      "coordinateStatus": "address-coordinate-conflict",
+      "coordinateStatus": "building-address-reference",
       "locationSource": "업로드된 V7 파일 /page/karaoke3/ 및 /map/",
-      "reviewedAt": "2026-11-08",
+      "reviewedAt": "2026-12-10",
       "phoneLabel": "등록 연락처",
       "classificationSource": "제공 파일의 주소·랜드마크와 지역 설명을 대조해 재분류",
       "previousCoordinates": {
@@ -1112,9 +1112,10 @@
       },
       "addressPrecision": "street",
       "businessLocationVerified": false,
-      "buildingAddressCrosschecked": false,
+      "buildingAddressCrosschecked": true,
       "addressSearchText": "광주광역시 북구 용봉동 1365-4",
-      "pinKind": "none"
+      "pinKind": "building-address",
+      "coordinateEvidenceUrl": "https://jusoga.com/b/2917010700113650004045603"
     },
     {
       "slug": "heart-songhall",
@@ -1431,8 +1432,8 @@
       "title": "넘버원노래홀",
       "region": "북구2",
       "phone": "050371528028",
-      "lat": null,
-      "lng": null,
+      "lat": 35.1629409535305,
+      "lng": 126.905243130669,
       "board": "karaoke3",
       "originalBoard": "karaoke4",
       "area": "신안동·유동",
@@ -1442,9 +1443,9 @@
       "image": "/thumbs/venues/numberone-songhall.webp",
       "detailUrl": "https://ilovebam11.com/place/numberone-songhall/",
       "addressVerified": false,
-      "coordinateStatus": "address-coordinate-conflict",
+      "coordinateStatus": "building-address-reference",
       "locationSource": "업로드된 V7 파일 /page/karaoke4/ 및 /map/",
-      "reviewedAt": "2026-11-08",
+      "reviewedAt": "2026-12-10",
       "phoneLabel": "등록 연락처",
       "classificationSource": "제공 파일의 주소·랜드마크와 지역 설명을 대조해 재분류",
       "previousCoordinates": {
@@ -1455,9 +1456,10 @@
       "businessLocationVerified": false,
       "buildingAddressCrosschecked": true,
       "addressSearchText": "광주광역시 북구 무등로218번길 55",
-      "pinKind": "none",
+      "pinKind": "building-address",
       "addressEvidenceUrl": "https://dorojuso.kr/2917010600100130001048405/광주광역시-북구-무등로218번길-55-신안동",
-      "parcelAddress": "광주광역시 북구 신안동 13-1"
+      "parcelAddress": "광주광역시 북구 신안동 13-1",
+      "coordinateEvidenceUrl": "https://wiu.purpleo.kr/article/8992"
     },
     {
       "slug": "sweet-karaoke",
