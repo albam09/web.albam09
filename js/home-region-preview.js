@@ -6,7 +6,7 @@
   'use strict';
   if(window.__ALBAM09_V11_SPOTLIGHT__)return;
   window.__ALBAM09_V11_SPOTLIGHT__=true;
-  const INTERVAL=3650;
+  const INTERVAL=3100;
   const DURATION=560;
   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const attr=s=>esc(s);
