@@ -105,7 +105,11 @@
   try{
    const result=p.pinAddress||await addresses.resolve(p);
    if(request!==addressRequest||selected?.slug!==p.slug||popup.hidden)return;
-   box.innerHTML='<strong>지도 주소</strong>'+(result.road?`<p>도로명 · ${esc(result.road)}</p>`:'')+(result.parcel?`<p>지번 · ${esc(result.parcel)}</p>`:'')+`<small>지도에 표시된 지점의 주소 · 제공: ${esc(result.source||'Kakao')}</small>`;
+   const normalizeAddress=value=>String(value||'').normalize('NFKC').replace(/전남광주통합특별시|광주광역시/g,'광주').replace(/번지/g,'').replace(/\s+/g,'').trim();
+   const registered=normalizeAddress(p.address);
+   const uniqueAddresses=[['도로명',result.road],['지번',result.parcel]].filter(([,value])=>value&&normalizeAddress(value)!==registered);
+   box.innerHTML=uniqueAddresses.length?'<strong>지도 주소</strong>'+uniqueAddresses.map(([label,value])=>`<p>${label} · ${esc(value)}</p>`).join(''):'';
+   box.hidden=!uniqueAddresses.length;
    p.pinAddress=result;
    const row=list.querySelector(`[data-venue="${p.slug}"] .place-address`);if(row)row.textContent=displayAddress(p);
    const copy=popup.querySelector('.pop-copy-address');copy.hidden=false;copy.onclick=async()=>{try{await navigator.clipboard.writeText(result.road||result.parcel);copy.textContent='주소 복사됨';}catch{copy.textContent='주소를 길게 눌러 복사';}};
