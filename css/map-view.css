@@ -79,11 +79,11 @@ body:has(#app){margin:0!important;width:100%!important;height:100%!important;min
 @media(max-width:1100px){.brand-sub{display:none}}
 @media(max-width:820px){
  #app{inset:8px!important;border-radius:6px}
- html body #app #bar{display:grid!important;grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"brand brand login" "search all region";gap:6px!important;padding:7px 8px!important;min-height:100px}
+ html body #app #bar{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;grid-template-areas:"brand brand login" "search search search" "all region region";gap:6px!important;padding:7px 8px!important;min-height:100px}
  html body #app #bar #brand{grid-area:brand!important;font-size:clamp(16px,4.5vw,20px)!important;line-height:1.3!important;min-width:0!important;white-space:nowrap!important;width:auto!important;max-width:100%!important;margin:0!important}
  html body #app #bar #brand a{display:inline-flex!important;flex-wrap:nowrap!important;white-space:nowrap!important;font-size:inherit!important;line-height:inherit!important;max-width:100%!important;width:auto!important}
  html body #app #bar #brand .brand-sub{display:none!important}
- #bar .search{grid-area:search;width:100%;min-width:0;min-height:42px;font-size:14px;padding:8px 10px}
+ #bar .search{grid-area:search;width:100%;box-sizing:border-box;min-width:0;min-height:46px;font-size:16px;padding:10px 12px}
  #bar .btn{font-size:12px;min-height:40px;padding:6px 8px}
  #allBtn{grid-area:all}#sangmuBtn{grid-area:region}
  #bar :is(.site-member-tools,.ab09-memberbar){grid-area:login;position:static!important;inset:auto!important;margin:0!important;justify-self:end;display:flex!important;min-width:0!important}
