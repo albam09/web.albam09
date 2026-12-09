@@ -21,6 +21,12 @@ for(const folder of ['', 'karaoke1','karaoke2','karaoke3','karaoke4','karaoke5',
  const html=await fs.readFile(file,'utf8');
  await fs.writeFile(file,html.replace(/(js\/map-(?:data|view)\.js)(?:\?v=[^"']*)?(?=["'])/g,'$1?v=20261210-global-search-2'));
 }
+// Refresh only the mobile map stylesheet cache.
+for(const folder of ['', 'karaoke1','karaoke2','karaoke3','karaoke4','karaoke5','karaoke6','karaoke7','karaoke8','room']){
+ const file=path.join(out,'map',folder,'index.html');
+ const html=await fs.readFile(file,'utf8');
+ await fs.writeFile(file,html.replace(/(css\/map-view\.css)(?:\?v=[^"']*)?(?=["'])/g,'$1?v=20261210-wide-search'));
+}
 const checks=['index.html','sitemap.xml','robots.txt','_redirects','css/master.css','js/home-region-preview.js','explore/post/index.html','data/public-venues.js'];
 for(const f of checks){const ok=await fs.stat(path.join(out,f)).catch(()=>null);if(!ok)throw new Error('Missing public file: '+f);}
 for(const f of ['SUPABASE09.sql','SUPABASE09_SAFE_FINAL.sql','netlify.toml','scripts/build-site.mjs','data/build/public-content-snapshot.json','data/venue-directory.json','data/region-guide-content.json']){
