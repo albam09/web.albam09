@@ -137,39 +137,6 @@ for(const board of ['index',...Object.keys(regions),'room']){
  write(`data/pages/${board}.js`,`/* Generated ${release}: ${board} */\nwindow.PUBLIC_PAGE_VENUES=${serial(rows)};\n`);
 }
 
-// 2026-12-05: regional mobile-search experiment. These three pages were not
-// found in the returned first-page organic results for their core local queries.
-// Keep the historical snapshot, visible page layout, and all existing functions intact.
-const regionalSearchExperiment = {
- karaoke2: {
-  title: '광주 광천동 노래방·가라오케 | 유스퀘어·화정동 지역 안내',
-  description: '광주 유스퀘어와 신세계 주변에서 출발한다면 서구권 등록 업소 왕가구조선·썸데이·엘리트의 위치와 사진을 비교할 수 있습니다. 화정동과 광천동은 구분해 안내합니다.'
- },
- karaoke4: {
-  title: '광주 용봉동 노래방·가라오케 | 전대후문·저불로 업소 지도',
-  description: '전남대 후문과 전철우사거리 일대에서 용봉동 노래방을 찾는 분들을 위한 등록 업소 안내. 빠담빠담·top탑·오렌지의 주소 및 위치 단서, 사진, 지역 지도를 확인하세요.'
- },
- karaoke3: {
-  title: '광주 신안동 노래방·가라오케 | 광주역·유동 업소 지도 | 광주버블여지도',
-  description: '광주 북구 신안동과 유동의 등록 노래방·노래홀을 찾아보세요. 중흥로·경양로 등 주소 정보, 업소 사진과 지도, 현재 위치 기준 가까운 업소 전화 연결을 한곳에서 확인할 수 있습니다.'
- },
- karaoke5: {
-  title: '광주 첨단지구 노래방·가라오케 | 쌍암동 업소 지도 | 광주버블여지도',
-  description: '첨단지구에서 노래방이나 가라오케를 찾는다면 쌍암동과 첨단중앙로 일대 등록 업소를 비교하세요. 업소 사진과 등록 위치, 지역 지도, 내 위치 기준 거리순 목록을 제공합니다.'
- },
- karaoke6: {
-  title: '목포 노래방·가라오케 | 하당·남악권 업소 안내 | 광주버블여지도',
-  description: '목포·남악권에 등록된 파트너와 오라클가요주점의 사진 및 위치 단서를 확인하고, 하당·평화광장 주변 이동 안내와 지역 지도를 함께 살펴보세요.'
- }
-};
-// Replace only the existing visible teaser, not the layout or controls.
-const regionalSearchTeasers = {
-  "karaoke2": '유스퀘어·광주신세계에서 저녁 약속 장소를 찾는다면 광천동 출발지와 실제 방문할 서구권 주소를 구분하세요. 왕가구조선은 화정동, 썸데이와 엘리트는 서구권으로 등록되어 있습니다. <a href="#spots">등록 업소 3곳</a>과 <a href="/map/karaoke2/">서구권 지도</a>를 비교하고, 치평동은 <a href="/page/karaoke1/">상무지구 목록</a>에서 살펴보세요.',
-  "karaoke4": '전대후문에서 모인 일행이 용봉동 노래방을 찾을 때는 저불로와 전철우사거리 방향을 구분하면 좋습니다. 빠담빠담은 용봉동 1365-4, top탑은 저불로 55로 등록되어 있으며 오렌지는 용봉동 단위의 위치 안내가 있습니다. <a href="#spots">등록 업소 3곳</a>과 <a href="/map/karaoke4/">용봉동 지도</a>에서 각각의 위치 정보를 확인하세요.',
-  "karaoke3": "광주역에서 신안동·유동 노래방을 찾는다면, 중흥로의 심쿵노래홀·고양이노래홀과 경양로의 여우노래홀 등 등록 상호와 건물 주소부터 비교해 보세요. <a href=\"#spots\">등록 업소 목록</a>에서 사진을, <a href=\"/map/karaoke3/\">신안동·유동 지도</a>에서 지도 위치를 확인할 수 있습니다. 주소와 좌표가 일치하지 않는 업소는 지도 핀을 제공하지 않습니다.",
-  "karaoke5": "첨단지구에서 모임 장소를 찾고 있나요? 첨단중앙로152번길에 등록된 첨단아이와 엠파이어호텔 부근으로 안내된 그래음악홀은 위치 정보의 구체성이 다릅니다. <a href=\"#spots\">첨단지구 등록 업소</a>의 사진과 상세 안내를 비교하고, <a href=\"/map/karaoke5/\">쌍암동·첨단 지도</a>에서 위치 정보를 확인하세요.",
-  "karaoke6": "목포 하당에서 노래방을 찾는 경우와 무안 남악에서 가요주점을 찾는 경우는 목적지가 다릅니다. 현재 등록된 파트너는 방일해장국 부근, 오라클가요주점은 남악이라는 위치 단서가 있습니다. <a href=\"#spots\">두 업소의 사진과 상세 안내</a> 및 <a href=\"/map/karaoke6/\">목포·남악 지도</a>를 먼저 살펴보세요. 정확한 입점 주소는 별도 확인이 필요합니다."
-};
 for(const r of Object.values(regions)){
  const items=forBoard(r.board),file=`page/${r.board}/index.html`;
  const old=nov7.regions[r.board];
@@ -178,11 +145,9 @@ for(const r of Object.values(regions)){
  const restoredHero=old.hero.replace('</details>',`<p class="daum-wm-content hero-desc hero-intro-rest">${esc(r.intro)}</p><p class="daum-wm-content hero-desc hero-intro-rest">${esc(r.more)}</p></details>`);
  if(restoredHero===old.hero)throw Error('Historical region fold missing: '+r.board);
  let s=read(file);
- const teaser=regionalSearchTeasers[r.board];
- const visibleHero=teaser?restoredHero.replace(/(<p class="daum-wm-content hero-desc hero-intro-teaser">)[\s\S]*?(<\/p>)/,(_match,start,end)=>start+teaser+end):restoredHero;
- if(teaser&&visibleHero===restoredHero)throw Error('Regional search teaser missing: '+r.board);
+ const visibleHero=restoredHero;
  s=block(s,'HERO',visibleHero);s=block(s,'VENUE_CARDS',cards(r,items));s=block(s,'REGION_GUIDE',guide(r));s=block(s,'BUSINESS_INFO',businessInfo(r,items));
- const searchMeta=regionalSearchExperiment[r.board]||old;
+ const searchMeta=old;
  s=head(s,{title:searchMeta.title,description:searchMeta.description,url:regionUrl(r.board),image:items[0]?.image,schema:schemaFor({...r,h1:old.h1,intro:searchMeta.description},items)});
  // Every regional page uses the shared V18 layout, including empty regions.
  // Keep this in the generator so a clean Netlify build cannot omit the stylesheet.
