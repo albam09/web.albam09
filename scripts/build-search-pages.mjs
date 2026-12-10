@@ -141,21 +141,29 @@ for(const board of ['index',...Object.keys(regions),'room']){
  write(`data/pages/${board}.js`,`/* Generated ${release}: ${board} */\nwindow.PUBLIC_PAGE_VENUES=${serial(rows)};\n`);
 }
 
+const gwangcheonSearch = {
+ title:'광천동 노래방·가라오케와 광주 서구 업소 위치 | 광주버블여지도',
+ description:'광천동 유스퀘어에서 출발할 때 참고할 광주 서구 노래방·가라오케 목록입니다. 화정동으로 등록된 업소와 서구까지만 주소가 확인된 업소를 구분해 위치와 연락처를 안내합니다.',
+ h1:'광천동 노래방·가라오케와 광주 서구 업소 위치 안내',
+};
 for(const r of Object.values(regions)){
  const items=forBoard(r.board),file=`page/${r.board}/index.html`;
  const old=nov7.regions[r.board];
  // The user later requested these region-specific landmark and search terms.
- // Keep them inside the original collapsed introduction with its original heading.
+ // Keep them inside the original collapsed introduction.
  const restoredHero=old.hero.replace('</details>',`<p class="daum-wm-content hero-desc hero-intro-rest">${esc(r.intro)}</p><p class="daum-wm-content hero-desc hero-intro-rest">${esc(r.more)}</p></details>`);
  if(restoredHero===old.hero)throw Error('Historical region fold missing: '+r.board);
  let s=read(file);
- const visibleHero=restoredHero;
+ const regionalMeta = r.board === 'karaoke2' ? gwangcheonSearch : old;
+ const visibleHero = r.board === 'karaoke2'
+  ? restoredHero.replace(old.h1, esc(regionalMeta.h1)).replace('상무가라오케 광천동가라오케','유스퀘어 · 광주 서구권')
+  : restoredHero;
  s=block(s,'HERO',visibleHero);s=block(s,'VENUE_CARDS',cards(r,items));s=block(s,'REGION_GUIDE',guide(r));s=block(s,'BUSINESS_INFO',businessInfo(r,items));
  const searchMeta=r.board==='karaoke1' ? {
   title:'상무지구 노래방·가라오케 지도와 업소 목록 | 광주버블여지도',
   description:`광주 상무지구 노래방·가라오케 ${items.length}곳의 위치와 연락처를 비교하세요. 치평동 업소를 예약할 때 확인할 이용 시간, 추가 요금과 주차 조건도 안내합니다.`,
- } : old;
- s=head(s,{title:searchMeta.title,description:searchMeta.description,url:regionUrl(r.board),image:items[0]?.image,schema:schemaFor({...r,h1:old.h1,intro:searchMeta.description},items)});
+ } : regionalMeta;
+ s=head(s,{title:searchMeta.title,description:searchMeta.description,url:regionUrl(r.board),image:items[0]?.image,schema:schemaFor({...r,h1:regionalMeta.h1,intro:searchMeta.description},items)});
  // Every regional page uses the shared V18 layout, including empty regions.
  // Keep this in the generator so a clean Netlify build cannot omit the stylesheet.
  if(!s.includes('ab09-v18-comprehensive.css'))s=s.replace('</head>','<link rel="stylesheet" href="../../css/ab09-v18-comprehensive.css?v=20261112"/>\n</head>');
