@@ -1,0 +1,94 @@
+name: Isolated full repository recovery audit
+on:
+  push:
+    branches:
+      - audit/2026-12-10-full
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Inventory and parse all tracked source files
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, subprocess, collections, re
+          from html.parser import HTMLParser
+          from urllib.parse import urlsplit, unquote
+          files=[pathlib.Path(x) for x in subprocess.check_output(['git','ls-files','-z']).decode().split('\0') if x]
+          print('Tracked file inventory:', len(files), dict(collections.Counter(p.suffix for p in files)))
+          errors=[]
+          for p in files:
+              if p.suffix=='.json':
+                  try: json.loads(p.read_text(encoding='utf-8-sig'))
+                  except Exception as e: errors.append((str(p),str(e)))
+              elif p.suffix in ('.js','.mjs'):
+                  r=subprocess.run(['node','--check',str(p)],capture_output=True,text=True)
+                  if r.returncode: errors.append((str(p),'JavaScript syntax error'))
+          class Page(HTMLParser):
+              def __init__(self):
+                  super().__init__(); self.canon=[]; self.robots=[]; self.h1=0; self.title=0; self.assets=[]
+              def handle_starttag(self,tag,attrs):
+                  a=dict(attrs)
+                  if tag=='h1': self.h1+=1
+                  if tag=='title': self.title+=1
+                  if tag=='meta' and a.get('name','').lower()=='robots': self.robots.append(a.get('content',''))
+                  if tag=='link' and 'canonical' in a.get('rel','').lower().split(): self.canon.append(a.get('href',''))
+                  if tag in ('script','img','source','video','audio') and a.get('src'): self.assets.append(a['src'])
+                  if tag=='link' and a.get('href') and a.get('rel','').lower() in ('stylesheet','icon','preload','manifest','apple-touch-icon'): self.assets.append(a['href'])
+          n=0
+          for p in files:
+              if p.suffix!='.html': continue
+              n+=1
+              try:
+                  h=Page();h.feed(p.read_text(encoding='utf-8-sig'))
+                  if len(h.canon)>1 or len(h.robots)>1 or h.title>1: print('DUPLICATE_METADATA',p)
+                  for asset in h.assets:
+                      u=urlsplit(asset)
+                      if u.scheme or u.netloc or not u.path or u.path.startswith('//'): continue
+                      target=pathlib.Path(unquote(u.path.lstrip('/'))) if u.path.startswith('/') else p.parent / unquote(u.path)
+                      if not target.exists(): print('MISSING_STATIC_ASSET',p,asset.split('?')[0])
+              except Exception as e: errors.append((str(p),str(e)))
+          print('HTML parsed:',n,'syntax errors:',len(errors))
+          for e in errors: print('PARSE_ERROR',*e)
+          if errors: raise SystemExit(1)
+          PY
+      - name: Run existing regression tests without production writes
+        if: always()
+        shell: bash
+        run: |
+          failed=0
+          for f in scripts/tests/test-*.mjs; do
+            echo "::group::$f"
+            node "$f" || failed=1
+            echo "::endgroup::"
+          done
+          exit "$failed"
+      - name: Build isolated deployment output
+        if: always()
+        run: node scripts/build-netlify-v19.mjs
+      - name: Verify generated public metadata
+        if: always()
+        run: |
+          node --input-type=module - <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const source=JSON.parse(fs.readFileSync('data/nov7-page-restore.json','utf8'));
+          const home=fs.readFileSync('dist/index.html','utf8');
+          assert.ok(home.includes('<title>'+source.home.title+'</title>'));
+          assert.ok(home.includes('https://albam09.com/'));
+          for(let i=1;i<=8;i++) {
+            const url='https://albam09.com/page/karaoke'+i+'/';
+            const s=fs.readFileSync('dist/page/karaoke'+i+'/index.html','utf8');
+            assert.ok(s.includes(url));
+          }
+          console.log('Generated homepage and eight regional pages verified');
+          JS
