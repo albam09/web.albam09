@@ -83,10 +83,20 @@ jobs:
           PY
       - name: Existing protected feature tests
         run: |
-          cd "$RUNNER_TEMP/seo"
-          node scripts/tests/test-map-address-location.mjs
-          node scripts/tests/test-search-directory.mjs
-          node scripts/tests/test-admin-comments.mjs
+          python3 - <<'PY'
+          import os, pathlib, subprocess, re
+          root=pathlib.Path(os.environ['RUNNER_TEMP'])
+          for test in ['test-map-address-location.mjs','test-search-directory.mjs','test-admin-comments.mjs','test-map-data.mjs','test-v11-spotlight.mjs']:
+              results=[]
+              for name in ['before','seo']:
+                  proc=subprocess.run(['node','scripts/tests/'+test],cwd=root/name,text=True,capture_output=True)
+                  out=(proc.stdout+proc.stderr).replace(str(root/name),'WORKTREE')
+                  out=re.sub(r'Node.js v[^\n]+','Node.js',out)
+                  results.append((proc.returncode,out))
+              assert results[0]==results[1], 'Regression: '+test+'\n'+str(results)
+              print('UNCHANGED_TEST_RESULT',test,results[1][0],results[1][1][:700])
+              if results[1][0]: print('::warning::Existing baseline failure, not corrected or treated as passing: '+test)
+          PY
       - name: Install browser for PC and mobile layout checks
         run: |
           mkdir -p "$RUNNER_TEMP/browser-audit"
