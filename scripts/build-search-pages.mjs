@@ -115,6 +115,10 @@ function guide(r){
  const current=guides[r.board].replace('</section>',()=>old.parking_evidence+'</section>');
  let guideHtml=old.guide.replace('<!--CURRENT_REGION_RESEARCH-->',current);
  // Reconcile legacy editorial copy with the current directory, not old venue assignments.
+ if(r.board==='karaoke1'){
+  guideHtml=guideHtml.replace('href="#ab09-region-1-0">상무지구 룸 예약','href="/bbs/353/">상무지구 룸 예약');
+  guideHtml=guideHtml.replace('<strong>상무지구 노래방 가격</strong>','<strong><a href="/bbs/338/">상무지구 노래방 가격</a></strong>');
+ }
  if(r.board==='karaoke2'){
   guideHtml=guideHtml.replace(/<nav\b[\s\S]*?<\/nav>/,`<nav aria-label="광천동·서구권 위치 정보" class="ab09-region-intent"><h2>광천동·서구권 방문 정보</h2><div class="ab09-region-intent__links"><a href="#spots">서구권 등록 업소</a><a href="/map/karaoke2/">광천동·화정동 지도</a><a href="/page/karaoke1/">치평동·상무지구 목록</a><a href="/bbs/135/">서구권 관련 기사</a></div></nav>`);
   guideHtml=guideHtml.replace(/<h2>유스퀘어·광주신세계·금호월드에서 이어지는 광천동 저녁 동선<\/h2>[\s\S]*?(?=<\/div>\s*<\/details>)/,`<h2>광천동 노래방을 찾을 때 출발지와 방문 주소 구분하기</h2><p>유스퀘어·광주신세계·금호월드에서 출발하는 일행이라면 먼저 만날 장소를 정하세요. 이 사이트에 현재 서구권으로 등록된 상호는 <a href="#venue-wangga-joseon">왕가구조선</a>, <a href="#venue-someday">썸데이</a>, <a href="#venue-elite">엘리트</a>입니다. 왕가구조선은 화정동으로 등록되어 있으며 나머지 두 곳은 서구 단위의 위치 자료만 있습니다.</p><p>등록된 위치를 실제 지도와 비교하려면 <a href="/map/karaoke2/">광천동·서구권 지도</a>를 이용하세요. 치평동의 업소는 <a href="/page/karaoke1/">상무지구 노래방·가라오케 안내</a>에서 별도로 볼 수 있습니다. 터미널에서 가깝다는 표현만으로 실제 거리를 확정하지 않습니다.</p>`);
@@ -147,7 +151,10 @@ for(const r of Object.values(regions)){
  let s=read(file);
  const visibleHero=restoredHero;
  s=block(s,'HERO',visibleHero);s=block(s,'VENUE_CARDS',cards(r,items));s=block(s,'REGION_GUIDE',guide(r));s=block(s,'BUSINESS_INFO',businessInfo(r,items));
- const searchMeta=old;
+ const searchMeta=r.board==='karaoke1' ? {
+  title:'상무지구 노래방·가라오케 지도와 업소 목록 | 광주버블여지도',
+  description:`광주 상무지구 노래방·가라오케 ${items.length}곳의 위치와 연락처를 비교하세요. 치평동 업소를 예약할 때 확인할 이용 시간, 추가 요금과 주차 조건도 안내합니다.`,
+ } : old;
  s=head(s,{title:searchMeta.title,description:searchMeta.description,url:regionUrl(r.board),image:items[0]?.image,schema:schemaFor({...r,h1:old.h1,intro:searchMeta.description},items)});
  // Every regional page uses the shared V18 layout, including empty regions.
  // Keep this in the generator so a clean Netlify build cannot omit the stylesheet.
@@ -199,7 +206,10 @@ const introCards=copiedIntros.map(v=>`<article class="ab09-index-intro-card"><h3
 home=block(home,'HOME_DIRECTORY',`<section id="index-original-intros" class="business-description-section business-description-showcase info-fold-card info-guide-card"><details class="business-description-fold"><summary><span>등록 업소 소개 더보기 (${copiedIntros.length}건)</span><span class="business-description-fold__action" aria-hidden="true">보기</span></summary><div class="business-description-fold__content"><h2>광주·목포 등록 업소 기존 소개</h2><p class="directory-note">업소 상세 페이지의 소개 문구 중 일부 표현을 다듬었습니다. 이 내용은 업소 측의 소개 자료이며 사실 검증된 운영·가격 보증이 아닙니다.</p><div class="ab09-index-intro-grid">${introCards}</div></div></details></section>`);
 home=block(home,'HOME_SECONDARY',nov7.home.secondary_guide.replaceAll('{{KARAOKE1_COUNT}}',String(forBoard('karaoke1').length)));
 const homeUrl='https://albam09.com/';
-home=head(home,{title:nov7.home.title,description:nov7.home.description,url:homeUrl,schema:{'@context':'https://schema.org','@graph':[org,{'@type':'WebSite','@id':homeUrl+'#website',url:homeUrl,name:'광주버블여지도',inLanguage:'ko-KR',publisher:{'@id':org['@id']}},{'@type':'CollectionPage','@id':homeUrl+'#webpage',url:homeUrl,name:nov7.home.h1,mainEntity:{'@id':homeUrl+'#regions'}},{'@type':'ItemList','@id':homeUrl+'#regions',name:'지역별 안내',numberOfItems:8,itemListElement:Object.values(regions).map((r,i)=>({'@type':'ListItem',position:i+1,name:r.label,url:regionUrl(r.board)}))}]}});
+home=head(home,{
+ title:'광주 노래방·가라오케 지역별 지도 | 광주버블여지도',
+ description:'상무지구, 신안동, 용봉동, 첨단지구 등 광주에서 노래방과 가라오케를 찾을 때 동네별 업소 목록과 지도를 살펴보세요. 가까운 곳의 위치와 연락처를 확인하고 목포 지역 목록도 따로 볼 수 있습니다.',
+ url:homeUrl,schema:{'@context':'https://schema.org','@graph':[org,{'@type':'WebSite','@id':homeUrl+'#website',url:homeUrl,name:'광주버블여지도',inLanguage:'ko-KR',publisher:{'@id':org['@id']}},{'@type':'CollectionPage','@id':homeUrl+'#webpage',url:homeUrl,name:nov7.home.h1,mainEntity:{'@id':homeUrl+'#regions'}},{'@type':'ItemList','@id':homeUrl+'#regions',name:'지역별 안내',numberOfItems:8,itemListElement:Object.values(regions).map((r,i)=>({'@type':'ListItem',position:i+1,name:r.label,url:regionUrl(r.board)}))}]}});
 if(!home.includes('js/home-region-preview.js'))home=home.replace('</body>','<script src="js/home-region-preview.js?v=20261108-v11" defer></script>\n</body>');
 else home=home.replace(/js\/home-region-preview\.js\?v=[^"']+/g,'js/home-region-preview.js?v=20261108-v11');
 write('index.html',home);
