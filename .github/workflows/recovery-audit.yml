@@ -1,4 +1,4 @@
-name: Isolated full repository recovery audit
+name: Compare historical and live SEO output
 on:
   push:
     branches:
@@ -6,89 +6,73 @@ on:
 permissions:
   contents: read
 jobs:
-  audit:
+  compare:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
         with:
+          fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Inventory and parse all tracked source files
+      - name: Generate pre-drop and current search HTML in isolated directories
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/before" e860c6676ad9aa08d83ad726d29c5c7c0b4e62ce
+          git worktree add --detach "$RUNNER_TEMP/current" 65bd416d1f64aeef985e03d192c660da39e5bdc5
+          git worktree add --detach "$RUNNER_TEMP/candidate" 121452d75b2769d10ae3aac2abfdbf1030e54d0a
+          for d in before current candidate; do
+            (cd "$RUNNER_TEMP/$d" && node scripts/build-search-pages.mjs)
+          done
+      - name: Compare crawl-visible copy, headings, metadata, links and real production
         shell: bash
         run: |
           python3 - <<'PY'
-          import json, pathlib, subprocess, collections, re
+          import pathlib, os, json, re, difflib, collections
           from html.parser import HTMLParser
-          from urllib.parse import urlsplit, unquote
-          files=[pathlib.Path(x) for x in subprocess.check_output(['git','ls-files','-z']).decode().split('\0') if x]
-          print('Tracked file inventory:', len(files), dict(collections.Counter(p.suffix for p in files)))
-          errors=[]
-          for p in files:
-              if p.suffix=='.json':
-                  try: json.loads(p.read_text(encoding='utf-8-sig'))
-                  except Exception as e: errors.append((str(p),str(e)))
-              elif p.suffix in ('.js','.mjs'):
-                  r=subprocess.run(['node','--check',str(p)],capture_output=True,text=True)
-                  if r.returncode: errors.append((str(p),'JavaScript syntax error'))
+          from urllib.request import urlopen, Request
+          from urllib.parse import urlsplit
+          root=pathlib.Path(os.environ['RUNNER_TEMP'])
           class Page(HTMLParser):
               def __init__(self):
-                  super().__init__(); self.canon=[]; self.robots=[]; self.h1=0; self.title=0; self.assets=[]
-              def handle_starttag(self,tag,attrs):
+                  super().__init__(convert_charrefs=True);self.hide=0;self.inbody=False;self.title=False;self.heading=None;self.headingtext=[];self.headings=[];self.text=[];self.t=[];self.meta={};self.canonical=[];self.links=[]
+              def handle_starttag(self,t,attrs):
                   a=dict(attrs)
-                  if tag=='h1': self.h1+=1
-                  if tag=='title': self.title+=1
-                  if tag=='meta' and a.get('name','').lower()=='robots': self.robots.append(a.get('content',''))
-                  if tag=='link' and 'canonical' in a.get('rel','').lower().split(): self.canon.append(a.get('href',''))
-                  if tag in ('script','img','source','video','audio') and a.get('src'): self.assets.append(a['src'])
-                  if tag=='link' and a.get('href') and a.get('rel','').lower() in ('stylesheet','icon','preload','manifest','apple-touch-icon'): self.assets.append(a['href'])
-          n=0
-          for p in files:
-              if p.suffix!='.html': continue
-              n+=1
+                  if t=='body':self.inbody=True
+                  if t in ('script','style','noscript'):self.hide+=1
+                  if t=='title':self.title=True
+                  if t in ('h1','h2','h3'):self.heading=t;self.headingtext=[]
+                  if t=='meta' and a.get('name') in ('description','robots'):self.meta[a['name']]=a.get('content','')
+                  if t=='link' and a.get('rel')=='canonical':self.canonical.append(a.get('href'))
+                  if t=='a' and a.get('href'):self.links.append(a['href'])
+              def handle_endtag(self,t):
+                  if t=='body':self.inbody=False
+                  if t in ('script','style','noscript'):self.hide=max(0,self.hide-1)
+                  if t=='title':self.title=False
+                  if t==self.heading:self.headings.append((t,' '.join(self.headingtext)));self.heading=None
+              def handle_data(self,d):
+                  d=' '.join(d.split())
+                  if not d or self.hide:return
+                  if self.title:self.t.append(d)
+                  if self.heading:self.headingtext.append(d)
+                  if self.inbody:self.text.append(d)
+          def parse(s):
+              p=Page();p.feed(s);return p
+          def diff(a,b):
+              return {'title_equal':a.t==b.t,'description_equal':a.meta.get('description')==b.meta.get('description'),'robots_equal':a.meta.get('robots')==b.meta.get('robots'),'canonical_equal':a.canonical==b.canonical,'h1_equal':[x for x in a.headings if x[0]=='h1']==[x for x in b.headings if x[0]=='h1'],'text_similarity':round(difflib.SequenceMatcher(None,a.text,b.text,autojunk=False).ratio(),4),'text_chars':[len(' '.join(a.text)),len(' '.join(b.text))],'added_links':sorted(set(b.links)-set(a.links))[:15],'removed_links':sorted(set(a.links)-set(b.links))[:15]}
+          try:
+              print('LIVE_VERSION',urlopen('https://albam09.com/site-version.json',timeout=20).read().decode()[:800])
+          except Exception as e:print('LIVE_VERSION_ERROR',str(e))
+          for path in ['index.html']+['page/karaoke'+str(i)+'/index.html' for i in range(1,9)]:
+              docs={d:parse((root/d/path).read_text()) for d in ('before','current','candidate')}
+              print('HISTORICAL_DIFF',path,json.dumps(diff(docs['before'],docs['current']),ensure_ascii=False))
+              print('CANDIDATE_DIFF',path,json.dumps(diff(docs['current'],docs['candidate']),ensure_ascii=False))
               try:
-                  h=Page();h.feed(p.read_text(encoding='utf-8-sig'))
-                  if len(h.canon)>1 or len(h.robots)>1 or h.title>1: print('DUPLICATE_METADATA',p)
-                  for asset in h.assets:
-                      u=urlsplit(asset)
-                      if u.scheme or u.netloc or not u.path or u.path.startswith('//'): continue
-                      target=pathlib.Path(unquote(u.path.lstrip('/'))) if u.path.startswith('/') else p.parent / unquote(u.path)
-                      if not target.exists(): print('MISSING_STATIC_ASSET',p,asset.split('?')[0])
-              except Exception as e: errors.append((str(p),str(e)))
-          print('HTML parsed:',n,'syntax errors:',len(errors))
-          for e in errors: print('PARSE_ERROR',*e)
-          if errors: raise SystemExit(1)
+                  u='https://albam09.com/'+path.removesuffix('index.html')
+                  req=Request(u,headers={'User-Agent':'Mozilla/5.0','Cache-Control':'no-cache'})
+                  with urlopen(req,timeout=20) as r:
+                      live=parse(r.read().decode('utf-8'))
+                      print('LIVE_DIFF',path,r.status,json.dumps(diff(docs['current'],live),ensure_ascii=False))
+              except Exception as e:print('LIVE_ERROR',path,str(e))
           PY
-      - name: Build isolated deployment output
-        if: always()
-        run: node scripts/build-netlify-v19.mjs
-      - name: Run existing regression tests without production writes
-        if: always()
-        shell: bash
-        run: |
-          failed=0
-          for f in scripts/tests/test-*.mjs; do
-            echo "::group::$f"
-            node "$f" || failed=1
-            echo "::endgroup::"
-          done
-          exit "$failed"
-      - name: Verify generated public metadata
-        if: always()
-        run: |
-          node --input-type=module - <<'JS'
-          import fs from 'node:fs';
-          import assert from 'node:assert/strict';
-          const source=JSON.parse(fs.readFileSync('data/nov7-page-restore.json','utf8'));
-          const home=fs.readFileSync('dist/index.html','utf8');
-          assert.ok(home.includes('<title>'+source.home.title+'</title>'));
-          assert.ok(home.includes('https://albam09.com/'));
-          for(let i=1;i<=8;i++) {
-            const url='https://albam09.com/page/karaoke'+i+'/';
-            const s=fs.readFileSync('dist/page/karaoke'+i+'/index.html','utf8');
-            assert.ok(s.includes(url));
-          }
-          console.log('Generated homepage and eight regional pages verified');
-          JS
