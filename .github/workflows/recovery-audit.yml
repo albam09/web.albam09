@@ -1,4 +1,4 @@
-name: Compare historical and live SEO output
+name: Full SEO candidate deployment verification
 on:
   push:
     branches:
@@ -6,9 +6,9 @@ on:
 permissions:
   contents: read
 jobs:
-  compare:
+  verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
@@ -17,62 +17,114 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Generate pre-drop and current search HTML in isolated directories
+      - name: Build unchanged production and SEO candidate
         run: |
-          git worktree add --detach "$RUNNER_TEMP/before" e860c6676ad9aa08d83ad726d29c5c7c0b4e62ce
-          git worktree add --detach "$RUNNER_TEMP/current" 65bd416d1f64aeef985e03d192c660da39e5bdc5
-          git worktree add --detach "$RUNNER_TEMP/candidate" 121452d75b2769d10ae3aac2abfdbf1030e54d0a
-          for d in before current candidate; do
-            (cd "$RUNNER_TEMP/$d" && node scripts/build-search-pages.mjs)
+          git worktree add --detach "$RUNNER_TEMP/before" 65bd416d1f64aeef985e03d192c660da39e5bdc5
+          git worktree add --detach "$RUNNER_TEMP/seo" 5852877919a1f91681f68ec8b7793fc117c7290e
+          for d in before seo; do
+            (cd "$RUNNER_TEMP/$d" && node scripts/build-netlify-v19.mjs)
           done
-      - name: Compare crawl-visible copy, headings, metadata, links and real production
-        shell: bash
+      - name: Verify protected files, image URLs and actual structured data
         run: |
           python3 - <<'PY'
-          import pathlib, os, json, re, difflib, collections
+          import pathlib, os, json, re, hashlib, xml.etree.ElementTree as ET
           from html.parser import HTMLParser
-          from urllib.request import urlopen, Request
           from urllib.parse import urlsplit
+          from collections import Counter
           root=pathlib.Path(os.environ['RUNNER_TEMP'])
+          a=root/'before'/'dist';b=root/'seo'/'dist'
+          for directory in ['css','js','img','thumbs','fonts','map','data']:
+              # Map page head metadata may change; verify its body and all map assets byte for byte.
+              x={p.relative_to(a):p for p in (a/directory).rglob('*') if p.is_file()}
+              y={p.relative_to(b):p for p in (b/directory).rglob('*') if p.is_file()}
+              assert x.keys()==y.keys(),directory
+              for k in x:
+                  left=x[k].read_bytes();right=y[k].read_bytes()
+                  if directory=='map' and str(k).endswith('.html'):
+                      left=left.split(b'</head>',1)[-1];right=right.split(b'</head>',1)[-1]
+                  assert left==right,str(k)
+              print('PROTECTED_FILES_PASS',directory,len(x))
           class Page(HTMLParser):
               def __init__(self):
-                  super().__init__(convert_charrefs=True);self.hide=0;self.inbody=False;self.title=False;self.heading=None;self.headingtext=[];self.headings=[];self.text=[];self.t=[];self.meta={};self.canonical=[];self.links=[]
+                  super().__init__(convert_charrefs=True);self.body=False;self.tags=[];self.ids=set();self.meta={};self.images=[];self.videos=0
               def handle_starttag(self,t,attrs):
-                  a=dict(attrs)
-                  if t=='body':self.inbody=True
-                  if t in ('script','style','noscript'):self.hide+=1
-                  if t=='title':self.title=True
-                  if t in ('h1','h2','h3'):self.heading=t;self.headingtext=[]
-                  if t=='meta' and a.get('name') in ('description','robots'):self.meta[a['name']]=a.get('content','')
-                  if t=='link' and a.get('rel')=='canonical':self.canonical.append(a.get('href'))
-                  if t=='a' and a.get('href'):self.links.append(a['href'])
+                  d=dict(attrs)
+                  if t=='body':self.body=True
+                  if self.body:self.tags.append((t,sorted(attrs)))
+                  if d.get('id'):self.ids.add(d['id'])
+                  if t=='meta':self.meta[d.get('property',d.get('name',''))]=d.get('content','')
+                  if t=='img':self.images.append(d)
+                  if t=='video':self.videos+=1
               def handle_endtag(self,t):
-                  if t=='body':self.inbody=False
-                  if t in ('script','style','noscript'):self.hide=max(0,self.hide-1)
-                  if t=='title':self.title=False
-                  if t==self.heading:self.headings.append((t,' '.join(self.headingtext)));self.heading=None
-              def handle_data(self,d):
-                  d=' '.join(d.split())
-                  if not d or self.hide:return
-                  if self.title:self.t.append(d)
-                  if self.heading:self.headingtext.append(d)
-                  if self.inbody:self.text.append(d)
-          def parse(s):
-              p=Page();p.feed(s);return p
-          def diff(a,b):
-              return {'title_equal':a.t==b.t,'description_equal':a.meta.get('description')==b.meta.get('description'),'robots_equal':a.meta.get('robots')==b.meta.get('robots'),'canonical_equal':a.canonical==b.canonical,'h1_equal':[x for x in a.headings if x[0]=='h1']==[x for x in b.headings if x[0]=='h1'],'text_similarity':round(difflib.SequenceMatcher(None,a.text,b.text,autojunk=False).ratio(),4),'text_chars':[len(' '.join(a.text)),len(' '.join(b.text))],'added_links':sorted(set(b.links)-set(a.links))[:15],'removed_links':sorted(set(a.links)-set(b.links))[:15]}
-          try:
-              print('LIVE_VERSION',urlopen('https://albam09.com/site-version.json',timeout=20).read().decode()[:800])
-          except Exception as e:print('LIVE_VERSION_ERROR',str(e))
-          for path in ['index.html']+['page/karaoke'+str(i)+'/index.html' for i in range(1,9)]:
-              docs={d:parse((root/d/path).read_text()) for d in ('before','current','candidate')}
-              print('HISTORICAL_DIFF',path,json.dumps(diff(docs['before'],docs['current']),ensure_ascii=False))
-              print('CANDIDATE_DIFF',path,json.dumps(diff(docs['current'],docs['candidate']),ensure_ascii=False))
-              try:
-                  u='https://albam09.com/'+path.removesuffix('index.html')
-                  req=Request(u,headers={'User-Agent':'Mozilla/5.0','Cache-Control':'no-cache'})
-                  with urlopen(req,timeout=20) as r:
-                      live=parse(r.read().decode('utf-8'))
-                      print('LIVE_DIFF',path,r.status,json.dumps(diff(docs['current'],live),ensure_ascii=False))
-              except Exception as e:print('LIVE_ERROR',path,str(e))
+                  if self.body:self.tags.append(('/'+t,[]))
+                  if t=='body':self.body=False
+          ns={'s':'http://www.sitemaps.org/schemas/sitemap/0.9','i':'http://www.google.com/schemas/sitemap-image/1.1'}
+          sm=ET.parse(b/'sitemap.xml');old=ET.parse(a/'sitemap.xml')
+          locs=lambda s:{e.findtext('s:loc',namespaces=ns):e for e in s.findall('s:url',ns)}
+          new=locs(sm);prev=locs(old);assert new.keys()==prev.keys(),'canonical sitemap URLs changed'
+          for r in ['index.html']+['page/karaoke'+str(i)+'/index.html' for i in range(1,9)]:
+              h=(b/r).read_text();oldh=(a/r).read_text();p=Page();p.feed(h);q=Page();q.feed(oldh)
+              assert p.tags==q.tags,r+' DOM structure or attributes changed'
+              assert p.meta['og:image']==p.meta['og:image:secure_url'],r+' secure image mismatch'
+              assert p.meta['description']==q.meta['description'],r+' description changed'
+              assert re.findall(r'<title>.*?</title>',h,re.S)==re.findall(r'<title>.*?</title>',oldh,re.S),r+' title changed'
+              graph=json.loads(re.search(r'<script id="search-directory-schema" type="application/ld\+json">(.*?)</script>',h,re.S).group(1))['@graph']
+              assert any(x.get('@type')=='WebSite' for x in graph),r+' missing WebSite'
+              url='https://albam09.com/'+r.removesuffix('index.html')
+              for node in graph:
+                  if node.get('@type')=='ItemList':
+                      for li in node['itemListElement']:
+                          if '#venue-' in li.get('url',''):assert li['url'].split('#')[1] in p.ids
+              images=new[url].findall('i:image/i:loc',ns)
+              for img in images:
+                  assert (b/urlsplit(img.text).path.lstrip('/')).is_file(),img.text
+              print('SEO_PAGE_PASS',r,'images',len(images),'video elements',p.videos)
+          print('SEO_SITEMAP_PASS',len(new),'canonical URLs unchanged')
           PY
+      - name: Existing protected feature tests
+        run: |
+          cd "$RUNNER_TEMP/seo"
+          node scripts/tests/test-map-address-location.mjs
+          node scripts/tests/test-search-directory.mjs
+          node scripts/tests/test-admin-comments.mjs
+      - name: Install browser for PC and mobile layout checks
+        run: |
+          mkdir -p "$RUNNER_TEMP/browser-audit"
+          cd "$RUNNER_TEMP/browser-audit"
+          npm install --no-audit --no-fund playwright
+          npx playwright install --with-deps chromium
+      - name: Compare visible layout and protected links in Chromium
+        run: |
+          python3 -m http.server 8765 --directory "$RUNNER_TEMP/before/dist" >/tmp/seo-before.log 2>&1 &
+          python3 -m http.server 8766 --directory "$RUNNER_TEMP/seo/dist" >/tmp/seo-after.log 2>&1 &
+          cd "$RUNNER_TEMP/browser-audit"
+          cat > verify.cjs <<'JS'
+          const {chromium}=require('playwright');
+          const assert=require('node:assert/strict');
+          (async()=>{
+            const browser=await chromium.launch({headless:true});
+            for(const width of [390,1440]){
+              const ctx=await browser.newContext({viewport:{width,height:900},reducedMotion:'reduce'});
+              await ctx.route('**/*',route=>/^http:\/\/localhost:876[56]\//.test(route.request().url())?route.continue():route.abort());
+              for(const p of ['/',...Array.from({length:8},(_,i)=>'/page/karaoke'+(i+1)+'/')]){
+                const result=[];
+                for(const port of [8765,8766]){
+                  const page=await ctx.newPage();
+                  await page.goto('http://localhost:'+port+p,{waitUntil:'domcontentloaded'});
+                  await page.evaluate(()=>document.fonts.ready);
+                  const value=await page.evaluate(()=>{
+                    const selectors=['header','.area-wrap','main > section[title]','.global-place-search','section[list]','#spots','.business-description-section'];
+                    const boxes=selectors.flatMap(s=>Array.from(document.querySelectorAll(s)).filter(e=>e.getBoundingClientRect().width>0).map(e=>{const r=e.getBoundingClientRect();return [s,...[r.x,r.y,r.width,r.height].map(v=>Math.round(v))]}));
+                    return {boxes,links:Array.from(document.querySelectorAll('a[href^="tel:"]')).map(e=>e.getAttribute('href')).sort(),h1:document.querySelector('h1')?.textContent};
+                  });
+                  result.push(value);await page.close();
+                }
+                assert.deepEqual(result[0],result[1],'Layout or phone links differ: '+width+' '+p);
+                console.log('BROWSER_LAYOUT_PASS',width,p);
+              }
+              await ctx.close();
+            }
+            await browser.close();
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
+          node verify.cjs
