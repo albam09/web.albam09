@@ -15,8 +15,8 @@ check(!html.includes('지역별 업소 이용 가이드'),'Removed index guide r
 check(html.includes('id="index-original-intros"'),'Index introduction fold missing');
 check(!/<details\b[^>]*\bopen(?:\s|=|>)/i.test(html.match(/<section id="index-original-intros"[\s\S]*?<\/section>/)?.[0]||''),'Index intro unexpectedly expanded');
 const directory=html.match(/<section id="index-original-intros"[\s\S]*?<\/section>/)?.[0]||'';
-check((directory.match(/class="ab09-index-intro-card"/g)||[]).length===8,'Expected eight distinct regional directory links');
-for(let n=1;n<=8;n++)check(directory.includes('href="/page/karaoke'+n+'/"'),'Missing regional directory link '+n);
+check((directory.match(/class="ab09-index-intro-card"/g)||[]).length===45,'Expected restored 45 original homepage introduction cards');
+for(const item of v.filter(x=>orig[x.slug]))check(directory.includes('href="/page/'+item.board+'/#venue-'+item.slug+'"'),'Missing venue introduction link '+item.slug);
 check(html.includes('상무지구 노래방')&&html.includes('상무지구 가라오케'),'Index body missing key terms');
 let totalCards=0,pin=0,street=0,none=0,hours=0;
 for(const n of [1,2,3,4,5,6,7,8]){
@@ -51,4 +51,4 @@ check(html.match(/<meta name="twitter:description"/g)?.length===1,'Duplicate ind
 const report=read('reports/V18_09_전체페이지_메타키워드.csv');
 const lineCount=report.trimEnd().split('\n').length-1;
 check(lineCount>=90,'Insufficient page-level keyword report '+lineCount);
-console.log(`[V18-verify] PASS: 5 requirements, 45 archived descriptions, 8 regional directory links, 8 unique regional heroes, ${totalCards} cards, ${street} recorded addresses, ${pin} pin reference addresses, ${none} unverified addresses, ${hours} specific-time rows, ${lineCount} tagged HTML pages`);
+console.log(`[V18-verify] PASS: 5 requirements, 45 restored homepage introductions, 8 unique regional heroes, ${totalCards} cards, ${street} recorded addresses, ${pin} pin reference addresses, ${none} unverified addresses, ${hours} specific-time rows, ${lineCount} tagged HTML pages`);
