@@ -12,7 +12,7 @@ assert.equal((home.match(/class="ab09-spotlight"/g)||[]).length,12); // six regi
 assert.match(builder,/homeSpotlight\(/,'Builder must preserve spotlight after Netlify regeneration');
 assert.match(js,/__ALBAM09_V11_SPOTLIGHT__/);
 assert.match(js,/touchstart/);
-assert.match(js,/INTERVAL=3650/);
+assert.match(js,/INTERVAL=3100/); // Preserve the explicitly changed slideshow interval (2026-12-10).
 assert.match(css,/ab09-spotlight__media img/);
 for(const board of ['karaoke1','karaoke2']){
  const map=read(`map/${board}/index.html`),region=read(`page/${board}/index.html`);

@@ -62,8 +62,8 @@ for(const [board,count] of Object.entries(counts)){
 assert.equal(seen.size,directory.length);
 assert.equal(directory.find(v=>v.slug==='boss').board,'karaoke3');
 assert.equal(directory.find(v=>v.slug==='padam-padam').board,'karaoke4');
-assert.equal(directory.filter(v=>v.coordinateStatus==='address-coordinate-conflict').length,8);
-assert.equal(directory.filter(v=>v.coordinateStatus==='building-address-reference').length,3,'Only independently geocoded buildings may be corrected');
+assert.equal(directory.filter(v=>v.coordinateStatus==='address-coordinate-conflict').length,6);
+assert.equal(directory.filter(v=>v.coordinateStatus==='building-address-reference').length,5,'Only independently geocoded buildings may be corrected');
 assert.ok(directory.filter(v=>v.coordinateStatus==='address-coordinate-conflict').every(v=>v.lat===null&&v.lng===null));
 const home=read('index.html');
 assert.match(home.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1],/상무지구/,'The restored November 7 home heading remains in place');

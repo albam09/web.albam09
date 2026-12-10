@@ -15,8 +15,8 @@ assert.equal(D.hasPoint({lat:NaN,lng:126.8}),false);
 assert.equal(D.hasPoint({lat:100,lng:126.8}),false);
 assert.equal(D.hasPoint({lat:35.1,lng:126.8}),true);
 const points=rows.filter(D.hasPoint);
-assert.equal(points.length,55);
-assert.equal(Object.keys(saved).length,51,'Four pairs of venues share their existing coordinates');
+assert.equal(points.length,57,'Includes two building-reference points restored 2026-12-10');
+assert.equal(Object.keys(saved).length,53,'Four pairs of venues share their existing coordinates');
 for(const p of points){const key=p.lat.toFixed(7)+','+p.lng.toFixed(7);assert.ok(saved[key]?.road||saved[key]?.parcel,`${p.name}: missing saved pin address`);}
 const legacyRows=rows.map(({pinAddress,...p})=>p);
 const restored=D.attachAddresses(legacyRows,saved);

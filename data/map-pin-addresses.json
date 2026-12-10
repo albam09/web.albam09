@@ -309,6 +309,18 @@
       "parcel": "광주광역시 서구 치평동 1250-3",
       "source": "Google 지도 Plus Code 중심과 건물 주소 대조",
       "kind": "google-plus-code-center"
+    },
+    "35.1800166,126.8952004": {
+      "road": "",
+      "parcel": "광주광역시 북구 용봉동 1365-4",
+      "source": "기존 등록 건물 주소 대조: https://jusoga.com/b/2917010700113650004045603",
+      "kind": "building-address-reference"
+    },
+    "35.1629410,126.9052431": {
+      "road": "광주광역시 북구 무등로218번길 55",
+      "parcel": "광주광역시 북구 신안동 13-1",
+      "source": "기존 등록 건물 주소 대조: https://wiu.purpleo.kr/article/8992",
+      "kind": "building-address-reference"
     }
   }
 }

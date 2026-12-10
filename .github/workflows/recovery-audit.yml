@@ -61,6 +61,9 @@ jobs:
           for e in errors: print('PARSE_ERROR',*e)
           if errors: raise SystemExit(1)
           PY
+      - name: Build isolated deployment output
+        if: always()
+        run: node scripts/build-netlify-v19.mjs
       - name: Run existing regression tests without production writes
         if: always()
         shell: bash
@@ -72,9 +75,6 @@ jobs:
             echo "::endgroup::"
           done
           exit "$failed"
-      - name: Build isolated deployment output
-        if: always()
-        run: node scripts/build-netlify-v19.mjs
       - name: Verify generated public metadata
         if: always()
         run: |
