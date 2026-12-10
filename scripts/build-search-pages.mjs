@@ -70,6 +70,12 @@ function head(s,{title,description,url,image='/img/og-image.jpg',schema}){
  s=s.replace(/<title>[\s\S]*?<\/title>/i,`<title>${esc(title)}</title>`);
  s=meta(s,'description',description);s=meta(s,'og:title',title,'property');s=meta(s,'og:description',description,'property');
  s=meta(s,'og:url',url,'property');s=meta(s,'og:image','https://albam09.com'+image,'property');
+ // Keep the secure image URL and MIME type tied to the actual representative image.
+ s=meta(s,'og:image:secure_url','https://albam09.com'+image,'property');
+ const imageType={'.jpg':'image/jpeg','.jpeg':'image/jpeg','.png':'image/png','.webp':'image/webp','.gif':'image/gif'}[path.extname(image).toLowerCase()];
+ if(imageType)s=meta(s,'og:image:type',imageType,'property');
+ // Old dimensions describe a different file; do not publish unverified dimensions.
+ s=s.replace(/<meta\b(?=[^>]*\bproperty=["']og:image:(?:width|height)["'])[^>]*>\s*/gi,'');
  s=meta(s,'twitter:title',title);s=meta(s,'twitter:description',description);s=meta(s,'twitter:image','https://albam09.com'+image);
  s=meta(s,'albam09-release',release);
  if(schema){
@@ -78,16 +84,17 @@ function head(s,{title,description,url,image='/img/og-image.jpg',schema}){
  }
  return s;
 }
-const org={'@type':'Organization','@id':'https://albam09.com/#organization',name:'광주버블여지도',url:'https://albam09.com/'};
+const org={'@type':'Organization','@id':'https://albam09.com/#organization',name:'광주버블여지도',url:'https://albam09.com/',logo:'https://albam09.com/img/favicon/apple-touch-icon.png'};
+const website={'@type':'WebSite','@id':'https://albam09.com/#website',url:'https://albam09.com/',name:'광주버블여지도',inLanguage:'ko-KR',publisher:{'@id':org['@id']}};
 function schemaFor(r,items){
  const url=regionUrl(r.board);
  return {'@context':'https://schema.org','@graph':[
-  org,
+  org,website,
   {'@type':'CollectionPage','@id':url+'#webpage',url,name:r.h1,description:r.intro,inLanguage:'ko-KR',dateModified:updated,
    isPartOf:{'@id':'https://albam09.com/#website'},publisher:{'@id':org['@id']},mainEntity:{'@id':url+'#places'}},
   {'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'홈',item:'https://albam09.com/'},{'@type':'ListItem',position:2,name:r.label,item:url}]},
   {'@type':'ItemList','@id':url+'#places',name:r.label+' 업소 목록',numberOfItems:items.length,
-   itemListElement:items.map((v,i)=>({'@type':'ListItem',position:i+1,name:v.name,url:'https://albam09.com'+route(v)}))}
+   itemListElement:items.map((v,i)=>({'@type':'ListItem',position:i+1,name:v.name,url:url+'#venue-'+v.slug}))}
  ]};
 }
 function hero(r){
@@ -199,7 +206,7 @@ const introCards=copiedIntros.map(v=>`<article class="ab09-index-intro-card"><h3
 home=block(home,'HOME_DIRECTORY',`<section id="index-original-intros" class="business-description-section business-description-showcase info-fold-card info-guide-card"><details class="business-description-fold"><summary><span>등록 업소 소개 더보기 (${copiedIntros.length}건)</span><span class="business-description-fold__action" aria-hidden="true">보기</span></summary><div class="business-description-fold__content"><h2>광주·목포 등록 업소 기존 소개</h2><p class="directory-note">업소 상세 페이지의 소개 문구 중 일부 표현을 다듬었습니다. 이 내용은 업소 측의 소개 자료이며 사실 검증된 운영·가격 보증이 아닙니다.</p><div class="ab09-index-intro-grid">${introCards}</div></div></details></section>`);
 home=block(home,'HOME_SECONDARY',nov7.home.secondary_guide.replaceAll('{{KARAOKE1_COUNT}}',String(forBoard('karaoke1').length)));
 const homeUrl='https://albam09.com/';
-home=head(home,{title:nov7.home.title,description:nov7.home.description,url:homeUrl,schema:{'@context':'https://schema.org','@graph':[org,{'@type':'WebSite','@id':homeUrl+'#website',url:homeUrl,name:'광주버블여지도',inLanguage:'ko-KR',publisher:{'@id':org['@id']}},{'@type':'CollectionPage','@id':homeUrl+'#webpage',url:homeUrl,name:nov7.home.h1,mainEntity:{'@id':homeUrl+'#regions'}},{'@type':'ItemList','@id':homeUrl+'#regions',name:'지역별 안내',numberOfItems:8,itemListElement:Object.values(regions).map((r,i)=>({'@type':'ListItem',position:i+1,name:r.label,url:regionUrl(r.board)}))}]}});
+home=head(home,{title:nov7.home.title,description:nov7.home.description,url:homeUrl,schema:{'@context':'https://schema.org','@graph':[org,website,{'@type':'CollectionPage','@id':homeUrl+'#webpage',url:homeUrl,name:nov7.home.h1,description:nov7.home.description,inLanguage:'ko-KR',isPartOf:{'@id':website['@id']},publisher:{'@id':org['@id']},mainEntity:{'@id':homeUrl+'#regions'}},{'@type':'ItemList','@id':homeUrl+'#regions',name:'지역별 안내',numberOfItems:8,itemListElement:Object.values(regions).map((r,i)=>({'@type':'ListItem',position:i+1,name:r.label,url:regionUrl(r.board)}))}]}});
 if(!home.includes('js/home-region-preview.js'))home=home.replace('</body>','<script src="js/home-region-preview.js?v=20261108-v11" defer></script>\n</body>');
 else home=home.replace(/js\/home-region-preview\.js\?v=[^"']+/g,'js/home-region-preview.js?v=20261108-v11');
 write('index.html',home);
@@ -333,6 +340,20 @@ sitemap=sitemap.replace(/<url>[\s\S]*?<\/url>/g,entry=>{
  if(!changedPaths.has(loc))return entry;
  return /<lastmod>/.test(entry)?entry.replace(/<lastmod>[^<]*<\/lastmod>/,`<lastmod>${updated}</lastmod>`):entry.replace('</url>',`<lastmod>${updated}</lastmod></url>`);
 });
-write('sitemap.xml',sitemap);
+// Refresh image sitemap entries from actual visible directory images.
+ // Only local existing images that occur in the generated HTML are eligible.
+ sitemap=sitemap.replace(/<url>[\s\S]*?<\/url>/g,entry=>{
+  const loc=entry.match(/<loc>https:\/\/albam09\.com([^<]*)<\/loc>/)?.[1];
+  if(loc!=='/'&&!/^\/page\/karaoke[1-8]\/$/.test(loc||''))return entry;
+  const html=read(loc==='/'?'index.html':loc.slice(1)+'index.html');
+  const visible=new Set([...html.matchAll(/<img\b[^>]*\bsrc=["']([^"']+)["'][^>]*>/gi)].map(m=>new URL(m[1],'https://albam09.com'+loc).pathname));
+  const board=loc.match(/karaoke[1-8]/)?.[0];
+  const candidates=board?forBoard(board).map(v=>v.image):venues.map(v=>v.image);
+  const images=[...new Set(candidates)].filter(src=>typeof src==='string'&&src.startsWith('/thumbs/venues/')&&visible.has(src)&&fs.existsSync(path.join(root,src.slice(1))));
+  // Keep only real referenced image URLs. The deprecated caption field is omitted.
+  const clean=entry.replace(/\s*<image:image>[\s\S]*?<\/image:image>/g,'');
+  return clean.replace('</url>',images.map(src=>'<image:image><image:loc>https://albam09.com'+esc(src)+'</image:loc></image:image>').join('\n    ')+'\n  </url>');
+ });
+ write('sitemap.xml',sitemap);
 write('data/release.json',JSON.stringify({release,updatedAt:updated,directorySha256:createHash('sha256').update(serial(venues)).digest('hex'),venueCount:venues.length,regions:Object.fromEntries(Object.keys(regions).map(b=>[b,forBoard(b).length]))},null,2)+'\n');
 console.log(`[search-build] ${release}: ${venues.length} venues; `+Object.keys(regions).map(b=>`${b}=${forBoard(b).length}`).join(', '));
