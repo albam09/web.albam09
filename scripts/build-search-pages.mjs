@@ -17,9 +17,10 @@ const pinAddresses=json('data/map-pin-addresses.json').points;
 const venues=source.venues;
 const release=source.release;
 const updated=source.updatedAt;
-// Actual last public revision for the Sangmu page only (reservation guide link).
-// This is a page edit timestamp, not a venue-information review date.
-const sangmuPageModified='2026-12-15T23:56:37Z';
+// Sangmu page edit, not an independent venue-information review.
+const sangmuPageModified='2026-12-16T18:27:36Z';
+const sangmuVisitFloor='1층'; // Provided by the site owner for this directory only.
+const sangmuBookingNote='상무지구 목록의 층수는 운영자 안내 기준입니다. 카드에 적힌 영업시간은 예약 가능한 시간이 아닙니다. 전화로 원하는 방문 시간을 문의하면 예약 가능 시간과 방문 위치를 문자로 안내받을 수 있습니다.';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const serial=v=>JSON.stringify(v).replace(/</g,'\\u003c');
 const regionData=[["karaoke1", "서구1", "상무지구", "상무지구노래방 · 상무지구가라오케", "상무지구 노래방·가라오케 업소 지도", "치평동 상무지구 노래방과 상무지구 가라오케를 찾는다면 상무역 부근 노래방, 상무역 부근 가라오케, 광주광역시청 인근 노래홀을 서로 다른 위치 검색어로 비교해 보세요. 라마다호텔·센트럴호텔 주변으로 안내되는 곳도 실제 카드 주소와 지도 핀을 확인해야 합니다.", "상무역 근처 가라오케와 치평동 노래주점은 가까워 보이더라도 업소마다 건물과 출입구가 다릅니다. 상무중앙로·상무연하로 부근 노래방을 찾을 때는 지도 핀 기준 건물 주소와 실제 입점 주소를 구분하고, 방문 전 층수·예약·운영시간·주차장 정보를 확인하세요. 광천동 노래방과 화정동 가라오케는 서구권 페이지에서 별도로 살펴볼 수 있습니다."], ["karaoke2", "서구2", "광천동·서구권", "광천동노래방 · 광천동가라오케", "광천동 노래방·가라오케와 서구권 이동 안내", "광천동 노래방·광천동 가라오케와 유스퀘어 부근 노래방을 찾는 경우 금호월드, 광주신세계 주변의 출발지와 실제 업소 소재지를 나눠서 비교하세요. 이 목록에는 화정동으로 안내된 업소도 포함되어 있어 모든 업소가 광천동 안에 있는 것은 아닙니다.", "광주종합버스터미널 근처 가라오케, 광천동 노래주점, 화정동 노래방을 함께 검색한다면 실제 건물 주소와 서구 내 이동 거리를 확인하세요. 광천동에서 출발해 상무지구 노래방으로 이동할 계획이면 상무지구 페이지를 별도로 이용하고, 터미널·백화점 주차와 목적지 주차 조건은 구별해야 합니다."], ["karaoke3", "북구2", "신안동·유동", "신안동노래방 · 신안동가라오케", "신안동 노래방·가라오케와 유동 업소 지도", "신안동 노래방과 신안동 가라오케를 찾을 때는 광주역 부근 노래방, 광주역 주변 노래홀, 유동 노래방을 각각 검색해 보세요. 중흥로·경양로·무등로 일대의 업소는 실제 기록된 도로명·지번 주소와 지도 핀을 대조할 수 있습니다.", "광주역 근처 가라오케, 신안동 노래주점, 유동 노래홀은 같은 북구권이라도 도착할 건물이 다릅니다. 광주역 노래방 검색 후 해당 카드의 건물 번호와 층수 표기를 확인하고, 등록 주소가 아닌 지도 핀 참고 주소는 별도로 구분하세요. 전남대 후문 노래방은 용봉동 페이지에서 찾을 수 있습니다."], ["karaoke4", "북구1", "용봉동", "용봉동노래방 · 용봉동가라오케", "용봉동 노래방·가라오케와 저불로 업소 안내", "용봉동 노래방·용봉동 가라오케를 검색하는 경우 전남대 후문 부근 노래방, 전남대학교 후문 가라오케, 저불로 노래홀을 함께 살펴보세요. 등록 자료에 포함된 저불로·전철우사거리 일대 업소를 위치별로 비교할 수 있습니다.", "전남대 후문 근처 노래방과 비엔날레 부근 가라오케는 같은 용봉동 검색어라도 거리가 다를 수 있습니다. 저불로 노래주점·용봉동 노래홀의 기재된 주소, 지도상 건물 위치, 주차 가능한 장소를 확인하고 신안동·유동 업소는 북구의 별도 목록에서 비교하세요."], ["karaoke5", "광산구", "첨단지구", "첨단지구노래방 · 첨단지구가라오케", "첨단지구 노래방·가라오케와 쌍암동 업소 지도", "첨단지구 노래방과 첨단지구 가라오케는 쌍암동 노래방, 첨단중앙로 부근 노래홀, 쌍암공원 근처 가라오케 같은 구체적인 위치 검색어로 비교하세요. 등록된 주소가 있는 업소와 지도 핀만 있는 업소를 구분해 표시합니다.", "광주 첨단 가라오케·쌍암동 노래주점을 찾을 때 첨단중앙로 주변 업소와 쌍암공원 인근을 한 장소로 간주하지 마세요. 첨단지구 노래홀의 상호, 건물 번지, 지도 참고 위치를 비교하고 주차장이나 룸 구성은 해당 업소에서 확인해야 합니다."], ["karaoke6", "목포", "목포·남악", "목포노래방 · 목포가라오케", "목포 노래방·가라오케와 남악권 위치 안내", "목포 노래방·목포 가라오케는 하당 노래방, 평화광장 부근 가라오케, 목포 상동 노래홀, 남악 가요주점처럼 생활권별로 찾아보세요. 목포시와 무안군 남악읍은 행정구역이 달라 실제 방문 주소를 확인하는 것이 중요합니다.", "목포 하당 가라오케·평화광장 근처 노래방을 찾는다면 목포역 주변 노래방과 이동 경로를 분리해 확인하세요. 남악 가라오케 검색 결과는 목포 업소와 혼동하지 말고 지도상의 건물 주소, 주차 위치, 영업 정보를 개별적으로 확인해야 합니다."], ["karaoke7", "동구", "광주 동구", "광주동구노래방 · 광주동구가라오케", "광주 동구 노래방·가라오케와 충장로 이동 안내", "광주 동구 노래방과 광주 동구 가라오케를 찾는 방문자를 위해 충장로 부근 노래방, 금남로 가라오케, 문화전당역 근처 노래홀의 위치 기준을 안내합니다. 현재 이 페이지에 등록된 업소는 없으며, 실제 영업장 주소가 확인되면 추가합니다.", "충장로 노래방·금남로 노래주점 검색 시 국립아시아문화전당 부근이라는 설명만으로 업소가 있다고 단정할 수 없습니다. 동명동 가라오케 등 동구 관련 검색어를 구분하되, 미등록 업소명·가격·주차 가능 여부를 만들어 게시하지 않습니다."], ["karaoke8", "남구", "광주 남구", "광주남구노래방 · 광주남구가라오케", "광주 남구 노래방·가라오케와 봉선동 이동 안내", "광주 남구 노래방·광주 남구 가라오케를 찾을 때 봉선동 노래방, 진월동 가라오케, 백운광장 부근 노래홀을 지역별로 나눠 살펴볼 수 있습니다. 현재 이 페이지에 등록된 업소는 없으며, 지역 이동 정보만 제공합니다.", "봉선동 가라오케·백운광장 근처 노래방·진월동 노래주점 검색은 서로 다른 위치를 가리킵니다. 실제 등록 업소가 없는 단계에서 주월동·봉선동의 미확인 업체를 있는 것처럼 보여주지 않으며, 확인 가능한 주소 자료가 생기면 지역별로 분류합니다."]];
@@ -103,11 +104,20 @@ const contact=`<article id="affiliate-contact" class="ab09-partner-card" aria-la
 function cards(r,items){
  return `<section list=""><h2 id="spots">${esc(r.label)} 업소 목록</h2><div wrapper="">${items.map(v=>thumb(v)).join('')}${items.length?'':`<p class="directory-empty">현재 공개된 ${esc(r.label)} 업소 정보가 없습니다. 아래 지역 안내와 기사를 참고하세요.</p>`}</div>${contact}</section>`;
 }
+function sangmuVisitInfo(v){
+ const h=String(v.hours||'').trim();
+ const opening=h.match(/^([0-2]\d:[0-5]\d)부터\s*·\s*마감시간 문의(?:입니다)?$/);
+ const floor='방문 층수: '+sangmuVisitFloor+'.';
+ if(opening)return `${floor} 등록 오픈 시간은 ${opening[1]}이며, 마감과 예약 가능 시간은 전화로 확인하세요.`;
+ if(h==='24시간')return `${floor} 24시간 영업으로 등록돼 있지만 예약 가능 시간은 전화로 확인하세요.`;
+ if(operatingLabel(v))return `${floor} 예약 가능한 시간은 아래 등록 이용시간과 별도로 전화로 확인하세요.`;
+ return `${floor} 영업시간은 미등록이며 예약 가능 시간은 전화로 확인하세요.`;
+}
 function businessInfo(r,items){
  if(!items.length)return '';
  return `<section class="business-description-section business-description-showcase info-fold-card info-guide-card"><details class="business-description-fold"><summary><span>업소별 소개·위치 안내</span><span aria-hidden="true" class="business-description-fold__action">보기</span></summary><div class="business-description-fold__content"><h2>${esc(r.label)} 업소별 소개</h2><div class="business-desc-grid">${items.map(v=>{
  const addr=displayAddress(v),status=pinAddressStatus(v),time=operatingLabel(v),intro=uniqueVenueIntros[v.slug];
- return `<article class="business-desc-card" id="venue-${esc(v.slug)}"><div class="business-desc-copy"><a class="business-desc-card__title-link" href="${detailRoute(v)}"><span class="business-desc-card__title">${esc(v.name)}</span></a><p class="business-desc-card__intro">${esc(intro)}</p><div class="business-desc-card__facts"><span class="business-desc-fact business-desc-fact--location" title="${esc(status)}: ${esc(addr)}"><b>${esc(status)}</b> ${esc(addr)}</span>${time?`<span class="business-desc-fact business-desc-fact--hours"><b>등록 이용시간</b> ${esc(time)}</span>`:''}</div><a class="directory-map-pin" href="${esc(pinSearch(v))}" target="_blank" rel="noopener noreferrer" aria-label="${esc(v.name)} 지도 위치 확인">지도·길찾기 ↗</a></div><a class="business-desc-card__button" href="${detailRoute(v)}" aria-label="${esc(v.name)} 상세보기">상세보기</a></article>`;
+ return `<article class="business-desc-card" id="venue-${esc(v.slug)}"><div class="business-desc-copy"><a class="business-desc-card__title-link" href="${detailRoute(v)}"><span class="business-desc-card__title">${esc(v.name)}</span></a><p class="business-desc-card__intro">${esc(intro)}</p>${r.board==='karaoke1'?`<p class="business-desc-card__intro business-desc-card__visit">${esc(sangmuVisitInfo(v))}</p>`:''}<div class="business-desc-card__facts"><span class="business-desc-fact business-desc-fact--location" title="${esc(status)}: ${esc(addr)}"><b>${esc(status)}</b> ${esc(addr)}</span>${time?`<span class="business-desc-fact business-desc-fact--hours"><b>등록 이용시간</b> ${esc(time)}</span>`:''}</div><a class="directory-map-pin" href="${esc(pinSearch(v))}" target="_blank" rel="noopener noreferrer" aria-label="${esc(v.name)} 지도 위치 확인">지도·길찾기 ↗</a></div><a class="business-desc-card__button" href="${detailRoute(v)}" aria-label="${esc(v.name)} 상세보기">상세보기</a></article>`;
  }).join('')}</div></div></details></section>`;
 }
 function guide(r){
@@ -145,7 +155,7 @@ for(const r of Object.values(regions)){
  const old=nov7.regions[r.board];
  // The user later requested these region-specific landmark and search terms.
  // Keep them inside the original collapsed introduction with its original heading.
- const restoredHero=old.hero.replace('</details>',`<p class="daum-wm-content hero-desc hero-intro-rest">${esc(r.intro)}</p><p class="daum-wm-content hero-desc hero-intro-rest">${esc(r.more)}</p></details>`);
+ const restoredHero=old.hero.replace('</details>',`<p class="daum-wm-content hero-desc hero-intro-rest">${esc(r.intro)}</p><p class="daum-wm-content hero-desc hero-intro-rest">${esc(r.more+(r.board==='karaoke1'?' '+sangmuBookingNote:''))}</p></details>`);
  if(restoredHero===old.hero)throw Error('Historical region fold missing: '+r.board);
  let s=read(file);
  const visibleHero=restoredHero;
