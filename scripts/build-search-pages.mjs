@@ -18,7 +18,7 @@ const venues=source.venues;
 const release=source.release;
 const updated=source.updatedAt;
 // Sangmu page edit, not an independent venue-information review.
-const sangmuPageModified='2026-12-16T18:27:36Z';
+const sangmuPageModified='2026-12-17T08:08:26Z';
 const sangmuVisitFloor='1층'; // Provided by the site owner for this directory only.
 const sangmuBookingNote='상무지구 목록의 층수는 운영자 안내 기준입니다. 카드에 적힌 영업시간은 예약 가능한 시간이 아닙니다. 전화로 원하는 방문 시간을 문의하면 예약 가능 시간과 방문 위치를 문자로 안내받을 수 있습니다.';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -120,6 +120,9 @@ function businessInfo(r,items){
  return `<article class="business-desc-card" id="venue-${esc(v.slug)}"><div class="business-desc-copy"><a class="business-desc-card__title-link" href="${detailRoute(v)}"><span class="business-desc-card__title">${esc(v.name)}</span></a><p class="business-desc-card__intro">${esc(intro)}</p>${r.board==='karaoke1'?`<p class="business-desc-card__intro business-desc-card__visit">${esc(sangmuVisitInfo(v))}</p>`:''}<div class="business-desc-card__facts"><span class="business-desc-fact business-desc-fact--location" title="${esc(status)}: ${esc(addr)}"><b>${esc(status)}</b> ${esc(addr)}</span>${time?`<span class="business-desc-fact business-desc-fact--hours"><b>등록 이용시간</b> ${esc(time)}</span>`:''}</div><a class="directory-map-pin" href="${esc(pinSearch(v))}" target="_blank" rel="noopener noreferrer" aria-label="${esc(v.name)} 지도 위치 확인">지도·길찾기 ↗</a></div><a class="business-desc-card__button" href="${detailRoute(v)}" aria-label="${esc(v.name)} 상세보기">상세보기</a></article>`;
  }).join('')}</div></div></details></section>`;
 }
+// Keep linked articles available in BBS, but stop promoting these terms on the two landing pages.
+const landingPromotionIds=new Set(['036','344','360','362']);
+const removeLandingPromotions=html=>html.replace(/<a\b[^>]*\bhref=["'](?:https:\/\/albam09\.com)?(?:\.\.\/)*\/?bbs\/(?:036|344|360|362)\/?["'][^>]*>[\s\S]*?<\/a>/gi,'');
 function guide(r){
  const old=nov7.regions[r.board];
  if(!old || !old.guide.includes('<!--CURRENT_REGION_RESEARCH-->'))throw Error('Historical region guide missing: '+r.board);
@@ -135,6 +138,10 @@ function guide(r){
  if(r.board==='karaoke4'){
   guideHtml=guideHtml.replace(/<nav\b[\s\S]*?<\/nav>/,`<nav aria-label="용봉동·전대후문 위치 정보" class="ab09-region-intent"><h2>용봉동·전대후문 방문 정보</h2><div class="ab09-region-intent__links"><a href="#spots">용봉동 등록 업소</a><a href="/map/karaoke4/">전철우사거리·저불로 지도</a><a href="/bbs/358/">전대후문 모임 장소 가이드</a><a href="/bbs/060/">용봉동 노래방 검색 안내</a></div></nav>`);
   guideHtml=guideHtml.replace(/<h2>전남대 정문·후문과 전철우사거리 사이, 용봉동의 모임 지도<\/h2>[\s\S]*?(?=<\/div>\s*<\/details>)/,`<h2>전대후문·용봉동 노래방 위치를 비교하는 방법</h2><p>전남대학교 후문에서 출발하는 일행과 전철우사거리에서 만나는 일행은 도착할 주소를 먼저 공유하세요. <a href="#venue-padam-padam">빠담빠담</a>은 용봉동 1365-4, <a href="#venue-top">top탑</a>은 저불로 55로 등록되어 있으며 <a href="#venue-orange">오렌지</a>는 용봉동이라는 위치 단서가 있습니다.</p><p>등록 주소와 좌표가 충돌한 경우 지도 핀을 사용하지 않습니다. <a href="/map/karaoke4/">용봉동 지도</a>에서 확인 가능한 위치를 살펴보고, 광주역·중흥로·경양로 쪽을 찾는 경우 <a href="/page/karaoke3/">신안동·유동 업소 안내</a>를 이용하세요.</p>`);
+ }
+ if(r.board==='karaoke1'){
+  guideHtml=guideHtml.replace('<strong>상무지구룸싸롱·상무지구풀싸롱</strong>을 찾는 고객, <strong>상무지구셔츠룸·상무지구기모노룸</strong> 같은 콘셉트 관련 단어로 찾는 고객도 있지만, 이런 이름이 같은 영업 형태를 뜻하는 것은 아닙니다.','콘셉트를 나타내는 이름이 실제 영업 형태를 뜻하는 것은 아닙니다.');
+  guideHtml=removeLandingPromotions(guideHtml);
  }
  return guideHtml;
 }
@@ -165,7 +172,7 @@ for(const r of Object.values(regions)){
  // Every regional page uses the shared V18 layout, including empty regions.
  // Keep this in the generator so a clean Netlify build cannot omit the stylesheet.
  if(!s.includes('ab09-v18-comprehensive.css'))s=s.replace('</head>','<link rel="stylesheet" href="../../css/ab09-v18-comprehensive.css?v=20261112"/>\n</head>');
- write(file,s);
+ write(file,r.board==='karaoke1'?removeLandingPromotions(s):s);
 }
 
 let home=read('index.html');
@@ -203,6 +210,7 @@ const homepageTerms = [
 ];
 function homepageIntro(slug, text) {
  const venueEdit = homepageVenueTerms[slug];
+ if (slug==='oracle-karaoke-pub') return '남악 지역의 오라클가요주점입니다. 이용과 예약은 전화로 문의하세요.';
  if (venueEdit) text = text.replace(venueEdit[0], venueEdit[1]);
  for (const [original, edited] of homepageTerms) text = text.replaceAll(original, edited);
  return text;
@@ -210,12 +218,17 @@ function homepageIntro(slug, text) {
 const copiedIntros=venues.filter(v=>venueIntros[v.slug]);
 const introCards=copiedIntros.map(v=>`<article class="ab09-index-intro-card"><h3>${esc(v.name)} · ${esc(regions[v.board].label)}</h3><p>${esc(homepageIntro(v.slug, venueIntros[v.slug]))}</p><a href="/page/${v.board}/#venue-${esc(v.slug)}">${esc(regions[v.board].label)} 위치 정보 확인</a></article>`).join('');
 home=block(home,'HOME_DIRECTORY',`<section id="index-original-intros" class="business-description-section business-description-showcase info-fold-card info-guide-card"><details class="business-description-fold"><summary><span>등록 업소 소개 더보기 (${copiedIntros.length}건)</span><span class="business-description-fold__action" aria-hidden="true">보기</span></summary><div class="business-description-fold__content"><h2>광주·목포 등록 업소 기존 소개</h2><p class="directory-note">업소 상세 페이지의 소개 문구 중 일부 표현을 다듬었습니다. 이 내용은 업소 측의 소개 자료이며 사실 검증된 운영·가격 보증이 아닙니다.</p><div class="ab09-index-intro-grid">${introCards}</div></div></details></section>`);
-home=block(home,'HOME_SECONDARY',nov7.home.secondary_guide.replaceAll('{{KARAOKE1_COUNT}}',String(forBoard('karaoke1').length)));
+const homeSecondary=nov7.home.secondary_guide
+ .replace('광주유흥, 광주 유흥업소, 광주 유흥 사이트처럼 넓은 검색어가 한꺼번에 나옵니다.','지역과 업종이 다른 장소가 함께 나올 수 있습니다.')
+ .replace(', <a href="/bbs/023/">룸카페 검색 안내</a>, <a href="/bbs/360/">상무지구 셔츠룸 기사</a>','와 <a href="/bbs/023/">룸카페 검색 안내</a>')
+ .replace(/<p>광주 룸살롱[\s\S]*?<\/p>/,'<p>검색에 쓰이는 별칭만으로 실제 업종이나 제공 서비스를 단정할 수 없습니다. 방문 전 업소별 등록 정보, 이용 인원, 예약 조건을 확인하세요.</p>')
+ .replace('광주와 목포 외의 전라도 유흥 사이트, 전남 유흥 사이트를 찾는 경우에도 이 사이트가 현재 안내하는 지역 범위는 광주와 목포 중심입니다.','이 사이트가 안내하는 지역은 광주와 목포입니다.');
+home=block(home,'HOME_SECONDARY',homeSecondary.replaceAll('{{KARAOKE1_COUNT}}',String(forBoard('karaoke1').length)));
 const homeUrl='https://albam09.com/';
 home=head(home,{title:nov7.home.title,description:nov7.home.description,url:homeUrl,schema:{'@context':'https://schema.org','@graph':[org,{'@type':'WebSite','@id':homeUrl+'#website',url:homeUrl,name:'광주버블여지도',inLanguage:'ko-KR',publisher:{'@id':org['@id']}},{'@type':'CollectionPage','@id':homeUrl+'#webpage',url:homeUrl,name:nov7.home.h1,mainEntity:{'@id':homeUrl+'#regions'}},{'@type':'ItemList','@id':homeUrl+'#regions',name:'지역별 안내',numberOfItems:8,itemListElement:Object.values(regions).map((r,i)=>({'@type':'ListItem',position:i+1,name:r.label,url:regionUrl(r.board)}))}]}});
 if(!home.includes('js/home-region-preview.js'))home=home.replace('</body>','<script src="js/home-region-preview.js?v=20261108-v11" defer></script>\n</body>');
 else home=home.replace(/js\/home-region-preview\.js\?v=[^"']+/g,'js/home-region-preview.js?v=20261108-v11');
-write('index.html',home);
+write('index.html',removeLandingPromotions(home));
 
 const mapRows=venues.map(v=>({name:v.name,area:v.area,address:displayAddress(v),addressStatus:pinAddressStatus(v),lat:v.lat,lng:v.lng,url:v.detailUrl,slug:v.slug,board:v.board,phone:v.phone,image:v.image,addressVerified:!!v.businessLocationVerified,buildingAddressCrosschecked:!!v.buildingAddressCrosschecked,addressSearchText:v.addressSearchText||'',pinKind:v.pinKind||'none',locationStatus:v.coordinateStatus,pinAddress:pinFor(v)}));
 for(const board of ['index',...Object.keys(regions),'room']){
@@ -276,7 +289,8 @@ for(const [id,entry] of Object.entries(taxonomy.articles)){
 // Keep article previews on their own primary regional archive.
 for(const r of Object.values(regions)){
  const ids=(taxonomy.regions[r.board]?.article_ids||[]).filter(id=>fs.existsSync(path.join(root,`bbs/${id}/index.html`)));
- const previews=ids.slice(0,5).map(id=>{
+ const featured=r.board==='karaoke1'?ids.filter(id=>!landingPromotionIds.has(id)):ids;
+ const previews=featured.slice(0,5).map(id=>{
   const page=read(`bbs/${id}/index.html`),title=page.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1]||taxonomy.articles[id]?.title||'';
   return `<a class="home-bbs-item" href="/bbs/${id}/"><span class="region">${esc(r.label)}</span><span class="title">${title}</span></a>`;
  }).join('');
