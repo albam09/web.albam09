@@ -2,6 +2,8 @@
    SQL, admin docs, secrets, and build scripts remain in GitHub but outside published dist. */
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import {createRequire} from 'node:module';
+const editorial=createRequire(import.meta.url)('../js/public-editorial.js');
 const root=process.cwd(),out=path.join(root,'dist');
 const dirs=['admin','auth','bbs','bubble-alba','css','explore','fonts','img','js','login','map','member','messages','page','place','system','thumbs'];
 const publicRoot=['index.html','favicon.ico','robots.txt','sitemap.xml','site.webmanifest','llms.txt','geo-catalog.json','geo-catalog.txt','BingSiteAuth.xml','_redirects','_headers'];
@@ -27,6 +29,39 @@ for(const folder of ['', 'karaoke1','karaoke2','karaoke3','karaoke4','karaoke5',
  const html=await fs.readFile(file,'utf8');
  await fs.writeFile(file,html.replace(/(css\/map-view\.css)(?:\?v=[^"']*)?(?=["'])/g,'$1?v=20261210-popup-actions-80e97d8').replace(/(js\/map-view\.js)(?:\?v=[^"']*)?(?=["'])/g,'$1?v=20261210-contact-first-d7fca4e'));
 }
+// Rewrite only the deployed public HTML, not routes or original member data.
+const publicReaders='index-explorer-latest|explorer-archive|explorer-author|explorer-board|explorer-post|bubble-alba';
+const readerTag=new RegExp(`<script\\b[^>]*src=["']((?:\\.\\.\\/|\\/)*js\\/(?:${publicReaders})\\.js)(?:\\?[^"']*)?["'][^>]*>`,'gi');
+const publicWordingVersion='20261217-public-wording1';
+const publicWordingModified='2026-12-17T08:15:00Z';
+const editorialChanges=new Set();
+async function cleanHtml(dir){
+ for(const entry of await fs.readdir(dir,{withFileTypes:true})){
+  const file=path.join(dir,entry.name);
+  if(entry.isDirectory()){await cleanHtml(file);continue;}
+  if(!entry.name.endsWith('.html'))continue;
+  const html=await fs.readFile(file,'utf8');
+  const relative=path.relative(out,file).split(path.sep).join('/');
+  const member=relative.startsWith('explore/');
+  let next=editorial.text(html,member);
+  if(next!==html)editorialChanges.add('https://albam09.com/'+relative.replace(/index\.html$/,''));
+  let hasHelper=false;
+  next=next.replace(readerTag,(tag,src)=>{
+   const stamped=tag.replace(/src=(["'])[^"']+\1/i,(_match,q)=>'src='+q+src+'?v='+publicWordingVersion+q);
+   if(hasHelper)return stamped;
+   hasHelper=true;
+   return '<script src="/js/public-editorial.js?v='+publicWordingVersion+'"></script>'+stamped;
+  });
+  if(next!==html)await fs.writeFile(file,next);
+ }
+}
+await cleanHtml(out);
+const sitemapPath=path.join(out,'sitemap.xml');
+const sitemap=await fs.readFile(sitemapPath,'utf8');
+await fs.writeFile(sitemapPath,sitemap.replace(/<url>[\s\S]*?<\/url>/g,entry=>{
+ const url=entry.match(/<loc>([^<]+)<\/loc>/)?.[1];
+ return editorialChanges.has(url)?entry.replace(/<lastmod>[^<]+<\/lastmod>/,`<lastmod>${publicWordingModified}</lastmod>`):entry;
+}));
 const checks=['index.html','sitemap.xml','robots.txt','_redirects','css/master.css','js/home-region-preview.js','explore/post/index.html','data/public-venues.js'];
 for(const f of checks){const ok=await fs.stat(path.join(out,f)).catch(()=>null);if(!ok)throw new Error('Missing public file: '+f);}
 for(const f of ['SUPABASE09.sql','SUPABASE09_SAFE_FINAL.sql','netlify.toml','scripts/build-site.mjs','data/build/public-content-snapshot.json','data/venue-directory.json','data/region-guide-content.json']){

@@ -19,7 +19,7 @@ async function load(){
   if(!A?.sb)return;
   const {data,error}=await A.sb.from('albam09_explorer_posts').select('slug,board,title,summary,content,venue_name,images,published_at,created_at').eq('status','published').eq('is_deleted',false).order('published_at',{ascending:false}).limit(1000);
   if(error){host.innerHTML='<div class="explorer-empty">탐험기 목록을 불러오지 못했습니다. 잠시 후 다시 확인해 주세요.</div>';return}
-  render(data||[],A);
+  render((data||[]).map(window.ALBAM09_PUBLIC_EDITORIAL.row),A);
 }
 if(window.ALBAM09_READY||window.ALBAM09)load();else window.addEventListener('ab09-ready',load,{once:true});
 })();

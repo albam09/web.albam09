@@ -24,7 +24,7 @@ async function load(){
  if(!A?.sb)return;
  const {data,error}=await A.sb.from('albam09_explorer_posts').select('slug,title,summary,content,venue_name,images,published_at,created_at').eq('board',board).eq('status','published').eq('is_deleted',false).order('published_at',{ascending:false}).limit(60);
  if(error){host.innerHTML=state('is-error','탐험기 목록을 불러오지 못했습니다','잠시 후 다시 확인해 주세요.');return}
- const rows=data||[];
+ const rows=(data||[]).map(window.ALBAM09_PUBLIC_EDITORIAL.row);
  host.innerHTML=rows.length?rows.map(x=>card(x,A)).join(''):state('is-empty','아직 공개된 탐험기가 없습니다','첫 글을 작성해 주세요.');
  schema(rows);
 }

@@ -78,7 +78,7 @@ async function load(){
       list.innerHTML='<div class="home-latest-explore-empty">아직 공개된 탐험기가 없습니다.</div>';
       return;
     }
-    const pool=data.slice();
+    const pool=data.map(window.ALBAM09_PUBLIC_EDITORIAL.row);
     for(let i=pool.length-1;i>0;i--){
       const j=Math.floor(Math.random()*(i+1));
       [pool[i],pool[j]]=[pool[j],pool[i]];

@@ -27,8 +27,8 @@
    }
    if(!author){robots('noindex, follow');box.innerHTML='<div class="explorer-empty">현재 공개된 활동이 없는 회원입니다. <a href="/explore/">탐험기 목록 보기</a></div>';return;}
    const person=await F.author(author),items=posts.filter(p=>p.author_id===author.author_id);
-   const markup=items.map(p=>`<a class="explorer-card" href="/explore/post/${A.esc(p.slug)}/"><div class="explorer-card-body"><h2>${A.esc(p.title)}</h2><p>${A.esc(p.summary||p.content.slice(0,150))}</p><div class="explorer-meta">${A.esc(A.fmt(F.published(p)))}</div></div></a>`).join('');
-   const replies=comments.filter(c=>c.author_id===author.author_id).map(c=>{const p=posts.find(p=>p.id===c.post_id);return `<a class="explorer-card" href="/explore/post/${A.esc(p.slug)}/#comment-${A.esc(c.id)}"><div class="explorer-card-body"><h2>${A.esc(p.title)}에 남긴 댓글</h2><p>${A.esc(c.content.slice(0,200))}</p></div></a>`;}).join('');
+   const markup=items.map(window.ALBAM09_PUBLIC_EDITORIAL.row).map(p=>`<a class="explorer-card" href="/explore/post/${A.esc(p.slug)}/"><div class="explorer-card-body"><h2>${A.esc(p.title)}</h2><p>${A.esc(p.summary||p.content.slice(0,150))}</p><div class="explorer-meta">${A.esc(A.fmt(F.published(p)))}</div></div></a>`).join('');
+   const replies=comments.filter(c=>c.author_id===author.author_id).map(raw=>{const c=window.ALBAM09_PUBLIC_EDITORIAL.row(raw),p=window.ALBAM09_PUBLIC_EDITORIAL.row(posts.find(p=>p.id===c.post_id));return `<a class="explorer-card" href="/explore/post/${A.esc(p.slug)}/#comment-${A.esc(c.id)}"><div class="explorer-card-body"><h2>${A.esc(p.title)}에 남긴 댓글</h2><p>${A.esc(c.content.slice(0,200))}</p></div></a>`;}).join('');
    box.innerHTML=`<section class="explorer-panel"><span class="explorer-eyebrow">탐험기 작성자</span><h1>${A.esc(person.name)}</h1><p>공개 탐험기 ${items.length}개</p></section><div class="explorer-grid explorer-author-posts">${markup||replies}</div>`;
    let link=document.head.querySelector('link[rel="canonical"]');if(!link){link=document.createElement('link');link.rel='canonical';document.head.appendChild(link);}link.href=person.url;
    document.title=person.name+' 공개 탐험기 | 광주버블여지도';robots('index, follow');
