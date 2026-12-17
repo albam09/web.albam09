@@ -4,6 +4,7 @@
  else root.ALBAM09_PUBLIC_EDITORIAL=make();
 })(typeof window==='object'?window:globalThis,function(){
  const rules=[
+  [/유흥[\s·-]*주점/giu,'주점'],
   [/유흥[\s·-]*사이트/giu,'지역 업소 안내'],
   [/셔츠[\s·-]*룸/giu,'룸 업소'],
   [/(?:룸|풀)[\s·-]*[살쌀싸사]롱(?:[·,][\s]*(?:룸|풀)[\s·-]*[살쌀싸사]롱)*/giu,'룸 업소'],
