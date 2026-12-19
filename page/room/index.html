@@ -402,11 +402,8 @@ main section[list] div[wrapper] ul a.place-thumb-link{background:linear-gradient
 main section[list] div[wrapper] ul .place-list-thumb{background:linear-gradient(135deg,#f8f1ff,#fff8fc)!important;}
 @media(max-width:500px){main section[list] div[wrapper] ul{border-radius:16px!important;}}
 </style>
-<style id="room-venue-detail-style">
-.room-venue-detail:not(:target){display:none}
-.room-venue-detail{scroll-margin-top:120px;padding:18px}
-.room-venue-detail__actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
-.room-venue-detail__actions a{display:inline-flex;align-items:center;min-height:44px;padding:6px 10px;border-radius:10px;border:1px solid rgba(125,58,176,.25);color:#642487;text-decoration:none;background:#fff}
+<style id="room-actions">
+body[data-current-page="room"] main section[list] div[wrapper] ul li a.room-more{display:flex!important;align-items:center;justify-content:center;position:static!important;width:calc(100% - 20px)!important;box-sizing:border-box;min-height:42px;margin:8px 10px 10px!important;background:#f7efff!important;color:#72249a!important;font-size:16px!important;border:1px solid #e1c8f4;border-radius:13px;text-decoration:none}
 </style>
 </head>
 <body data-current-page="room" class="ui-unified-page">
@@ -443,8 +440,8 @@ main section[list] div[wrapper] ul .place-list-thumb{background:linear-gradient(
 <section list="">
 <h2 id="spots">룸소주방 가게 목록</h2>
 <div wrapper="">
-<ul id="venue-daily-room-gwangju"><li class="venue-list-a11y-item"><h3><a href="#room-detail-daily-room-gwangju">데일리 룸소주방 광주본점</a></h3><a class="place-thumb-link" aria-label="데일리 룸소주방 광주본점 상세보기" href="#room-detail-daily-room-gwangju"><img class="place-list-thumb" src="/thumbs/venues/daily-room-gwangju-20261208.webp" alt="" loading="lazy" decoding="async" width="960" height="640"/></a></li></ul>
-<ul id="venue-orange-room-yongbong"><li class="venue-list-a11y-item"><h3><a href="#room-detail-orange-room-yongbong">오렌지룸소주방</a></h3><a class="place-thumb-link" aria-label="오렌지룸소주방 상세보기" href="#room-detail-orange-room-yongbong"><img class="place-list-thumb" src="/thumbs/venues/orange-room-yongbong-20261208.webp" alt="" loading="lazy" decoding="async" width="960" height="640"/></a></li></ul>
+<ul id="venue-daily-room-gwangju"><li class="venue-list-a11y-item"><h3><a href="/map/room/?venue=daily-room-gwangju">데일리 룸소주방 광주본점</a></h3><a class="place-thumb-link" aria-label="데일리 룸소주방 광주본점 지도 보기" href="/map/room/?venue=daily-room-gwangju"><img class="place-list-thumb" src="/thumbs/venues/daily-room-gwangju-20261208.webp" alt="" loading="lazy" decoding="async" width="960" height="640"/></a><a class="room-more" href="/place/daily-room-gwangju/" aria-label="데일리 룸소주방 광주본점 상세보기">상세보기</a></li></ul>
+<ul id="venue-orange-room-yongbong"><li class="venue-list-a11y-item"><h3><a href="/map/room/?venue=orange-room-yongbong">오렌지룸소주방</a></h3><a class="place-thumb-link" aria-label="오렌지룸소주방 지도 보기" href="/map/room/?venue=orange-room-yongbong"><img class="place-list-thumb" src="/thumbs/venues/orange-room-yongbong-20261208.webp" alt="" loading="lazy" decoding="async" width="960" height="640"/></a><a class="room-more" href="/place/orange-room-yongbong/" aria-label="오렌지룸소주방 상세보기">상세보기</a></li></ul>
 <div aria-label="무료제휴 문의" class="partner-contact-card index-partner-contact-card" data-partner-contact="telegram"><span class="index-partner-contact-card__title">무료제휴 문의</span><span aria-hidden="true" class="index-partner-contact-card__divider"></span><a class="index-partner-contact-card__sub index-partner-contact-card__email" href="mailto:groogaolove@gmail.com">groogaolove@gmail.com</a><a class="index-partner-contact-card__sub partner-telegram-link" href="https://t.me/medic0111" rel="noopener" target="_blank">텔레그램 @medic0111</a></div>
 </div>
 </section>
@@ -452,88 +449,23 @@ main section[list] div[wrapper] ul .place-list-thumb{background:linear-gradient(
 <h2>이전 등록 업소 (11곳)</h2>
 </section>
 <section list="" aria-labelledby="room-archive-karaoke"><h2 id="room-archive-karaoke">노래방·노래연습장</h2><div wrapper="">
-<ul id="venue-global-karaoke-sangmu"><li class="venue-list-a11y-item"><h3><a href="#room-detail-global-karaoke-sangmu">글로벌노래방</a></h3><a class="place-thumb-link" aria-label="글로벌노래방 상세보기" href="#room-detail-global-karaoke-sangmu"><img class="place-list-thumb" src="/thumbs/venues/global-karaoke-sangmu-20261208.webp" alt="" loading="lazy" decoding="async" width="960" height="640"/></a></li></ul>
-<ul id="venue-gwangcheon-karaoke"><li class="venue-list-a11y-item"><h3><a href="#room-detail-gwangcheon-karaoke">광천노래방 (광천노래연습장)</a></h3><a class="place-thumb-link" aria-label="광천노래방 (광천노래연습장) 상세보기" href="#room-detail-gwangcheon-karaoke"><img class="place-list-thumb" src="/thumbs/venues/gwangcheon-karaoke-20261208.webp" alt="" loading="lazy" decoding="async" width="960" height="640"/></a></li></ul>
-<ul id="venue-lotto-karaoke-sinan"><li class="venue-list-a11y-item"><h3><a href="#room-detail-lotto-karaoke-sinan">로또노래방</a></h3><a class="place-thumb-link" aria-label="로또노래방 상세보기" href="#room-detail-lotto-karaoke-sinan"><img class="place-list-thumb" src="/thumbs/venues/lotto-karaoke-sinan-20261208.webp" alt="" loading="lazy" decoding="async" width="960" height="640"/></a></li></ul>
-<ul id="venue-jilleo-karaoke-yongbong"><li class="venue-list-a11y-item"><h3><a href="#room-detail-jilleo-karaoke-yongbong">질러노래방</a></h3><a class="place-thumb-link" aria-label="질러노래방 상세보기" href="#room-detail-jilleo-karaoke-yongbong"><img class="place-list-thumb" src="/thumbs/venues/jilleo-karaoke-yongbong-20261208.webp" alt="" loading="lazy" decoding="async" width="960" height="640"/></a></li></ul>
-<ul id="venue-fun-karaoke-yongbong"><li class="venue-list-a11y-item"><h3><a href="#room-detail-fun-karaoke-yongbong">펀노래방</a></h3><a class="place-thumb-link" aria-label="펀노래방 상세보기" href="#room-detail-fun-karaoke-yongbong"><img class="place-list-thumb" src="/thumbs/venues/fun-karaoke-yongbong-20261208.webp" alt="" loading="lazy" decoding="async" width="960" height="640"/></a></li></ul>
-<ul id="venue-whale-karaoke-mokpo"><li class="venue-list-a11y-item"><h3><a href="#room-detail-whale-karaoke-mokpo">고래노래방</a></h3><a class="place-thumb-link" aria-label="고래노래방 상세보기" href="#room-detail-whale-karaoke-mokpo"><img class="place-list-thumb" src="/thumbs/venues/whale-karaoke-mokpo-20261208.webp" alt="" loading="lazy" decoding="async" width="960" height="640"/></a></li></ul>
+<ul id="venue-global-karaoke-sangmu"><li class="venue-list-a11y-item"><h3><a href="/map/room/?venue=global-karaoke-sangmu">글로벌노래방</a></h3><a class="place-thumb-link" aria-label="글로벌노래방 지도 보기" href="/map/room/?venue=global-karaoke-sangmu"><img class="place-list-thumb" src="/thumbs/venues/global-karaoke-sangmu-20261208.webp" alt="" loading="lazy" decoding="async" width="960" height="640"/></a><a class="room-more" href="/place/global-karaoke-sangmu/" aria-label="글로벌노래방 상세보기">상세보기</a></li></ul>
+<ul id="venue-gwangcheon-karaoke"><li class="venue-list-a11y-item"><h3><a href="/map/room/?venue=gwangcheon-karaoke">광천노래방 (광천노래연습장)</a></h3><a class="place-thumb-link" aria-label="광천노래방 (광천노래연습장) 지도 보기" href="/map/room/?venue=gwangcheon-karaoke"><img class="place-list-thumb" src="/thumbs/venues/gwangcheon-karaoke-20261208.webp" alt="" loading="lazy" decoding="async" width="960" height="640"/></a><a class="room-more" href="/place/gwangcheon-karaoke/" aria-label="광천노래방 (광천노래연습장) 상세보기">상세보기</a></li></ul>
+<ul id="venue-lotto-karaoke-sinan"><li class="venue-list-a11y-item"><h3><a href="/map/room/?venue=lotto-karaoke-sinan">로또노래방</a></h3><a class="place-thumb-link" aria-label="로또노래방 지도 보기" href="/map/room/?venue=lotto-karaoke-sinan"><img class="place-list-thumb" src="/thumbs/venues/lotto-karaoke-sinan-20261208.webp" alt="" loading="lazy" decoding="async" width="960" height="640"/></a><a class="room-more" href="/place/lotto-karaoke-sinan/" aria-label="로또노래방 상세보기">상세보기</a></li></ul>
+<ul id="venue-jilleo-karaoke-yongbong"><li class="venue-list-a11y-item"><h3><a href="/map/room/?venue=jilleo-karaoke-yongbong">질러노래방</a></h3><a class="place-thumb-link" aria-label="질러노래방 지도 보기" href="/map/room/?venue=jilleo-karaoke-yongbong"><img class="place-list-thumb" src="/thumbs/venues/jilleo-karaoke-yongbong-20261208.webp" alt="" loading="lazy" decoding="async" width="960" height="640"/></a><a class="room-more" href="/place/jilleo-karaoke-yongbong/" aria-label="질러노래방 상세보기">상세보기</a></li></ul>
+<ul id="venue-fun-karaoke-yongbong"><li class="venue-list-a11y-item"><h3><a href="/map/room/?venue=fun-karaoke-yongbong">펀노래방</a></h3><a class="place-thumb-link" aria-label="펀노래방 지도 보기" href="/map/room/?venue=fun-karaoke-yongbong"><img class="place-list-thumb" src="/thumbs/venues/fun-karaoke-yongbong-20261208.webp" alt="" loading="lazy" decoding="async" width="960" height="640"/></a><a class="room-more" href="/place/fun-karaoke-yongbong/" aria-label="펀노래방 상세보기">상세보기</a></li></ul>
+<ul id="venue-whale-karaoke-mokpo"><li class="venue-list-a11y-item"><h3><a href="/map/room/?venue=whale-karaoke-mokpo">고래노래방</a></h3><a class="place-thumb-link" aria-label="고래노래방 지도 보기" href="/map/room/?venue=whale-karaoke-mokpo"><img class="place-list-thumb" src="/thumbs/venues/whale-karaoke-mokpo-20261208.webp" alt="" loading="lazy" decoding="async" width="960" height="640"/></a><a class="room-more" href="/place/whale-karaoke-mokpo/" aria-label="고래노래방 상세보기">상세보기</a></li></ul>
 </div></section>
 <section list="" aria-labelledby="room-archive-coin"><h2 id="room-archive-coin">코인노래방·테마파크</h2><div wrapper="">
-<ul id="venue-seven-coin-sangmu"><li class="venue-list-a11y-item"><h3><a href="#room-detail-seven-coin-sangmu">세븐코인노래방 광주상무점</a></h3><a class="place-thumb-link" aria-label="세븐코인노래방 광주상무점 상세보기" href="#room-detail-seven-coin-sangmu"><img class="place-list-thumb" src="/thumbs/venues/gwangju-sangmu-seven-coin-karaoke.webp" alt="" loading="lazy" decoding="async" width="960" height="640"/></a></li></ul>
-<ul id="venue-coin-singer-sangmu"><li class="venue-list-a11y-item"><h3><a href="#room-detail-coin-singer-sangmu">코인싱어노래방</a></h3><a class="place-thumb-link" aria-label="코인싱어노래방 상세보기" href="#room-detail-coin-singer-sangmu"><img class="place-list-thumb" src="/thumbs/venues/coin-singer-sangmu-20261208.webp" alt="" loading="lazy" decoding="async" width="960" height="640"/></a></li></ul>
-<ul id="venue-rockhue-theme-cheomdan"><li class="venue-list-a11y-item"><h3><a href="#room-detail-rockhue-theme-cheomdan">락휴 테마파크</a></h3><a class="place-thumb-link" aria-label="락휴 테마파크 상세보기" href="#room-detail-rockhue-theme-cheomdan"><img class="place-list-thumb" src="/thumbs/venues/rockhue-theme-cheomdan-20261208.webp" alt="" loading="lazy" decoding="async" width="960" height="640"/></a></li></ul>
-<ul id="venue-heart-coin-mokpo"><li class="venue-list-a11y-item"><h3><a href="#room-detail-heart-coin-mokpo">심쿵코인노래방 (목포)</a></h3><a class="place-thumb-link" aria-label="심쿵코인노래방 (목포) 상세보기" href="#room-detail-heart-coin-mokpo"><img class="place-list-thumb" src="/thumbs/venues/heart-coin-mokpo-20261208.webp" alt="" loading="lazy" decoding="async" width="960" height="640"/></a></li></ul>
+<ul id="venue-seven-coin-sangmu"><li class="venue-list-a11y-item"><h3><a href="/map/room/?venue=seven-coin-sangmu">세븐코인노래방 광주상무점</a></h3><a class="place-thumb-link" aria-label="세븐코인노래방 광주상무점 지도 보기" href="/map/room/?venue=seven-coin-sangmu"><img class="place-list-thumb" src="/thumbs/venues/gwangju-sangmu-seven-coin-karaoke.webp" alt="" loading="lazy" decoding="async" width="960" height="640"/></a><a class="room-more" href="/place/seven-coin-sangmu/" aria-label="세븐코인노래방 광주상무점 상세보기">상세보기</a></li></ul>
+<ul id="venue-coin-singer-sangmu"><li class="venue-list-a11y-item"><h3><a href="/map/room/?venue=coin-singer-sangmu">코인싱어노래방</a></h3><a class="place-thumb-link" aria-label="코인싱어노래방 지도 보기" href="/map/room/?venue=coin-singer-sangmu"><img class="place-list-thumb" src="/thumbs/venues/coin-singer-sangmu-20261208.webp" alt="" loading="lazy" decoding="async" width="960" height="640"/></a><a class="room-more" href="/place/coin-singer-sangmu/" aria-label="코인싱어노래방 상세보기">상세보기</a></li></ul>
+<ul id="venue-rockhue-theme-cheomdan"><li class="venue-list-a11y-item"><h3><a href="/map/room/?venue=rockhue-theme-cheomdan">락휴 테마파크</a></h3><a class="place-thumb-link" aria-label="락휴 테마파크 지도 보기" href="/map/room/?venue=rockhue-theme-cheomdan"><img class="place-list-thumb" src="/thumbs/venues/rockhue-theme-cheomdan-20261208.webp" alt="" loading="lazy" decoding="async" width="960" height="640"/></a><a class="room-more" href="/place/rockhue-theme-cheomdan/" aria-label="락휴 테마파크 상세보기">상세보기</a></li></ul>
+<ul id="venue-heart-coin-mokpo"><li class="venue-list-a11y-item"><h3><a href="/map/room/?venue=heart-coin-mokpo">심쿵코인노래방 (목포)</a></h3><a class="place-thumb-link" aria-label="심쿵코인노래방 (목포) 지도 보기" href="/map/room/?venue=heart-coin-mokpo"><img class="place-list-thumb" src="/thumbs/venues/heart-coin-mokpo-20261208.webp" alt="" loading="lazy" decoding="async" width="960" height="640"/></a><a class="room-more" href="/place/heart-coin-mokpo/" aria-label="심쿵코인노래방 (목포) 상세보기">상세보기</a></li></ul>
 </div></section>
 <section list="" aria-labelledby="room-archive-pub"><h2 id="room-archive-pub">노래주점</h2><div wrapper="">
-<ul id="venue-kingkong-song-pub"><li class="venue-list-a11y-item"><h3><a href="#room-detail-kingkong-song-pub">술마시는킹콩노래방</a></h3><a class="place-thumb-link" aria-label="술마시는킹콩노래방 상세보기" href="#room-detail-kingkong-song-pub"><img class="place-list-thumb" src="/thumbs/venues/kingkong-song-pub-20261208.webp" alt="" loading="lazy" decoding="async" width="960" height="640"/></a></li></ul>
+<ul id="venue-kingkong-song-pub"><li class="venue-list-a11y-item"><h3><a href="/map/room/?venue=kingkong-song-pub">술마시는킹콩노래방</a></h3><a class="place-thumb-link" aria-label="술마시는킹콩노래방 지도 보기" href="/map/room/?venue=kingkong-song-pub"><img class="place-list-thumb" src="/thumbs/venues/kingkong-song-pub-20261208.webp" alt="" loading="lazy" decoding="async" width="960" height="640"/></a><a class="room-more" href="/place/kingkong-song-pub/" aria-label="술마시는킹콩노래방 상세보기">상세보기</a></li></ul>
 </div></section>
 
-<section id="room-detail-daily-room-gwangju" class="info-fold-card info-guide-card room-venue-detail" aria-labelledby="room-detail-title-daily-room-gwangju" tabindex="-1">
-<h2 id="room-detail-title-daily-room-gwangju">데일리 룸소주방 광주본점</h2>
-<p>광주 서구 시청로56번길 23, 3층</p>
-<div class="room-venue-detail__actions"><a href="https://map.kakao.com/link/search/%EA%B4%91%EC%A3%BC%20%EC%84%9C%EA%B5%AC%20%EC%8B%9C%EC%B2%AD%EB%A1%9C56%EB%B2%88%EA%B8%B8%2023" target="_blank" rel="noopener noreferrer">지도 보기 ↗</a><a href="tel:050713963001">전화 0507-1396-3001</a><a href="#venue-daily-room-gwangju">목록으로</a></div>
-</section>
-<section id="room-detail-orange-room-yongbong" class="info-fold-card info-guide-card room-venue-detail" aria-labelledby="room-detail-title-orange-room-yongbong" tabindex="-1">
-<h2 id="room-detail-title-orange-room-yongbong">오렌지룸소주방</h2>
-<p>광주 북구 저불로 60, 3층</p>
-<div class="room-venue-detail__actions"><a href="https://map.kakao.com/link/search/%EA%B4%91%EC%A3%BC%20%EB%B6%81%EA%B5%AC%20%EC%A0%80%EB%B6%88%EB%A1%9C%2060" target="_blank" rel="noopener noreferrer">지도 보기 ↗</a><a href="#venue-orange-room-yongbong">목록으로</a></div>
-</section>
-<section id="room-detail-global-karaoke-sangmu" class="info-fold-card info-guide-card room-venue-detail" aria-labelledby="room-detail-title-global-karaoke-sangmu" tabindex="-1">
-<h2 id="room-detail-title-global-karaoke-sangmu">글로벌노래방</h2>
-<p>광주 서구 상무지구</p><p>이전 등록 · 현재 영업 미확인</p>
-<div class="room-venue-detail__actions"><a href="https://map.kakao.com/link/search/%EA%B8%80%EB%A1%9C%EB%B2%8C%EB%85%B8%EB%9E%98%EB%B0%A9%20%EA%B4%91%EC%A3%BC%20%EC%83%81%EB%AC%B4%EC%A7%80%EA%B5%AC" target="_blank" rel="noopener noreferrer">지도 검색 ↗</a><a href="#venue-global-karaoke-sangmu">목록으로</a></div>
-</section>
-<section id="room-detail-gwangcheon-karaoke" class="info-fold-card info-guide-card room-venue-detail" aria-labelledby="room-detail-title-gwangcheon-karaoke" tabindex="-1">
-<h2 id="room-detail-title-gwangcheon-karaoke">광천노래방 (광천노래연습장)</h2>
-<p>광주 서구 광천동</p><p>이전 등록 · 현재 영업 미확인</p>
-<div class="room-venue-detail__actions"><a href="https://map.kakao.com/link/search/%EA%B4%91%EC%B2%9C%EB%85%B8%EB%9E%98%EB%B0%A9%20%EA%B4%91%EC%A3%BC%20%EA%B4%91%EC%B2%9C%EB%8F%99" target="_blank" rel="noopener noreferrer">지도 검색 ↗</a><a href="#venue-gwangcheon-karaoke">목록으로</a></div>
-</section>
-<section id="room-detail-lotto-karaoke-sinan" class="info-fold-card info-guide-card room-venue-detail" aria-labelledby="room-detail-title-lotto-karaoke-sinan" tabindex="-1">
-<h2 id="room-detail-title-lotto-karaoke-sinan">로또노래방</h2>
-<p>광주 북구 신안동</p><p>이전 등록 · 현재 영업 미확인</p>
-<div class="room-venue-detail__actions"><a href="https://map.kakao.com/link/search/%EB%A1%9C%EB%98%90%EB%85%B8%EB%9E%98%EB%B0%A9%20%EA%B4%91%EC%A3%BC%20%EC%8B%A0%EC%95%88%EB%8F%99" target="_blank" rel="noopener noreferrer">지도 검색 ↗</a><a href="#venue-lotto-karaoke-sinan">목록으로</a></div>
-</section>
-<section id="room-detail-jilleo-karaoke-yongbong" class="info-fold-card info-guide-card room-venue-detail" aria-labelledby="room-detail-title-jilleo-karaoke-yongbong" tabindex="-1">
-<h2 id="room-detail-title-jilleo-karaoke-yongbong">질러노래방</h2>
-<p>광주 북구 용봉동</p><p>이전 등록 · 현재 영업 미확인</p>
-<div class="room-venue-detail__actions"><a href="https://map.kakao.com/link/search/%EC%A7%88%EB%9F%AC%EB%85%B8%EB%9E%98%EB%B0%A9%20%EA%B4%91%EC%A3%BC%20%EC%9A%A9%EB%B4%89%EB%8F%99" target="_blank" rel="noopener noreferrer">지도 검색 ↗</a><a href="#venue-jilleo-karaoke-yongbong">목록으로</a></div>
-</section>
-<section id="room-detail-fun-karaoke-yongbong" class="info-fold-card info-guide-card room-venue-detail" aria-labelledby="room-detail-title-fun-karaoke-yongbong" tabindex="-1">
-<h2 id="room-detail-title-fun-karaoke-yongbong">펀노래방</h2>
-<p>광주 북구 용봉동</p><p>이전 등록 · 현재 영업 미확인</p>
-<div class="room-venue-detail__actions"><a href="https://map.kakao.com/link/search/%ED%8E%80%EB%85%B8%EB%9E%98%EB%B0%A9%20%EA%B4%91%EC%A3%BC%20%EC%9A%A9%EB%B4%89%EB%8F%99" target="_blank" rel="noopener noreferrer">지도 검색 ↗</a><a href="#venue-fun-karaoke-yongbong">목록으로</a></div>
-</section>
-<section id="room-detail-whale-karaoke-mokpo" class="info-fold-card info-guide-card room-venue-detail" aria-labelledby="room-detail-title-whale-karaoke-mokpo" tabindex="-1">
-<h2 id="room-detail-title-whale-karaoke-mokpo">고래노래방</h2>
-<p>목포</p><p>이전 등록 · 현재 영업 미확인</p>
-<div class="room-venue-detail__actions"><a href="https://map.kakao.com/link/search/%EA%B3%A0%EB%9E%98%EB%85%B8%EB%9E%98%EB%B0%A9%20%EB%AA%A9%ED%8F%AC" target="_blank" rel="noopener noreferrer">지도 검색 ↗</a><a href="#venue-whale-karaoke-mokpo">목록으로</a></div>
-</section>
-<section id="room-detail-seven-coin-sangmu" class="info-fold-card info-guide-card room-venue-detail" aria-labelledby="room-detail-title-seven-coin-sangmu" tabindex="-1">
-<h2 id="room-detail-title-seven-coin-sangmu">세븐코인노래방 광주상무점</h2>
-<p>광주 서구 상무지구</p><p>이전 등록 · 현재 영업 미확인</p>
-<div class="room-venue-detail__actions"><a href="https://map.kakao.com/link/search/%EC%84%B8%EB%B8%90%EC%BD%94%EC%9D%B8%EB%85%B8%EB%9E%98%EB%B0%A9%20%EA%B4%91%EC%A3%BC%EC%83%81%EB%AC%B4%EC%A0%90%20%EA%B4%91%EC%A3%BC%20%EC%83%81%EB%AC%B4%EC%A7%80%EA%B5%AC" target="_blank" rel="noopener noreferrer">지도 검색 ↗</a><a href="#venue-seven-coin-sangmu">목록으로</a></div>
-</section>
-<section id="room-detail-coin-singer-sangmu" class="info-fold-card info-guide-card room-venue-detail" aria-labelledby="room-detail-title-coin-singer-sangmu" tabindex="-1">
-<h2 id="room-detail-title-coin-singer-sangmu">코인싱어노래방</h2>
-<p>광주 서구 상무지구</p><p>이전 등록 · 현재 영업 미확인</p>
-<div class="room-venue-detail__actions"><a href="https://map.kakao.com/link/search/%EC%BD%94%EC%9D%B8%EC%8B%B1%EC%96%B4%EB%85%B8%EB%9E%98%EB%B0%A9%20%EA%B4%91%EC%A3%BC%20%EC%83%81%EB%AC%B4%EC%A7%80%EA%B5%AC" target="_blank" rel="noopener noreferrer">지도 검색 ↗</a><a href="#venue-coin-singer-sangmu">목록으로</a></div>
-</section>
-<section id="room-detail-rockhue-theme-cheomdan" class="info-fold-card info-guide-card room-venue-detail" aria-labelledby="room-detail-title-rockhue-theme-cheomdan" tabindex="-1">
-<h2 id="room-detail-title-rockhue-theme-cheomdan">락휴 테마파크</h2>
-<p>광주 광산구 첨단지구</p><p>이전 등록 · 현재 영업 미확인</p>
-<div class="room-venue-detail__actions"><a href="https://map.kakao.com/link/search/%EB%9D%BD%ED%9C%B4%20%ED%85%8C%EB%A7%88%ED%8C%8C%ED%81%AC%20%EA%B4%91%EC%A3%BC%20%EC%B2%A8%EB%8B%A8%EC%A7%80%EA%B5%AC" target="_blank" rel="noopener noreferrer">지도 검색 ↗</a><a href="#venue-rockhue-theme-cheomdan">목록으로</a></div>
-</section>
-<section id="room-detail-heart-coin-mokpo" class="info-fold-card info-guide-card room-venue-detail" aria-labelledby="room-detail-title-heart-coin-mokpo" tabindex="-1">
-<h2 id="room-detail-title-heart-coin-mokpo">심쿵코인노래방 (목포)</h2>
-<p>목포</p><p>이전 등록 · 현재 영업 미확인</p>
-<div class="room-venue-detail__actions"><a href="https://map.kakao.com/link/search/%EC%8B%AC%EC%BF%B5%EC%BD%94%EC%9D%B8%EB%85%B8%EB%9E%98%EB%B0%A9%20%EB%AA%A9%ED%8F%AC" target="_blank" rel="noopener noreferrer">지도 검색 ↗</a><a href="#venue-heart-coin-mokpo">목록으로</a></div>
-</section>
-<section id="room-detail-kingkong-song-pub" class="info-fold-card info-guide-card room-venue-detail" aria-labelledby="room-detail-title-kingkong-song-pub" tabindex="-1">
-<h2 id="room-detail-title-kingkong-song-pub">술마시는킹콩노래방</h2>
-<p>광주 북구 신안동·유동</p><p>이전 등록 · 현재 영업 미확인</p>
-<div class="room-venue-detail__actions"><a href="https://map.kakao.com/link/search/%EC%88%A0%EB%A7%88%EC%8B%9C%EB%8A%94%ED%82%B9%EC%BD%A9%EB%85%B8%EB%9E%98%EB%B0%A9%20%EA%B4%91%EC%A3%BC%20%EC%8B%A0%EC%95%88%EB%8F%99" target="_blank" rel="noopener noreferrer">지도 검색 ↗</a><a href="#venue-kingkong-song-pub">목록으로</a></div>
-</section>
 <div class="info-panel-stack"><section aria-label="룸소주방·룸쏘주방 관련 기사게시판" class="home-bbs-preview regional-bbs-preview info-fold-card info-bbs-card"><details class="bbs-preview-fold"><summary><span class="bbs-preview-fold__title">BBS 기사게시판</span><span aria-hidden="true" class="bbs-preview-fold__action">보기</span></summary><div class="bbs-preview-fold__content"><div class="home-bbs-head"><div><p>룸소주방·룸쏘주방 관련 기사가 등록되면 이 영역에서 확인할 수 있습니다.</p></div></div><div class="home-bbs-list"><p>현재 등록된 룸소주방·룸쏘주방 관련 BBS 기사가 없습니다.</p></div></div></details></section><section class="info-map-card" map=""><h2>위치 안내 지도</h2>
 <a aria-label="룸소주방 지도 새 창으로 열기" class="map-preview-card" href="/map/room/" rel="noopener" target="_blank" title="룸소주방 지도 새 창으로 열기">
 <span aria-hidden="true" class="map-preview-card__visual"><img alt="" decoding="async" height="849" loading="lazy" src="../../img/roommap-cyberpunk-20260911.png" alt="상무지구 룸소주방 안내 이미지" width="1852"/></span>
@@ -610,7 +542,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
 <!-- 광주버블여지도 공중 부양형 외곽 프레임: 디자인 전용, 클릭 및 스크롤 비차단 -->
 <div id="bubble-viewport-frame" aria-hidden="true" role="presentation"><span class="bubble-gloss-top"></span><span class="bubble-gloss-left"></span><span class="bubble-frame-corner tl"></span><span class="bubble-frame-corner tr"></span><span class="bubble-frame-corner bl"></span><span class="bubble-frame-corner br"></span></div>
-</body>
+<script>if(location.hash.startsWith('#room-detail-')){const link=document.getElementById('venue-'+location.hash.slice(13))?.querySelector('.room-more');if(link)location.replace(link.href)}</script></body>
 </html>
 
 

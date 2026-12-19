@@ -230,12 +230,13 @@ if(!home.includes('js/home-region-preview.js'))home=home.replace('</body>','<scr
 else home=home.replace(/js\/home-region-preview\.js\?v=[^"']+/g,'js/home-region-preview.js?v=20261108-v11');
 write('index.html',removeLandingPromotions(home));
 
+const roomMap=json('data/room-map.json');
 const mapRows=venues.map(v=>({name:v.name,area:v.area,address:displayAddress(v),addressStatus:pinAddressStatus(v),lat:v.lat,lng:v.lng,url:v.detailUrl,slug:v.slug,board:v.board,phone:v.phone,image:v.image,addressVerified:!!v.businessLocationVerified,buildingAddressCrosschecked:!!v.buildingAddressCrosschecked,addressSearchText:v.addressSearchText||'',pinKind:v.pinKind||'none',locationStatus:v.coordinateStatus,pinAddress:pinFor(v)}));
 for(const board of ['index',...Object.keys(regions),'room']){
  const file=board==='index'?'map/index.html':`map/${board}/index.html`;
  if(!fs.existsSync(path.join(root,file)))continue;
- const r=regions[board],items=board==='index'?venues:forBoard(board);
- let s=read(file).replace(/const places=\[[\s\S]*?\];/,`const places=${serial(mapRows)};`);
+ const r=regions[board],items=board==='room'?roomMap:board==='index'?venues:forBoard(board);
+ let s=read(file).replace(/const places=\[[\s\S]*?\];/,`const places=${serial(board==='room'?[...mapRows,...roomMap]:mapRows)};`);
  s=s.replace(/const initialRegionSlugs=[\s\S]*?;/,`const initialRegionSlugs=${board==='index'?'null':serial(items.map(v=>v.slug))};`);
  const label=r?.label||(board==='index'?'전체 지역':'룸소주방');
  s=s.replace(/(<h1 class="panel-title"[^>]*>)[^<]*/,'$1'+esc(label)+' 지도 · 업소 ');
