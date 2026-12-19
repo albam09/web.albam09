@@ -333,6 +333,75 @@ main section[title] > p:not(.hero-keyline), section[title] > p:not(.hero-keyline
 <link rel="stylesheet" href="../../css/albam09-v5-mobile-frame-fix-20261104.css?v=20261104-v6tworows-venues" data-albam09-mobile-frame-v5="1">
 <link rel="stylesheet" href="../../css/albam09-v9-final.css?v=20261108-v9-verified-address-safe" data-ab09-v9="1">
 <link rel="stylesheet" href="/css/albam09-v12-ui.css?v=20261109-v12">
+<style>
+
+/* ===== 업소 목록 썸네일 패치: 각 업소 1번 이미지 노출 ===== */
+main section[list] div[wrapper] ul {
+  overflow: hidden;
+  min-height: 230px;
+  padding: 0 0 14px;
+}
+main section[list] div[wrapper] ul h3 {
+  width: calc(100% - 24px);
+  margin: 14px 12px 10px;
+  position: relative;
+  z-index: 1;
+}
+main section[list] div[wrapper] ul a.place-thumb-link {
+  display: block;
+  width: calc(100% - 20px);
+  height: 145px;
+  margin: 0 10px 0;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #fafafa;
+  border: 1px solid #f1f1f1;
+  text-decoration: none;
+}
+main section[list] div[wrapper] ul a.place-thumb-link:hover {
+  text-decoration: none;
+  border-color: rgba(147,73,255,.28);
+  box-shadow: 0 6px 18px rgba(0,0,0,.08);
+}
+main section[list] div[wrapper] ul .place-list-thumb {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  background: #fff;
+}
+main section[list] div[wrapper] ul .place-thumb-empty {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  font-size: .88rem;
+  color: #8a8a8a;
+  background: linear-gradient(135deg,#fbfbfb,#f3f3f3);
+}
+@media (max-width: 780px) {
+  main section[list] div[wrapper] ul { min-height: 210px; }
+  main section[list] div[wrapper] ul a.place-thumb-link { height: 128px; }
+}
+@media (max-width: 500px) {
+  main section[list] div[wrapper] ul { min-height: 185px; padding-bottom: 10px; }
+  main section[list] div[wrapper] ul h3 { width: calc(100% - 16px); margin: 10px 8px 8px; font-size: 1rem; }
+  main section[list] div[wrapper] ul a.place-thumb-link { width: calc(100% - 12px); height: 105px; margin: 0 6px; border-radius: 8px; }
+}
+
+</style>
+<style id="albam09-place-card-theme-20260904">
+/* 20260904: 지역페이지 업소 카드만 사이트 보라·핑크 테마에 맞춘 밝은 디자인 */
+main section[list] div[wrapper] ul{position:relative;background:linear-gradient(155deg,#fff 0%,#fbf6ff 58%,#fff4fb 100%)!important;border:1px solid rgba(145,74,214,.20)!important;box-shadow:0 12px 28px rgba(96,42,130,.12)!important;border-radius:20px!important;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease!important;}
+main section[list] div[wrapper] ul::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,#8d5cff,#d74aa8,#ff6b8d);z-index:2;}
+main section[list] div[wrapper] ul:hover{transform:translateY(-3px);border-color:rgba(145,74,214,.34)!important;box-shadow:0 16px 34px rgba(96,42,130,.18)!important;}
+main section[list] div[wrapper] ul h3 a{color:#70289a!important;text-shadow:none!important;}
+main section[list] div[wrapper] ul a.place-thumb-link{background:linear-gradient(135deg,#f8f1ff,#fff)!important;border:1px solid rgba(145,74,214,.16)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.7)!important;}
+main section[list] div[wrapper] ul .place-list-thumb{background:linear-gradient(135deg,#f8f1ff,#fff8fc)!important;}
+@media(max-width:500px){main section[list] div[wrapper] ul{border-radius:16px!important;}}
+</style>
 </head>
 <body data-current-page="room" class="ui-unified-page">
 <div aria-label="상단 광고 배너 영역" class="top-ad-zone" data-top-ad-zone="true"><div class="top-ad-grid"><div aria-label="광고 배너 1 자리" class="top-ad-slot" data-ad-position="top-1" data-ad-slot="1" data-ad-type="liquor-recruit"><div class="top-ad-recruit top-ad-recruit--liquor"><div class="top-ad-recruit__left"><div class="top-ad-recruit__eyebrow">AD PARTNER</div><div class="top-ad-recruit__title">주류회사 광고모집</div><div class="top-ad-recruit__sub">주류 브랜드 · 유통사 · 지역 제휴 배너 모집</div></div><div aria-hidden="true" class="top-ad-recruit__icon">🥂</div></div></div><div aria-label="광고 배너 2 자리" class="top-ad-slot" data-ad-position="top-2" data-ad-slot="2" data-ad-type="fruit-recruit"><div class="top-ad-recruit top-ad-recruit--fruit"><div class="top-ad-recruit__left"><div class="top-ad-recruit__eyebrow">PARTNERSHIP</div><div class="top-ad-recruit__title">과일 제휴 광고모집</div><div class="top-ad-recruit__sub">과일 · 안주 · 식자재 업체 제휴 배너 모집</div></div><div aria-hidden="true" class="top-ad-recruit__icon">🍓</div></div></div></div></div><header class="site-menu-host">
@@ -368,22 +437,35 @@ main section[title] > p:not(.hero-keyline), section[title] > p:not(.hero-keyline
 <section list="">
 <h2 id="spots">룸소주방 가게 목록</h2>
 <div wrapper="">
-<ul id="venue-daily-room-gwangju" class="room-directory-card" style="white-space:normal;overflow-wrap:anywhere" aria-labelledby="room-name-daily-room-gwangju">
-<li><h3 id="room-name-daily-room-gwangju">데일리 룸소주방 광주본점</h3></li>
-<li>상무지구 · 치평동</li>
-<li>광주 서구 시청로56번길 23, 3층</li>
-<li><a href="tel:050713963001">전화 0507-1396-3001</a></li>
-<li><a href="https://map.kakao.com/link/search/%EA%B4%91%EC%A3%BC%20%EC%84%9C%EA%B5%AC%20%EC%8B%9C%EC%B2%AD%EB%A1%9C56%EB%B2%88%EA%B8%B8%2023" target="_blank" rel="noopener noreferrer" aria-label="데일리 룸소주방 광주본점 건물 주소 카카오맵에서 보기">지도 보기 ↗</a></li>
-</ul>
-<ul id="venue-orange-room-yongbong" class="room-directory-card" style="white-space:normal;overflow-wrap:anywhere" aria-labelledby="room-name-orange-room-yongbong">
-<li><h3 id="room-name-orange-room-yongbong">오렌지룸소주방</h3></li>
-<li>용봉동 · 전대 후문 일대</li>
-<li>광주 북구 저불로 60, 3층</li>
-<li><a href="https://map.kakao.com/link/search/%EA%B4%91%EC%A3%BC%20%EB%B6%81%EA%B5%AC%20%EC%A0%80%EB%B6%88%EB%A1%9C%2060" target="_blank" rel="noopener noreferrer" aria-label="오렌지룸소주방 건물 주소 카카오맵에서 보기">지도 보기 ↗</a></li>
-</ul>
+<ul id="venue-daily-room-gwangju"><li class="venue-list-a11y-item"><h3><a href="https://map.kakao.com/link/search/%EA%B4%91%EC%A3%BC%20%EC%84%9C%EA%B5%AC%20%EC%8B%9C%EC%B2%AD%EB%A1%9C56%EB%B2%88%EA%B8%B8%2023" target="_blank" rel="noopener noreferrer">데일리 룸소주방 광주본점</a></h3><a class="place-thumb-link" aria-label="데일리 룸소주방 광주본점 카카오맵 건물 주소" href="https://map.kakao.com/link/search/%EA%B4%91%EC%A3%BC%20%EC%84%9C%EA%B5%AC%20%EC%8B%9C%EC%B2%AD%EB%A1%9C56%EB%B2%88%EA%B8%B8%2023" target="_blank" rel="noopener noreferrer"><img class="place-list-thumb" src="/thumbs/venues/daily-room-gwangju-20261208.webp" alt="" loading="lazy" decoding="async" width="960" height="640"/></a></li></ul>
+<ul id="venue-orange-room-yongbong"><li class="venue-list-a11y-item"><h3><a href="https://map.kakao.com/link/search/%EA%B4%91%EC%A3%BC%20%EB%B6%81%EA%B5%AC%20%EC%A0%80%EB%B6%88%EB%A1%9C%2060" target="_blank" rel="noopener noreferrer">오렌지룸소주방</a></h3><a class="place-thumb-link" aria-label="오렌지룸소주방 카카오맵 건물 주소" href="https://map.kakao.com/link/search/%EA%B4%91%EC%A3%BC%20%EB%B6%81%EA%B5%AC%20%EC%A0%80%EB%B6%88%EB%A1%9C%2060" target="_blank" rel="noopener noreferrer"><img class="place-list-thumb" src="/thumbs/venues/orange-room-yongbong-20261208.webp" alt="" loading="lazy" decoding="async" width="960" height="640"/></a></li></ul>
 <div aria-label="무료제휴 문의" class="partner-contact-card index-partner-contact-card" data-partner-contact="telegram"><span class="index-partner-contact-card__title">무료제휴 문의</span><span aria-hidden="true" class="index-partner-contact-card__divider"></span><a class="index-partner-contact-card__sub index-partner-contact-card__email" href="mailto:groogaolove@gmail.com">groogaolove@gmail.com</a><a class="index-partner-contact-card__sub partner-telegram-link" href="https://t.me/medic0111" rel="noopener" target="_blank">텔레그램 @medic0111</a></div>
 </div>
+<p>데일리 룸소주방 광주본점: <a href="tel:050713963001">0507-1396-3001</a></p>
+<p>업소 카드의 이미지는 실제 사진이 아닌 안내용 일러스트입니다.</p>
 </section>
+<section aria-label="이전 등록 업소 안내">
+<h2>이전 등록 업소 (11곳)</h2>
+<p>이전 목록에 함께 있던 다른 업종입니다. 현재 영업 여부는 확인되지 않았으며, 카드를 누르면 카카오맵에서 상호를 검색합니다.</p>
+</section>
+<section list="" aria-labelledby="room-archive-karaoke"><h2 id="room-archive-karaoke">노래방·노래연습장</h2><div wrapper="">
+<ul id="venue-global-karaoke-sangmu"><li class="venue-list-a11y-item"><h3><a href="https://map.kakao.com/link/search/%EA%B8%80%EB%A1%9C%EB%B2%8C%EB%85%B8%EB%9E%98%EB%B0%A9%20%EA%B4%91%EC%A3%BC%20%EC%83%81%EB%AC%B4%EC%A7%80%EA%B5%AC" target="_blank" rel="noopener noreferrer">글로벌노래방</a></h3><a class="place-thumb-link" aria-label="글로벌노래방 카카오맵 업소명 검색" href="https://map.kakao.com/link/search/%EA%B8%80%EB%A1%9C%EB%B2%8C%EB%85%B8%EB%9E%98%EB%B0%A9%20%EA%B4%91%EC%A3%BC%20%EC%83%81%EB%AC%B4%EC%A7%80%EA%B5%AC" target="_blank" rel="noopener noreferrer"><img class="place-list-thumb" src="/thumbs/venues/global-karaoke-sangmu-20261208.webp" alt="" loading="lazy" decoding="async" width="960" height="640"/></a></li></ul>
+<ul id="venue-gwangcheon-karaoke"><li class="venue-list-a11y-item"><h3><a href="https://map.kakao.com/link/search/%EA%B4%91%EC%B2%9C%EB%85%B8%EB%9E%98%EB%B0%A9%20%EA%B4%91%EC%A3%BC%20%EA%B4%91%EC%B2%9C%EB%8F%99" target="_blank" rel="noopener noreferrer">광천노래방 (광천노래연습장)</a></h3><a class="place-thumb-link" aria-label="광천노래방 (광천노래연습장) 카카오맵 업소명 검색" href="https://map.kakao.com/link/search/%EA%B4%91%EC%B2%9C%EB%85%B8%EB%9E%98%EB%B0%A9%20%EA%B4%91%EC%A3%BC%20%EA%B4%91%EC%B2%9C%EB%8F%99" target="_blank" rel="noopener noreferrer"><img class="place-list-thumb" src="/thumbs/venues/gwangcheon-karaoke-20261208.webp" alt="" loading="lazy" decoding="async" width="960" height="640"/></a></li></ul>
+<ul id="venue-lotto-karaoke-sinan"><li class="venue-list-a11y-item"><h3><a href="https://map.kakao.com/link/search/%EB%A1%9C%EB%98%90%EB%85%B8%EB%9E%98%EB%B0%A9%20%EA%B4%91%EC%A3%BC%20%EC%8B%A0%EC%95%88%EB%8F%99" target="_blank" rel="noopener noreferrer">로또노래방</a></h3><a class="place-thumb-link" aria-label="로또노래방 카카오맵 업소명 검색" href="https://map.kakao.com/link/search/%EB%A1%9C%EB%98%90%EB%85%B8%EB%9E%98%EB%B0%A9%20%EA%B4%91%EC%A3%BC%20%EC%8B%A0%EC%95%88%EB%8F%99" target="_blank" rel="noopener noreferrer"><img class="place-list-thumb" src="/thumbs/venues/lotto-karaoke-sinan-20261208.webp" alt="" loading="lazy" decoding="async" width="960" height="640"/></a></li></ul>
+<ul id="venue-jilleo-karaoke-yongbong"><li class="venue-list-a11y-item"><h3><a href="https://map.kakao.com/link/search/%EC%A7%88%EB%9F%AC%EB%85%B8%EB%9E%98%EB%B0%A9%20%EA%B4%91%EC%A3%BC%20%EC%9A%A9%EB%B4%89%EB%8F%99" target="_blank" rel="noopener noreferrer">질러노래방</a></h3><a class="place-thumb-link" aria-label="질러노래방 카카오맵 업소명 검색" href="https://map.kakao.com/link/search/%EC%A7%88%EB%9F%AC%EB%85%B8%EB%9E%98%EB%B0%A9%20%EA%B4%91%EC%A3%BC%20%EC%9A%A9%EB%B4%89%EB%8F%99" target="_blank" rel="noopener noreferrer"><img class="place-list-thumb" src="/thumbs/venues/jilleo-karaoke-yongbong-20261208.webp" alt="" loading="lazy" decoding="async" width="960" height="640"/></a></li></ul>
+<ul id="venue-fun-karaoke-yongbong"><li class="venue-list-a11y-item"><h3><a href="https://map.kakao.com/link/search/%ED%8E%80%EB%85%B8%EB%9E%98%EB%B0%A9%20%EA%B4%91%EC%A3%BC%20%EC%9A%A9%EB%B4%89%EB%8F%99" target="_blank" rel="noopener noreferrer">펀노래방</a></h3><a class="place-thumb-link" aria-label="펀노래방 카카오맵 업소명 검색" href="https://map.kakao.com/link/search/%ED%8E%80%EB%85%B8%EB%9E%98%EB%B0%A9%20%EA%B4%91%EC%A3%BC%20%EC%9A%A9%EB%B4%89%EB%8F%99" target="_blank" rel="noopener noreferrer"><img class="place-list-thumb" src="/thumbs/venues/fun-karaoke-yongbong-20261208.webp" alt="" loading="lazy" decoding="async" width="960" height="640"/></a></li></ul>
+<ul id="venue-whale-karaoke-mokpo"><li class="venue-list-a11y-item"><h3><a href="https://map.kakao.com/link/search/%EA%B3%A0%EB%9E%98%EB%85%B8%EB%9E%98%EB%B0%A9%20%EB%AA%A9%ED%8F%AC" target="_blank" rel="noopener noreferrer">고래노래방</a></h3><a class="place-thumb-link" aria-label="고래노래방 카카오맵 업소명 검색" href="https://map.kakao.com/link/search/%EA%B3%A0%EB%9E%98%EB%85%B8%EB%9E%98%EB%B0%A9%20%EB%AA%A9%ED%8F%AC" target="_blank" rel="noopener noreferrer"><img class="place-list-thumb" src="/thumbs/venues/whale-karaoke-mokpo-20261208.webp" alt="" loading="lazy" decoding="async" width="960" height="640"/></a></li></ul>
+</div></section>
+<section list="" aria-labelledby="room-archive-coin"><h2 id="room-archive-coin">코인노래방·테마파크</h2><div wrapper="">
+<ul id="venue-seven-coin-sangmu"><li class="venue-list-a11y-item"><h3><a href="https://map.kakao.com/link/search/%EC%84%B8%EB%B8%90%EC%BD%94%EC%9D%B8%EB%85%B8%EB%9E%98%EB%B0%A9%20%EA%B4%91%EC%A3%BC%EC%83%81%EB%AC%B4%EC%A0%90%20%EA%B4%91%EC%A3%BC%20%EC%83%81%EB%AC%B4%EC%A7%80%EA%B5%AC" target="_blank" rel="noopener noreferrer">세븐코인노래방 광주상무점</a></h3><a class="place-thumb-link" aria-label="세븐코인노래방 광주상무점 카카오맵 업소명 검색" href="https://map.kakao.com/link/search/%EC%84%B8%EB%B8%90%EC%BD%94%EC%9D%B8%EB%85%B8%EB%9E%98%EB%B0%A9%20%EA%B4%91%EC%A3%BC%EC%83%81%EB%AC%B4%EC%A0%90%20%EA%B4%91%EC%A3%BC%20%EC%83%81%EB%AC%B4%EC%A7%80%EA%B5%AC" target="_blank" rel="noopener noreferrer"><img class="place-list-thumb" src="/thumbs/venues/gwangju-sangmu-seven-coin-karaoke.webp" alt="" loading="lazy" decoding="async" width="960" height="640"/></a></li></ul>
+<ul id="venue-coin-singer-sangmu"><li class="venue-list-a11y-item"><h3><a href="https://map.kakao.com/link/search/%EC%BD%94%EC%9D%B8%EC%8B%B1%EC%96%B4%EB%85%B8%EB%9E%98%EB%B0%A9%20%EA%B4%91%EC%A3%BC%20%EC%83%81%EB%AC%B4%EC%A7%80%EA%B5%AC" target="_blank" rel="noopener noreferrer">코인싱어노래방</a></h3><a class="place-thumb-link" aria-label="코인싱어노래방 카카오맵 업소명 검색" href="https://map.kakao.com/link/search/%EC%BD%94%EC%9D%B8%EC%8B%B1%EC%96%B4%EB%85%B8%EB%9E%98%EB%B0%A9%20%EA%B4%91%EC%A3%BC%20%EC%83%81%EB%AC%B4%EC%A7%80%EA%B5%AC" target="_blank" rel="noopener noreferrer"><img class="place-list-thumb" src="/thumbs/venues/coin-singer-sangmu-20261208.webp" alt="" loading="lazy" decoding="async" width="960" height="640"/></a></li></ul>
+<ul id="venue-rockhue-theme-cheomdan"><li class="venue-list-a11y-item"><h3><a href="https://map.kakao.com/link/search/%EB%9D%BD%ED%9C%B4%20%ED%85%8C%EB%A7%88%ED%8C%8C%ED%81%AC%20%EA%B4%91%EC%A3%BC%20%EC%B2%A8%EB%8B%A8%EC%A7%80%EA%B5%AC" target="_blank" rel="noopener noreferrer">락휴 테마파크</a></h3><a class="place-thumb-link" aria-label="락휴 테마파크 카카오맵 업소명 검색" href="https://map.kakao.com/link/search/%EB%9D%BD%ED%9C%B4%20%ED%85%8C%EB%A7%88%ED%8C%8C%ED%81%AC%20%EA%B4%91%EC%A3%BC%20%EC%B2%A8%EB%8B%A8%EC%A7%80%EA%B5%AC" target="_blank" rel="noopener noreferrer"><img class="place-list-thumb" src="/thumbs/venues/rockhue-theme-cheomdan-20261208.webp" alt="" loading="lazy" decoding="async" width="960" height="640"/></a></li></ul>
+<ul id="venue-heart-coin-mokpo"><li class="venue-list-a11y-item"><h3><a href="https://map.kakao.com/link/search/%EC%8B%AC%EC%BF%B5%EC%BD%94%EC%9D%B8%EB%85%B8%EB%9E%98%EB%B0%A9%20%EB%AA%A9%ED%8F%AC" target="_blank" rel="noopener noreferrer">심쿵코인노래방 (목포)</a></h3><a class="place-thumb-link" aria-label="심쿵코인노래방 (목포) 카카오맵 업소명 검색" href="https://map.kakao.com/link/search/%EC%8B%AC%EC%BF%B5%EC%BD%94%EC%9D%B8%EB%85%B8%EB%9E%98%EB%B0%A9%20%EB%AA%A9%ED%8F%AC" target="_blank" rel="noopener noreferrer"><img class="place-list-thumb" src="/thumbs/venues/heart-coin-mokpo-20261208.webp" alt="" loading="lazy" decoding="async" width="960" height="640"/></a></li></ul>
+</div></section>
+<section list="" aria-labelledby="room-archive-pub"><h2 id="room-archive-pub">노래주점</h2><div wrapper="">
+<ul id="venue-kingkong-song-pub"><li class="venue-list-a11y-item"><h3><a href="https://map.kakao.com/link/search/%EC%88%A0%EB%A7%88%EC%8B%9C%EB%8A%94%ED%82%B9%EC%BD%A9%EB%85%B8%EB%9E%98%EB%B0%A9%20%EA%B4%91%EC%A3%BC%20%EC%8B%A0%EC%95%88%EB%8F%99" target="_blank" rel="noopener noreferrer">술마시는킹콩노래방</a></h3><a class="place-thumb-link" aria-label="술마시는킹콩노래방 카카오맵 업소명 검색" href="https://map.kakao.com/link/search/%EC%88%A0%EB%A7%88%EC%8B%9C%EB%8A%94%ED%82%B9%EC%BD%A9%EB%85%B8%EB%9E%98%EB%B0%A9%20%EA%B4%91%EC%A3%BC%20%EC%8B%A0%EC%95%88%EB%8F%99" target="_blank" rel="noopener noreferrer"><img class="place-list-thumb" src="/thumbs/venues/kingkong-song-pub-20261208.webp" alt="" loading="lazy" decoding="async" width="960" height="640"/></a></li></ul>
+</div></section>
+
 <div class="info-panel-stack"><section aria-label="룸소주방·룸쏘주방 관련 기사게시판" class="home-bbs-preview regional-bbs-preview info-fold-card info-bbs-card"><details class="bbs-preview-fold"><summary><span class="bbs-preview-fold__title">BBS 기사게시판</span><span aria-hidden="true" class="bbs-preview-fold__action">보기</span></summary><div class="bbs-preview-fold__content"><div class="home-bbs-head"><div><p>룸소주방·룸쏘주방 관련 기사가 등록되면 이 영역에서 확인할 수 있습니다.</p></div></div><div class="home-bbs-list"><p>현재 등록된 룸소주방·룸쏘주방 관련 BBS 기사가 없습니다.</p></div></div></details></section><section class="info-map-card" map=""><h2>위치 안내 지도</h2>
 <a aria-label="룸소주방 지도 새 창으로 열기" class="map-preview-card" href="/map/room/" rel="noopener" target="_blank" title="룸소주방 지도 새 창으로 열기">
 <span aria-hidden="true" class="map-preview-card__visual"><img alt="" decoding="async" height="849" loading="lazy" src="../../img/roommap-cyberpunk-20260911.png" alt="상무지구 룸소주방 안내 이미지" width="1852"/></span>
