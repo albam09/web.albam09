@@ -1,0 +1,621 @@
+{
+  "source": "네이버 플레이스 검색",
+  "collectedAt": "2026-12-20",
+  "items": [
+    {
+      "id": "2042692445",
+      "slug": "party-naver-2042692445",
+      "name": "감성파티룸 더프라이빗 위메이드스토리 광주",
+      "category": "장소대여",
+      "region": "전남광주 북구 우산동",
+      "address": "광주광역시 북구 중문로 79 3층 감성파티룸 더프라이빗 위메이드스토리 광주",
+      "lat": 35.1796768,
+      "lng": 126.9204461,
+      "source": "https://map.naver.com/p/entry/place/2042692445?placePath=%252Fhome%253Fentry%253Dpll&searchType=place&lng=126.9204461&lat=35.1796768",
+      "sourceImage": "https://search.pstatic.net/common/?autoRotate=true&quality=100&type=f640_380&src=https%3A%2F%2Fnaverbooking-phinf.pstatic.net%2F20251120_109%2F1763623153976WrHRA_JPEG%2Fimage.jpg",
+      "image": "/thumbs/venues/naver-party-2042692445.jpg",
+      "gallery": [
+        "/thumbs/venues/naver-party-2042692445.jpg"
+      ],
+      "naverHoursObserved": "24시간 영업연중무휴"
+    },
+    {
+      "id": "1895425430",
+      "slug": "party-naver-1895425430",
+      "name": "게임 파티룸 지피 동명점",
+      "category": "장소대여",
+      "region": "전남광주 동구 동명동",
+      "address": "광주광역시 동구 장동로 41 3층",
+      "lat": 35.1476184,
+      "lng": 126.926254,
+      "source": "https://map.naver.com/p/entry/place/1895425430?placePath=%252Fhome%253Fentry%253Dpll&searchType=place&lng=126.9262540&lat=35.1476184",
+      "sourceImage": "https://search.pstatic.net/common/?autoRotate=true&quality=100&type=f640_380&src=https%3A%2F%2Fldb-phinf.pstatic.net%2F20230830_143%2F16933996110634ahGc_JPEG%2F%25B0%25D4%25C0%25D3%25C6%25C4%25C6%25BC%25B7%25EB%25C1%25F6%25C7%25C7%25B5%25BF%25B8%25ED%25C1%25A1_%25B0%25C5%25BD%25C7%25BF%25EC%25C3%25F8.jpg",
+      "image": "/thumbs/venues/naver-party-1895425430.jpg",
+      "gallery": [
+        "/thumbs/venues/naver-party-1895425430.jpg"
+      ],
+      "naverHoursObserved": "24시간 영업연중무휴"
+    },
+    {
+      "id": "1969128168",
+      "slug": "party-naver-1969128168",
+      "name": "스테이위로 파티룸광주",
+      "category": "장소대여",
+      "region": "전남광주 남구 양림동",
+      "address": "광주광역시 남구 백서로 71 2층",
+      "lat": 35.1389206,
+      "lng": 126.915419,
+      "source": "https://map.naver.com/p/entry/place/1969128168?placePath=%252Fhome%253Fentry%253Dpll&searchType=place&lng=126.9154190&lat=35.1389206",
+      "sourceImage": "https://search.pstatic.net/common/?autoRotate=true&quality=100&type=f640_380&src=https%3A%2F%2Fldb-phinf.pstatic.net%2F20210114_289%2F1610632640685oNJbG_JPEG%2FCjlOeL6dXSkDivSxF835Y61V.jpg",
+      "image": "/thumbs/venues/naver-party-1969128168.jpg",
+      "gallery": [
+        "/thumbs/venues/naver-party-1969128168.jpg"
+      ],
+      "naverHoursObserved": "24시간 영업연중무휴"
+    },
+    {
+      "id": "1033375904",
+      "slug": "party-naver-1033375904",
+      "name": "파티룸 어반클래식 광주점",
+      "category": "장소대여",
+      "region": "전남광주 북구 용봉동",
+      "address": "광주광역시 북구 우치로90번길 6 3층",
+      "lat": 35.1754194,
+      "lng": 126.9129442,
+      "source": "https://map.naver.com/p/entry/place/1033375904?placePath=%252Fhome%253Fentry%253Dpll&searchType=place&lng=126.9129442&lat=35.1754194",
+      "sourceImage": "https://search.pstatic.net/common/?autoRotate=true&quality=100&type=f640_380&src=https%3A%2F%2Fnaverbooking-phinf.pstatic.net%2F20260331_262%2F1774965671995Nbasz_PNG%2Fimage.png",
+      "image": "/thumbs/venues/naver-party-1033375904.jpg",
+      "gallery": [
+        "/thumbs/venues/naver-party-1033375904.jpg"
+      ],
+      "naverHoursObserved": "24시간 영업연중무휴"
+    },
+    {
+      "id": "2077266742",
+      "slug": "party-naver-2077266742",
+      "name": "코지가든 파티룸",
+      "category": "장소대여",
+      "region": "전남광주 동구 궁동",
+      "address": "광주광역시 동구 예술길15번길 4-1 2층",
+      "lat": 35.1505298,
+      "lng": 126.9184921,
+      "source": "https://map.naver.com/p/entry/place/2077266742?placePath=%252Fhome%253Fentry%253Dpll&searchType=place&lng=126.9184921&lat=35.1505298",
+      "sourceImage": "https://search.pstatic.net/common/?autoRotate=true&quality=100&type=f640_380&src=https%3A%2F%2Fldb-phinf.pstatic.net%2F20260323_112%2F1774250205506cY5iY_JPEG%2FKakaoTalk_20260323_161535214_01.jpg",
+      "image": "/thumbs/venues/naver-party-2077266742.jpg",
+      "gallery": [
+        "/thumbs/venues/naver-party-2077266742.jpg"
+      ],
+      "naverHoursObserved": "24시간 영업연중무휴"
+    },
+    {
+      "id": "2060924132",
+      "slug": "party-naver-2060924132",
+      "name": "하이봄",
+      "category": "장소대여",
+      "region": "전남광주 동구 남동",
+      "address": "광주광역시 동구 문화전당로26번길 10-2 3, 4층",
+      "lat": 35.1451359,
+      "lng": 126.920662,
+      "source": "https://map.naver.com/p/entry/place/2060924132?placePath=%252Fhome%253Fentry%253Dpll&searchType=place&lng=126.9206620&lat=35.1451359",
+      "sourceImage": "https://search.pstatic.net/common/?autoRotate=true&quality=100&type=f640_380&src=https%3A%2F%2Fldb-phinf.pstatic.net%2F20251104_256%2F1762236575542CgwDa_JPEG%2FKakaoTalk_20251104_150847152.jpg",
+      "image": "/thumbs/venues/naver-party-2060924132.jpg",
+      "gallery": [
+        "/thumbs/venues/naver-party-2060924132.jpg"
+      ],
+      "naverHoursObserved": "24시간 영업연중무휴"
+    },
+    {
+      "id": "2040090358",
+      "slug": "party-naver-2040090358",
+      "name": "원더플렉스",
+      "category": "장소대여",
+      "region": "전남광주 북구 신안동",
+      "address": "광주광역시 북구 자미로 57 지하1층",
+      "lat": 35.1711593,
+      "lng": 126.9041519,
+      "source": "https://map.naver.com/p/entry/place/2040090358?placePath=%252Fhome%253Fentry%253Dpll&searchType=place&lng=126.9041519&lat=35.1711593",
+      "sourceImage": "https://search.pstatic.net/common/?autoRotate=true&quality=100&type=f640_380&src=https%3A%2F%2Fldb-phinf.pstatic.net%2F20250522_72%2F1747851420641Xfwtr_JPEG%2F1000049086.jpg",
+      "image": "/thumbs/venues/naver-party-2040090358.jpg",
+      "gallery": [
+        "/thumbs/venues/naver-party-2040090358.jpg"
+      ],
+      "naverHoursObserved": "24시간 영업연중무휴"
+    },
+    {
+      "id": "1747015748",
+      "slug": "party-naver-1747015748",
+      "name": "온시즌 광주파티룸",
+      "category": "장소대여",
+      "region": "전남광주 서구 치평동",
+      "address": "광주광역시 서구 상무공원로 14 3층",
+      "lat": 35.1457696,
+      "lng": 126.8434963,
+      "source": "https://map.naver.com/p/entry/place/1747015748?placePath=%252Fhome%253Fentry%253Dpll&searchType=place&lng=126.8434963&lat=35.1457696",
+      "sourceImage": "https://search.pstatic.net/common/?autoRotate=true&quality=100&type=f640_380&src=https%3A%2F%2Fldb-phinf.pstatic.net%2F20231116_268%2F1700071557536iPASp_JPEG%2FKakaoTalk_20231116_025651123.jpg",
+      "image": "/thumbs/venues/naver-party-1747015748.jpg",
+      "gallery": [
+        "/thumbs/venues/naver-party-1747015748.jpg"
+      ],
+      "naverHoursObserved": "영업 중08:00에 영업 종료"
+    },
+    {
+      "id": "2004740255",
+      "slug": "party-naver-2004740255",
+      "name": "프리송",
+      "category": "장소대여",
+      "region": "전남광주 서구 쌍촌동",
+      "address": "광주광역시 서구 상무대로967번길 19 1층",
+      "lat": 35.153379,
+      "lng": 126.8674989,
+      "source": "https://map.naver.com/p/entry/place/2004740255?placePath=%252Fhome%253Fentry%253Dpll&searchType=place&lng=126.8674989&lat=35.1533790",
+      "sourceImage": "https://search.pstatic.net/common/?autoRotate=true&quality=100&type=f640_380&src=https%3A%2F%2Fnaverbooking-phinf.pstatic.net%2F20260826_72%2F1787707903197kh30u_JPEG%2Fimage.jpg",
+      "image": "/thumbs/venues/naver-party-2004740255.jpg",
+      "gallery": [
+        "/thumbs/venues/naver-party-2004740255.jpg"
+      ],
+      "naverHoursObserved": "24시간 영업연중무휴"
+    },
+    {
+      "id": "1207718727",
+      "slug": "party-naver-1207718727",
+      "name": "소담 광주파티룸",
+      "category": "장소대여",
+      "region": "전남광주 북구 오치동",
+      "address": "광주광역시 북구 우치로241번길 6 2층",
+      "lat": 35.1864897,
+      "lng": 126.9047952,
+      "source": "https://map.naver.com/p/entry/place/1207718727?placePath=%252Fhome%253Fentry%253Dpll&searchType=place&lng=126.9047952&lat=35.1864897",
+      "sourceImage": "https://search.pstatic.net/common/?autoRotate=true&quality=100&type=f640_380&src=https%3A%2F%2Fldb-phinf.pstatic.net%2F20251204_127%2F1764778254247IzVaa_JPEG%2F20251203_104223%25281%2529.jpg",
+      "image": "/thumbs/venues/naver-party-1207718727.jpg",
+      "gallery": [
+        "/thumbs/venues/naver-party-1207718727.jpg"
+      ],
+      "naverHoursObserved": "24시간 영업연중무휴"
+    },
+    {
+      "id": "2045184629",
+      "slug": "party-naver-2045184629",
+      "name": "토토로스튜디오",
+      "category": "장소대여",
+      "region": "전남광주 북구 우산동",
+      "address": "광주광역시 북구 평교로 6",
+      "lat": 35.1776788,
+      "lng": 126.924424,
+      "source": "https://map.naver.com/p/entry/place/2045184629?placePath=%252Fhome%253Fentry%253Dpll&searchType=place&lng=126.9244240&lat=35.1776788",
+      "sourceImage": "https://search.pstatic.net/common/?autoRotate=true&quality=100&type=f640_380&src=https%3A%2F%2Fldb-phinf.pstatic.net%2F20251209_211%2F1765239255298keuB0_JPEG%2F1000013496.jpg",
+      "image": "/thumbs/venues/naver-party-2045184629.jpg",
+      "gallery": [
+        "/thumbs/venues/naver-party-2045184629.jpg"
+      ],
+      "naverHoursObserved": "24시간 영업연중무휴"
+    },
+    {
+      "id": "1804470327",
+      "slug": "party-naver-1804470327",
+      "name": "뒹굴파티룸 광주첨단점",
+      "category": "장소대여",
+      "region": "전남광주 광산구 월계동",
+      "address": "광주광역시 광산구 임방울대로800번길 72 대성트위스밸리 2층 211호",
+      "lat": 35.2142919,
+      "lng": 126.8452397,
+      "source": "https://map.naver.com/p/entry/place/1804470327?placePath=%252Fhome%253Fentry%253Dpll&searchType=place&lng=126.8452397&lat=35.2142919",
+      "sourceImage": "https://search.pstatic.net/common/?autoRotate=true&quality=100&type=f640_380&src=https%3A%2F%2Fldb-phinf.pstatic.net%2F20231106_213%2F1699279349011Q2koV_JPEG%2FB658F714-FF89-4DA2-A40B-9496D2F8EF5A.jpeg",
+      "image": "/thumbs/venues/naver-party-1804470327.jpg",
+      "gallery": [
+        "/thumbs/venues/naver-party-1804470327.jpg"
+      ],
+      "naverHoursObserved": "24시간 영업연중무휴"
+    },
+    {
+      "id": "1254323154",
+      "slug": "party-naver-1254323154",
+      "name": "공간1988",
+      "category": "장소대여",
+      "region": "전남광주 북구 중흥동",
+      "address": "광주광역시 북구 서양로 63 지하1층",
+      "lat": 35.1698914,
+      "lng": 126.9081768,
+      "source": "https://map.naver.com/p/entry/place/1254323154?placePath=%252Fhome%253Fentry%253Dpll&searchType=place&lng=126.9081768&lat=35.1698914",
+      "sourceImage": "https://search.pstatic.net/common/?autoRotate=true&quality=100&type=f640_380&src=https%3A%2F%2Fldb-phinf.pstatic.net%2F20231225_250%2F1703495033392oREXc_JPEG%2FP20231118_161356592_0BED6859-0A59-4D24-978B-68CAC0188085.jpeg",
+      "image": "/thumbs/venues/naver-party-1254323154.jpg",
+      "gallery": [
+        "/thumbs/venues/naver-party-1254323154.jpg"
+      ],
+      "naverHoursObserved": "영업 중01:00에 영업 종료"
+    },
+    {
+      "id": "1401752325",
+      "slug": "party-naver-1401752325",
+      "name": "위드유파티룸",
+      "category": "장소대여",
+      "region": "전남광주 서구 풍암동",
+      "address": "광주광역시 서구 풍암1로21번길 15-3 3층",
+      "lat": 35.125923,
+      "lng": 126.879559,
+      "source": "https://map.naver.com/p/entry/place/1401752325?placePath=%252Fhome%253Fentry%253Dpll&searchType=place&lng=126.8795590&lat=35.1259230",
+      "sourceImage": "https://search.pstatic.net/common/?autoRotate=true&quality=100&type=f640_380&src=https%3A%2F%2Fnaverbooking-phinf.pstatic.net%2F20230809_151%2F1691586800457jOhfL_JPEG%2F%25C0%25CC%25B9%25CE%25B1%25D4%25B4%25D4%25C0%25C7_%25B7%25CE%25B0%25ED1.jpg",
+      "image": "/thumbs/venues/naver-party-1401752325-1.jpg",
+      "gallery": [
+        "/thumbs/venues/naver-party-1401752325-1.jpg",
+        "/thumbs/venues/naver-party-1401752325-2.jpg",
+        "/thumbs/venues/naver-party-1401752325-3.jpg"
+      ],
+      "naverHoursObserved": "24시간 영업연중무휴"
+    },
+    {
+      "id": "1039164260",
+      "slug": "party-naver-1039164260",
+      "name": "메리인가든",
+      "category": "장소대여",
+      "region": "전남광주 북구 연제동",
+      "address": "광주광역시 북구 빛고을대로 460 1층",
+      "lat": 35.2028177,
+      "lng": 126.8663076,
+      "source": "https://map.naver.com/p/entry/place/1039164260?placePath=%252Fhome%253Fentry%253Dpll&searchType=place&lng=126.8663076&lat=35.2028177",
+      "sourceImage": null,
+      "image": "/img/roommap-cyberpunk-20260911.png",
+      "gallery": [],
+      "naverHoursObserved": "24시간 영업연중무휴"
+    },
+    {
+      "id": "1754227089",
+      "slug": "party-naver-1754227089",
+      "name": "도담도담키즈파티룸",
+      "category": "장소대여",
+      "region": "전남광주 남구 월산동",
+      "address": "광주광역시 남구 군분로 83 3층 301호",
+      "lat": 35.1404542,
+      "lng": 126.8912028,
+      "source": "https://map.naver.com/p/entry/place/1754227089?placePath=%252Fhome%253Fentry%253Dpll&searchType=place&lng=126.8912028&lat=35.1404542",
+      "sourceImage": "https://search.pstatic.net/common/?autoRotate=true&quality=100&type=f640_380&src=https%3A%2F%2Fldb-phinf.pstatic.net%2F20231121_158%2F170052883458836BA0_PNG%2F%25C0%25DA%25BB%25EA_1%25B8%25C5%25C0%25E5%25B5%25B5%25C0%25E5.png",
+      "image": "/thumbs/venues/naver-party-1754227089-1.jpg",
+      "gallery": [
+        "/thumbs/venues/naver-party-1754227089-1.jpg",
+        "/thumbs/venues/naver-party-1754227089-2.jpg"
+      ],
+      "naverHoursObserved": "영업 중23:00에 영업 종료"
+    },
+    {
+      "id": "1973488978",
+      "slug": "party-naver-1973488978",
+      "name": "어반도어파티룸 광주첨단점",
+      "category": "장소대여",
+      "region": "전남광주 광산구 월계동",
+      "address": "광주광역시 광산구 임방울대로800번길 72 2층 어반도어파티룸",
+      "lat": 35.214294,
+      "lng": 126.8448026,
+      "source": "https://map.naver.com/p/entry/place/1973488978?placePath=%252Fhome%253Fentry%253Dpll&searchType=place&lng=126.8448026&lat=35.2142940",
+      "sourceImage": "https://search.pstatic.net/common/?autoRotate=true&quality=100&type=f640_380&src=https%3A%2F%2Fldb-phinf.pstatic.net%2F20261208_114%2F1796726803957JPdzv_JPEG%2FIMG_3355.jpg",
+      "image": "/thumbs/venues/naver-party-1973488978.jpg",
+      "gallery": [
+        "/thumbs/venues/naver-party-1973488978.jpg"
+      ],
+      "naverHoursObserved": "24시간 영업연중무휴"
+    },
+    {
+      "id": "2067855473",
+      "slug": "party-naver-2067855473",
+      "name": "공간1988 충장점",
+      "category": "장소대여",
+      "region": "전남광주 동구 충장로5가",
+      "address": "광주광역시 동구 충장로 14 지하 1층 공간 1988 충장점",
+      "lat": 35.1522023,
+      "lng": 126.9102999,
+      "source": "https://map.naver.com/p/entry/place/2067855473?placePath=%252Fhome%253Fentry%253Dpll&searchType=place&lng=126.9102999&lat=35.1522023",
+      "sourceImage": "https://search.pstatic.net/common/?autoRotate=true&quality=100&type=f640_380&src=https%3A%2F%2Fldb-phinf.pstatic.net%2F20260924_106%2F17902472199707CpSR_JPEG%2F1790150964381.jpg",
+      "image": "/thumbs/venues/naver-party-2067855473.jpg",
+      "gallery": [
+        "/thumbs/venues/naver-party-2067855473.jpg"
+      ],
+      "naverHoursObserved": "영업 중24:00에 영업 종료"
+    },
+    {
+      "id": "1586886312",
+      "slug": "party-naver-1586886312",
+      "name": "광주 파티룸 모여라 하나둘셋",
+      "category": "장소대여",
+      "region": "전남광주 북구 유동",
+      "address": "광주광역시 북구 서림로 153 2층 214호",
+      "lat": 35.160162,
+      "lng": 126.9020028,
+      "source": "https://map.naver.com/p/entry/place/1586886312?placePath=%252Fhome%253Fentry%253Dpll&searchType=place&lng=126.9020028&lat=35.1601620",
+      "sourceImage": "https://search.pstatic.net/common/?autoRotate=true&quality=100&type=f640_380&src=https%3A%2F%2Fldb-phinf.pstatic.net%2F20241220_182%2F1734678265822Qfuk6_JPEG%2F1734676490915-29.jpg",
+      "image": "/thumbs/venues/naver-party-1586886312.jpg",
+      "gallery": [
+        "/thumbs/venues/naver-party-1586886312.jpg"
+      ],
+      "naverHoursObserved": "24시간 영업연중무휴"
+    },
+    {
+      "id": "1444671610",
+      "slug": "party-naver-1444671610",
+      "name": "광주파티룸 모던로프트",
+      "category": "장소대여",
+      "region": "전남광주 광산구 장덕동",
+      "address": "광주광역시 광산구 풍영로228번길 9 4층",
+      "lat": 35.1915588,
+      "lng": 126.81505,
+      "source": "https://map.naver.com/p/entry/place/1444671610?placePath=%252Fhome%253Fentry%253Dpll&searchType=place&lng=126.8150500&lat=35.1915588",
+      "sourceImage": "https://search.pstatic.net/common/?autoRotate=true&quality=100&type=f640_380&src=https%3A%2F%2Fldb-phinf.pstatic.net%2F20230713_246%2F1689250883201EVsmS_JPEG%2FKakaoTalk_20230713_211102560.jpg",
+      "image": "/thumbs/venues/naver-party-1444671610.jpg",
+      "gallery": [
+        "/thumbs/venues/naver-party-1444671610.jpg"
+      ],
+      "naverHoursObserved": "24시간 영업연중무휴"
+    },
+    {
+      "id": "1492450881",
+      "slug": "party-naver-1492450881",
+      "name": "광주파티룸 포레스트 렌탈스튜디오",
+      "category": "장소대여",
+      "region": "전남광주 동구 충장로3가",
+      "address": "광주광역시 동구 충장로 77-7 3층",
+      "lat": 35.1487829,
+      "lng": 126.9160524,
+      "source": "https://map.naver.com/p/entry/place/1492450881?placePath=%252Fhome%253Fentry%253Dpll&searchType=place&lng=126.9160524&lat=35.1487829",
+      "sourceImage": "https://search.pstatic.net/common/?autoRotate=true&quality=100&type=f640_380&src=https%3A%2F%2Fnaverbooking-phinf.pstatic.net%2F20260423_129%2F1776954863322gJ7RL_PNG%2Fimage.png",
+      "image": "/thumbs/venues/naver-party-1492450881.jpg",
+      "gallery": [
+        "/thumbs/venues/naver-party-1492450881.jpg"
+      ],
+      "naverHoursObserved": "24시간 영업연중무휴"
+    },
+    {
+      "id": "1924489362",
+      "slug": "party-naver-1924489362",
+      "name": "러프파티룸 광주첨단점",
+      "category": "장소대여",
+      "region": "전남광주 광산구 월계동",
+      "address": "광주광역시 광산구 첨단중앙로124번길 23 3층 302호",
+      "lat": 35.2166819,
+      "lng": 126.8435783,
+      "source": "https://map.naver.com/p/entry/place/1924489362?placePath=%252Fhome%253Fentry%253Dpll&searchType=place&lng=126.8435783&lat=35.2166819",
+      "sourceImage": "https://search.pstatic.net/common/?autoRotate=true&quality=100&type=f640_380&src=https%3A%2F%2Fldb-phinf.pstatic.net%2F20250210_29%2F1739161173359hLqfu_JPEG%2FKakaoTalk_20250210_131834425.jpg",
+      "image": "/thumbs/venues/naver-party-1924489362.jpg",
+      "gallery": [
+        "/thumbs/venues/naver-party-1924489362.jpg"
+      ],
+      "naverHoursObserved": "24시간 영업"
+    },
+    {
+      "id": "1252687955",
+      "slug": "party-naver-1252687955",
+      "name": "모모코지",
+      "category": "장소대여",
+      "region": "전남광주 광산구 비아동",
+      "address": "광주광역시 광산구 비아안길 120-7",
+      "lat": 35.2211902,
+      "lng": 126.8229516,
+      "source": "https://map.naver.com/p/entry/place/1252687955?placePath=%252Fhome%253Fentry%253Dpll&searchType=place&lng=126.8229516&lat=35.2211902",
+      "sourceImage": "https://search.pstatic.net/common/?autoRotate=true&quality=100&type=f640_380&src=https%3A%2F%2Fldb-phinf.pstatic.net%2F20250315_169%2F17419892569211ohpe_JPEG%2FKakaoTalk_20250315_065342573.jpg",
+      "image": "/thumbs/venues/naver-party-1252687955.jpg",
+      "gallery": [
+        "/thumbs/venues/naver-party-1252687955.jpg"
+      ],
+      "naverHoursObserved": "24시간 영업연중무휴"
+    },
+    {
+      "id": "1776853932",
+      "slug": "party-naver-1776853932",
+      "name": "앤스",
+      "category": "장소대여",
+      "region": "전남광주 북구 용봉동",
+      "address": "광주광역시 북구 우치로126번길 3 2층",
+      "lat": 35.1787355,
+      "lng": 126.9124167,
+      "source": "https://map.naver.com/p/entry/place/1776853932?placePath=%252Fhome%253Fentry%253Dpll&searchType=place&lng=126.9124167&lat=35.1787355",
+      "sourceImage": "https://search.pstatic.net/common/?autoRotate=true&quality=100&type=f640_380&src=https%3A%2F%2Fldb-phinf.pstatic.net%2F20231218_97%2F1702882258814SvsaD_JPEG%2FKakaoTalk_Photo_2023-12-18-15-50-48.jpeg",
+      "image": "/thumbs/venues/naver-party-1776853932.jpg",
+      "gallery": [
+        "/thumbs/venues/naver-party-1776853932.jpg"
+      ],
+      "naverHoursObserved": "24시간 영업연중무휴"
+    },
+    {
+      "id": "1622151650",
+      "slug": "party-naver-1622151650",
+      "name": "제이파티룸 위메이드스토리 전대점",
+      "category": "장소대여",
+      "region": "전남광주 북구 중흥동",
+      "address": "광주광역시 북구 호동로 20 3층, 4층 제이파티룸",
+      "lat": 35.1749446,
+      "lng": 126.9146601,
+      "source": "https://map.naver.com/p/entry/place/1622151650?placePath=%252Fhome%253Fentry%253Dpll&searchType=place&lng=126.9146601&lat=35.1749446",
+      "sourceImage": "https://search.pstatic.net/common/?autoRotate=true&quality=100&type=f640_380&src=https%3A%2F%2Fnaverbooking-phinf.pstatic.net%2F20250719_9%2F1752930020916w3XQn_JPEG%2F%25B4%25D9%25BF%25EE%25B7%25CE%25B5%25E5.jpg",
+      "image": "/thumbs/venues/naver-party-1622151650.jpg",
+      "gallery": [
+        "/thumbs/venues/naver-party-1622151650.jpg"
+      ],
+      "naverHoursObserved": "24시간 영업연중무휴"
+    },
+    {
+      "id": "1214926411",
+      "slug": "party-naver-1214926411",
+      "name": "충장로 파티룸 위메이드스토리 광주",
+      "category": "장소대여",
+      "region": "전남광주 동구 불로동",
+      "address": "광주광역시 동구 서석로7번길 6-11 4층 충장로 파티룸 위메이드스토리",
+      "lat": 35.1460038,
+      "lng": 126.9149668,
+      "source": "https://map.naver.com/p/entry/place/1214926411?placePath=%252Fhome%253Fentry%253Dpll&searchType=place&lng=126.9149668&lat=35.1460038",
+      "sourceImage": "https://search.pstatic.net/common/?autoRotate=true&quality=100&type=f640_380&src=https%3A%2F%2Fldb-phinf.pstatic.net%2F20251117_205%2F1763331318612CIezu_JPEG%2F1757058847025.jpg",
+      "image": "/thumbs/venues/naver-party-1214926411.jpg",
+      "gallery": [
+        "/thumbs/venues/naver-party-1214926411.jpg"
+      ],
+      "naverHoursObserved": "24시간 영업연중무휴"
+    },
+    {
+      "id": "1499741141",
+      "slug": "party-naver-1499741141",
+      "name": "컬러드블록파티룸 광주 첨단점",
+      "category": "장소대여",
+      "region": "전남광주 광산구 월계동",
+      "address": "광주광역시 광산구 첨단중앙로67번길 7-15 2층",
+      "lat": 35.2107208,
+      "lng": 126.8424371,
+      "source": "https://map.naver.com/p/entry/place/1499741141?placePath=%252Fhome%253Fentry%253Dpll&searchType=place&lng=126.8424371&lat=35.2107208",
+      "sourceImage": "https://search.pstatic.net/common/?autoRotate=true&quality=100&type=f640_380&src=https%3A%2F%2Fldb-phinf.pstatic.net%2F20250225_26%2F17404410801690pHob_JPEG%2F1000098784.jpg",
+      "image": "/thumbs/venues/naver-party-1499741141.jpg",
+      "gallery": [
+        "/thumbs/venues/naver-party-1499741141.jpg"
+      ],
+      "naverHoursObserved": "24시간 영업연중무휴"
+    },
+    {
+      "id": "1366292887",
+      "slug": "party-naver-1366292887",
+      "name": "위드유파티룸 첨단점",
+      "category": "장소대여",
+      "region": "전남광주 광산구 월계동",
+      "address": "광주광역시 광산구 첨단중앙로124번길 5-8 3층",
+      "lat": 35.2168327,
+      "lng": 126.8429767,
+      "source": "https://map.naver.com/p/entry/place/1366292887?placePath=%252Fhome%253Fentry%253Dpll&searchType=place&lng=126.8429767&lat=35.2168327",
+      "sourceImage": "https://search.pstatic.net/common/?autoRotate=true&quality=100&type=f640_380&src=https%3A%2F%2Fsearchad-phinf.pstatic.net%2FMjAyNTA2MjRfMjc2%2FMDAxNzUwNzQyOTM2NzM4.x_fAuRiEi56IEZJ6Gs-DOccC_uHQ_SyY2Waho2IneWEg.kGGTdlGE4sfA5PnEmqAuXZjIqzavo5dHq8SS3_KysoMg.PNG%2F3003533-c7f1ebb2-afd9-49fc-ba5d-639f94e59913.png",
+      "image": "/thumbs/venues/naver-party-1366292887.jpg",
+      "gallery": [
+        "/thumbs/venues/naver-party-1366292887.jpg"
+      ],
+      "naverHoursObserved": "24시간 영업연중무휴"
+    },
+    {
+      "id": "1237839152",
+      "slug": "party-naver-1237839152",
+      "name": "광주 달달파티룸",
+      "category": "장소대여",
+      "region": "전남광주 동구 광산동",
+      "address": "광주광역시 동구 문화전당로35번길 12 2층 202호",
+      "lat": 35.1455258,
+      "lng": 126.9177917,
+      "source": "https://map.naver.com/p/entry/place/1237839152?placePath=%252Fhome%253Fentry%253Dpll&searchType=place&lng=126.9177917&lat=35.1455258",
+      "sourceImage": "https://search.pstatic.net/common/?autoRotate=true&quality=100&type=f640_380&src=https%3A%2F%2Fsearchad-phinf.pstatic.net%2FMjAyMzExMTRfMjMz%2FMDAxNjk5OTM0NTAyMjk5.vXmkwyDmP43hLO_xsEEhEWko0eBieQ9oU-UagdPDR_gg.eb6Ey2ct3XQHWbiqCgzjW2FguaQ14sMOTlSlV8BNqBEg.PNG%2F3047951-78f426bb-14cf-4eff-a72e-1df8e8407f2c.png",
+      "image": "/thumbs/venues/naver-party-1237839152.jpg",
+      "gallery": [
+        "/thumbs/venues/naver-party-1237839152.jpg"
+      ],
+      "naverHoursObserved": "24시간 영업연중무휴"
+    },
+    {
+      "id": "2053876946",
+      "slug": "party-naver-2053876946",
+      "name": "애프터나인",
+      "category": "장소대여",
+      "region": "전남광주 북구 용봉동",
+      "address": "광주광역시 북구 호동로 9-2 1층",
+      "lat": 35.1751493,
+      "lng": 126.9133779,
+      "source": "https://map.naver.com/p/entry/place/2053876946?placePath=%252Fhome%253Fentry%253Dpll&searchType=place&lng=126.9133779&lat=35.1751493",
+      "sourceImage": "https://search.pstatic.net/common/?autoRotate=true&quality=100&type=f640_380&src=https%3A%2F%2Fsearchad-phinf.pstatic.net%2FMjAyNjExMzBfMTkx%2FMDAxNzk2MDIyMTAzNTY0.ZUzWi8ed0GKSzoHqq-uESldKLaKmSjNpME8-623Vulkg.T0XC3bWRCdV9CoTKPRcqLXaJP_4jSd0EDei-LeafTy8g.PNG%2F4393774-b7317db6-4306-450c-a1be-f8d9a8e1043f.png",
+      "image": "/thumbs/venues/naver-party-2053876946.jpg",
+      "gallery": [
+        "/thumbs/venues/naver-party-2053876946.jpg"
+      ],
+      "naverHoursObserved": "24시간 영업연중무휴"
+    },
+    {
+      "id": "1900185189",
+      "slug": "party-naver-1900185189",
+      "name": "세라비 파티룸 스튜디오 광주",
+      "category": "장소대여",
+      "region": "전남광주 동구 남동",
+      "address": "광주광역시 동구 문화전당로23번길 6-12 2층",
+      "lat": 35.1450851,
+      "lng": 126.9189577,
+      "source": "https://map.naver.com/p/entry/place/1900185189?placePath=%252Fhome%253Fentry%253Dpll&searchType=place&lng=126.9189577&lat=35.1450851",
+      "sourceImage": "https://search.pstatic.net/common/?autoRotate=true&quality=100&type=f640_380&src=https%3A%2F%2Fsearchad-phinf.pstatic.net%2FMjAyNDAzMDNfNjAg%2FMDAxNzA5NDQ0OTg2MDg2.Ma8QykrdUsFK6xlgiYpd65yiZWiH9rLKjZ3JyfLK7PEg.EUc7UyQAgcT6Ib0hZuL674xiwJ6s5GNj_Y2NzayjmbYg.PNG%2F2771443-a399d8af-2f03-4487-92f2-a0297f5e8c71.png",
+      "image": "/thumbs/venues/naver-party-1900185189.jpg",
+      "gallery": [
+        "/thumbs/venues/naver-party-1900185189.jpg"
+      ],
+      "naverHoursObserved": "영업 중24:00에 영업 종료"
+    },
+    {
+      "id": "1741337145",
+      "slug": "party-naver-1741337145",
+      "name": "아이즐링 키즈파티룸",
+      "category": "키즈카페,실내놀이터",
+      "region": "전남광주 광산구 장덕동",
+      "address": "광주광역시 광산구 장신로50번길 20-4 3층",
+      "lat": 35.1899567,
+      "lng": 126.8150684,
+      "source": "https://map.naver.com/p/entry/place/1741337145?placePath=%252Fhome%253Fentry%253Dpll&searchType=place&lng=126.8150684&lat=35.1899567",
+      "sourceImage": "https://search.pstatic.net/common/?autoRotate=true&quality=100&type=f640_380&src=https%3A%2F%2Fsearchad-phinf.pstatic.net%2FMjAyNTA1MTNfMjcy%2FMDAxNzQ3MTA5NzY3NjA1.dMdM1b75OQ3yFFzkdiaO0K_PWwhlKVIDZKwKgySOlDsg.ANvmZV507qymEYo6FBZlvgPAXIznfMpFnqB3F8KfqvUg.PNG%2F3467308-658ea83d-572b-463a-8e2b-de50810fce33.png",
+      "image": "/thumbs/venues/naver-party-1741337145.jpg",
+      "gallery": [
+        "/thumbs/venues/naver-party-1741337145.jpg"
+      ],
+      "naverHoursObserved": "영업 중14:00에 휴게시간"
+    },
+    {
+      "id": "1051755538",
+      "slug": "party-naver-1051755538",
+      "name": "우리별키즈카페 첨단점",
+      "category": "키즈카페,실내놀이터",
+      "region": "전남광주 북구 신용동",
+      "address": "광주광역시 북구 첨단연신로91번길 6 5층 504호",
+      "lat": 35.2065493,
+      "lng": 126.8636536,
+      "source": "https://map.naver.com/p/entry/place/1051755538?placePath=%252Fhome%253Fentry%253Dpll&searchType=place&lng=126.8636536&lat=35.2065493",
+      "sourceImage": "https://search.pstatic.net/common/?autoRotate=true&quality=100&type=f640_380&src=https%3A%2F%2Fsearchad-phinf.pstatic.net%2FMjAyNjA2MjFfMTAy%2FMDAxNzgyMDQ2Nzc3Nzc3.Bw5YG7yNVWISKPX2IreFjCsCKpFNU1YtyIRP34XRP_Qg.VxqE1cEkCf3vdWbwtIugH_3WCsE4fF2B0KHTWBfmIyMg.PNG%2F4421336-a74c43ef-8d13-48b9-8a0f-3fe02a7b02f3.png",
+      "image": "/thumbs/venues/naver-party-1051755538-1.jpg",
+      "gallery": [
+        "/thumbs/venues/naver-party-1051755538-1.jpg",
+        "/thumbs/venues/naver-party-1051755538-2.jpg",
+        "/thumbs/venues/naver-party-1051755538-3.jpg"
+      ],
+      "naverHoursObserved": "24시간 영업연중무휴"
+    },
+    {
+      "id": "1053123090",
+      "slug": "party-naver-1053123090",
+      "name": "파티룸 유오라",
+      "category": "장소대여",
+      "region": "전남광주 북구 용봉동",
+      "address": "광주광역시 북구 호동로 7 5층",
+      "lat": 35.1748195,
+      "lng": 126.9134198,
+      "source": "https://map.naver.com/p/entry/place/1053123090?placePath=%252Fhome%253Fentry%253Dpll&searchType=place&lng=126.9134198&lat=35.1748195",
+      "sourceImage": "https://search.pstatic.net/common/?autoRotate=true&quality=100&type=f640_380&src=https%3A%2F%2Fsearchad-phinf.pstatic.net%2FMjAyNjA3MDlfMTAw%2FMDAxNzgzNTU5MjE2OTEz.oSz7Kkp3OZIDxmDTQlCR8zRIH5Jhr7X0_BV4PwztmP4g.QNLVe7N514otVRtUEcdvlVK2nSQ4G4bRpzxW7pBNjD0g.PNG%2F4409823-0fb74a69-42d0-4d14-9144-4e31a2e68bb0.png",
+      "image": "/thumbs/venues/naver-party-1053123090.jpg",
+      "gallery": [
+        "/thumbs/venues/naver-party-1053123090.jpg"
+      ],
+      "naverHoursObserved": "24시간 영업"
+    },
+    {
+      "id": "1073989190",
+      "slug": "party-naver-1073989190",
+      "name": "헤이베베키즈풀키즈룸",
+      "category": "장소대여",
+      "region": "전남광주 서구 쌍촌동",
+      "address": "광주광역시 서구 내방로 231 5층",
+      "lat": 35.1580156,
+      "lng": 126.8659439,
+      "source": "https://map.naver.com/p/entry/place/1073989190?placePath=%252Fhome%253Fentry%253Dpll&searchType=place&lng=126.8659439&lat=35.1580156",
+      "sourceImage": "https://search.pstatic.net/common/?autoRotate=true&quality=100&type=f640_380&src=https%3A%2F%2Fldb-phinf.pstatic.net%2F20260107_181%2F17677780371358Al4R_JPEG%2FIMG_2515.jpeg",
+      "image": "/thumbs/venues/naver-party-1073989190.jpg",
+      "gallery": [
+        "/thumbs/venues/naver-party-1073989190.jpg"
+      ],
+      "naverHoursObserved": "영업 중14:00에 휴게시간"
+    },
+    {
+      "id": "1093856987",
+      "slug": "party-naver-1093856987",
+      "name": "광주 파티룸 캠핑 어나더데이 동명점",
+      "category": "이벤트,파티",
+      "region": "전남광주 남구 서동",
+      "address": "광주광역시 남구 중앙로 56 4층, 옥상",
+      "lat": 35.1434561,
+      "lng": 126.9045454,
+      "source": "https://map.naver.com/p/entry/place/1093856987?placePath=%252Fhome%253Fentry%253Dpll&searchType=place&lng=126.9045454&lat=35.1434561",
+      "sourceImage": "https://search.pstatic.net/common/?autoRotate=true&quality=100&type=f640_380&src=https%3A%2F%2Fldb-phinf.pstatic.net%2F20251102_174%2F1762085268301y6CF2_JPEG%2F1000035914.jpg",
+      "image": "/thumbs/venues/naver-party-1093856987.jpg",
+      "gallery": [
+        "/thumbs/venues/naver-party-1093856987.jpg"
+      ],
+      "naverHoursObserved": "24시간 영업연중무휴"
+    }
+  ]
+}

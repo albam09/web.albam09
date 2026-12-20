@@ -300,6 +300,26 @@ for(const r of Object.values(regions)){
  write(file,s);
 }
 
+
+// Synchronize only the room article preview and room archive with their taxonomy.
+if(taxonomy.regions.room){
+ const ids=taxonomy.regions.room.article_ids||[];
+ const entries=ids.map(id=>taxonomy.articles[id]).filter(e=>e&&fs.existsSync(path.join(root,`bbs/${e.id}/index.html`)));
+ const previews=entries.slice(0,5).map(e=>`<a class="home-bbs-item" href="/bbs/${esc(e.id)}/"><span class="region">룸소주방</span><span class="title">${esc(e.title)}</span></a>`).join('');
+ const section=`<section aria-label="룸소주방 기사게시판" class="home-bbs-preview regional-bbs-preview info-fold-card info-bbs-card" data-bbs-region="room"><details class="bbs-preview-fold"><summary><span class="bbs-preview-fold__title">룸소주방 기사게시판 (${entries.length}개)</span><span class="bbs-preview-fold__action" aria-hidden="true">보기</span></summary><div class="bbs-preview-fold__content">${previews}<p><a href="/bbs/region/room/">룸소주방 기사 전체 보기 ›</a></p></div></details></section>`;
+ const page='page/room/index.html';let pageHtml=read(page);
+ const roomSection=/<section\b(?=[^>]*data-bbs-region=["']room["'])[^>]*>[\s\S]*?<\/section>/;
+ if(!roomSection.test(pageHtml))throw Error('Room article section is missing');
+ write(page,pageHtml.replace(roomSection,()=>section));
+ const archive='bbs/region/room/index.html';let archiveHtml=read(archive);
+ const rows=entries.map(e=>`<a class="bbs-row" data-bbs-row="" data-article-region="room" href="/bbs/${esc(e.id)}/"><span class="bbs-no">${esc(e.id)}</span><span class="bbs-cat">룸소주방</span><span class="bbs-title">${esc(e.title)}</span><time class="bbs-date" datetime="${esc(e.date)}">${esc(e.date.slice(5).replace('-','.'))}</time></a>`).join('');
+ archiveHtml=block(archiveHtml,'ROOM_ARTICLE_ROWS',rows);
+ archiveHtml=archiveHtml.replace(/(<span id="room-bbs-article-count">)\d+(<\/span>)/,`$1${entries.length}$2`).replace(/(<span class="bbs-count" data-bbs-count="">)\d+개(<\/span>)/,`$1${entries.length}개$2`);
+ const schema={'@context':'https://schema.org','@type':'CollectionPage',name:'룸소주방 기사게시판',url:'https://albam09.com/bbs/region/room/',mainEntity:{'@type':'ItemList',numberOfItems:entries.length,itemListElement:entries.map((e,i)=>({'@type':'ListItem',position:i+1,url:'https://albam09.com/bbs/'+e.id+'/',name:e.title}))}};
+ archiveHtml=archiveHtml.replace(/(<script type="application\/ld\+json" id="room-bbs-schema">)[\s\S]*?(<\/script>)/,(_m,a,b)=>a+serial(schema)+b);
+ write(archive,archiveHtml);
+}
+
 for(const file of htmlFiles){
  let s=read(file);
  if(s.includes('class="ui-unified-page"')&&s.includes('info-fold-card')&&!s.includes('albam09-v12-ui.css')){s=s.replace('</head>','<link rel="stylesheet" href="/css/albam09-v12-ui.css?v=20261109-v12">\n</head>');}
