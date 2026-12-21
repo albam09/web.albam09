@@ -309,6 +309,12 @@
       "parcel": "광주광역시 서구 치평동 1250-3",
       "source": "Google 지도 Plus Code 중심과 건물 주소 대조",
       "kind": "google-plus-code-center"
+    },
+    "35.1506875,126.8499375": {
+      "road": "광주광역시 서구 상무연하로 27",
+      "parcel": "광주광역시 서구 치평동 1250-4",
+      "source": "Google 지도 Plus Code 중심 및 지번·도로명 대조",
+      "kind": "google-plus-code-center"
     }
   }
 }

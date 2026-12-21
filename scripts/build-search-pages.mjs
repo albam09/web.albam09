@@ -43,9 +43,10 @@ if(Object.keys(uniqueVenueIntros).length!==venues.length||venues.some(v=>!unique
 if(new Set(Object.values(uniqueVenueIntros)).size!==venues.length)throw Error('Venue editorial copy must not be duplicated');
 // Keep the current Kakao map presentation, including the venue's name on its pin.
 // When there is no point, search the recorded address, then the venue in its region.
-const pinSearch=v=>hasPin(v)
+const googleMapHref=v=>typeof v.googleMapsUrl==='string'&&/^https:\/\/www\.google\.com\/maps\/place\//.test(v.googleMapsUrl)?v.googleMapsUrl:null;
+const pinSearch=v=>googleMapHref(v)||(hasPin(v)
  ? 'https://map.kakao.com/link/map/'+encodeURIComponent(v.name)+','+v.lat+','+v.lng
- : 'https://map.kakao.com/link/search/'+encodeURIComponent(v.addressSearchText&&/\d/.test(v.addressSearchText)?v.addressSearchText:[v.area,v.name].filter(Boolean).join(' '));
+ : 'https://map.kakao.com/link/search/'+encodeURIComponent(v.addressSearchText&&/\d/.test(v.addressSearchText)?v.addressSearchText:[v.area,v.name].filter(Boolean).join(' ')));
 
 if(!venues.length||new Set(venues.map(v=>v.slug)).size!==venues.length)throw Error('Directory must contain distinct venue slugs');
 if(!pinAddresses||Object.keys(pinAddresses).length===0)throw Error('Saved map addresses are missing');
@@ -107,7 +108,7 @@ function cards(r,items){
 function sangmuVisitInfo(v){
  const h=String(v.hours||'').trim();
  const opening=h.match(/^([0-2]\d:[0-5]\d)부터\s*·\s*마감시간 문의(?:입니다)?$/);
- const floor='방문 층수: '+sangmuVisitFloor+'.';
+ const floor='방문 층수: '+(v.visitFloor||sangmuVisitFloor)+'.';
  if(opening)return `${floor} 등록 오픈 시간은 ${opening[1]}이며, 마감과 예약 가능 시간은 전화로 확인하세요.`;
  if(h==='24시간')return `${floor} 24시간 영업으로 등록돼 있지만 예약 가능 시간은 전화로 확인하세요.`;
  if(operatingLabel(v))return `${floor} 예약 가능한 시간은 아래 등록 이용시간과 별도로 전화로 확인하세요.`;
@@ -231,7 +232,7 @@ else home=home.replace(/js\/home-region-preview\.js\?v=[^"']+/g,'js/home-region-
 write('index.html',removeLandingPromotions(home));
 
 const roomMap=json('data/room-map.json');
-const mapRows=venues.map(v=>({name:v.name,area:v.area,address:displayAddress(v),addressStatus:pinAddressStatus(v),lat:v.lat,lng:v.lng,url:v.detailUrl,slug:v.slug,board:v.board,phone:v.phone,image:v.image,addressVerified:!!v.businessLocationVerified,buildingAddressCrosschecked:!!v.buildingAddressCrosschecked,addressSearchText:v.addressSearchText||'',pinKind:v.pinKind||'none',locationStatus:v.coordinateStatus,pinAddress:pinFor(v)}));
+const mapRows=venues.map(v=>({name:v.name,area:v.area,address:displayAddress(v),addressStatus:pinAddressStatus(v),lat:v.lat,lng:v.lng,url:v.detailUrl,slug:v.slug,board:v.board,phone:v.phone,image:v.image,addressVerified:!!v.businessLocationVerified,buildingAddressCrosschecked:!!v.buildingAddressCrosschecked,addressSearchText:v.addressSearchText||'',pinKind:v.pinKind||'none',locationStatus:v.coordinateStatus,pinAddress:pinFor(v),...(googleMapHref(v)?{googleMapsUrl:googleMapHref(v)}:{})}));
 for(const board of ['index',...Object.keys(regions),'room']){
  const file=board==='index'?'map/index.html':`map/${board}/index.html`;
  if(!fs.existsSync(path.join(root,file)))continue;
@@ -331,7 +332,7 @@ for(const file of htmlFiles){
   s=s.replace(new RegExp(`/map/karaoke[1-8]/\\?venue=${encoded}(?=[&"'<>\\s])`,'g'),route(v));
  }
  s=s.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'');
- s=s.replace(/(src=["'](?:\.\.\/)*data\/(?:public-venues|pages\/(?:index|karaoke[1-8]|room))\.js)\?[^"']*/g,`$1?v=${release}`);
+ s=s.replace(/(src=["'](?:\.\.\/)*data\/(?:public-venues|pages\/(?:index|karaoke[1-8]|room))\.js)\?[^"']*/g ,(_tag,prefix)=>prefix+'?v='+release+(/data\/(?:public-venues|pages\/(?:index|karaoke1))\.js$/.test(prefix)?'-sangmu-contact-20261222':''));
  s=s.replace(/(src=["'](?:\.\.\/)*js\/(?:nearest|site-search|explorer-post)\.js)(?:\?[^"']*)?/g,`$1?v=${release}`);
  s=s.replace(/상무\s*·\s*광천동/g,'광천동·서구권');
  s=s.replace(/광천동·금호동/g,'광천동·서구권');

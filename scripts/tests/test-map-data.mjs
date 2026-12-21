@@ -7,7 +7,7 @@ const saved=JSON.parse(fs.readFileSync('data/map-pin-addresses.json','utf8')).po
 const original=JSON.stringify(rows);
 assert.ok(rows.length>=65);
 const added=rows.find(p=>p.slug==='garaoke-sangmu');
-assert.ok(added&&added.board==='karaoke1'&&added.phone==='01080953087');
+assert.ok(added&&added.board==='karaoke1'&&added.phone==='01095360111');
 assert.equal(added.detailUrl,'/place/garaoke-sangmu/');
 assert.equal(D.hasPoint({lat:null,lng:126.8}),false);
 assert.equal(D.hasPoint({lat:'35.1',lng:126.8}),false);
@@ -15,9 +15,15 @@ assert.equal(D.hasPoint({lat:NaN,lng:126.8}),false);
 assert.equal(D.hasPoint({lat:100,lng:126.8}),false);
 assert.equal(D.hasPoint({lat:35.1,lng:126.8}),true);
 const points=rows.filter(D.hasPoint);
-assert.equal(points.length,55);
-assert.equal(Object.keys(saved).length,51,'Four pairs of venues share their existing coordinates');
-for(const p of points){const key=p.lat.toFixed(7)+','+p.lng.toFixed(7);assert.ok(saved[key]?.road||saved[key]?.parcel,`${p.name}: missing saved pin address`);}
+assert.equal(points.length,57);
+assert.equal(Object.keys(saved).length,52,'Update only the YouTube pin; keep other saved addresses');
+const youtube=rows.find(p=>p.slug==='youtube');
+assert.equal(youtube.phone,'01080953087');
+assert.equal(youtube.visitFloor,'2층');
+assert.equal(youtube.address,'광주광역시 서구 치평동 1250-4 2층');
+assert.match(youtube.googleMapsUrl,/0x55dc744e8417921d/);
+const lackingSavedAddress=points.filter(p=>{const entry=saved[D.pointKey(p)];return !entry?.road&&!entry?.parcel;}).map(p=>p.slug).sort();
+assert.deepEqual(lackingSavedAddress,['numberone-songhall','padam-padam'],'No additional venue may lose its saved address');
 const legacyRows=rows.map(({pinAddress,...p})=>p);
 const restored=D.attachAddresses(legacyRows,saved);
 assert.match(D.displayAddress(restored.find(p=>p.slug==='7seven')),/치평동 1211-1번지/,'Legacy map data must recover its pin address');
@@ -30,7 +36,8 @@ assert.ok(boardRows.every(p=>p.board==='karaoke2'));
 assert.deepEqual(D.region(rows,'지역 밖',{lat:37.5,lng:127}),[],'An empty neighborhood must not pull unrelated nearby-six businesses from another city');
 assert.equal(D.filter(rows,null,'첨단 중앙로 152번길').length,1,'Spaces should not break address search');
 assert.equal(D.filter(rows,new Set(['boss']),'보스')[0].slug,'boss');
-assert.equal(D.filter(rows,new Set(['boss']),'용봉동').length,0);
+assert.deepEqual(D.filter(rows,new Set(['boss']),'').map(p=>p.slug),['boss']);
+assert.ok(D.filter(rows,new Set(['boss']),'용봉동').every(p=>p.board==='karaoke4'),'A global query may find venues outside the active filter');
 for(const p of rows){const lookup=D.lookup(p);assert.equal(lookup.label,'길 안내');assert.ok(lookup.url,'Every venue retains a directions button');if(D.hasPoint(p)){assert.equal(lookup.kind,'pin');assert.ok(lookup.url.includes('/link/map/'+encodeURIComponent(p.name)+','));assert.ok(lookup.url.endsWith(','+p.lat+','+p.lng));assert.ok(!lookup.url.includes('/search/'));}else if(lookup.kind==='address')assert.ok(/\d/.test(p.addressSearchText));else {assert.equal(lookup.kind,'search');assert.ok(lookup.url.includes(encodeURIComponent(p.name)));}}
 assert.equal(D.region(rows,'목포·남악',{lat:34.8,lng:126.4}).length,2);
 assert.ok(D.region(rows,'목포·남악',{lat:34.8,lng:126.4}).every(p=>p.board==='karaoke6'));
