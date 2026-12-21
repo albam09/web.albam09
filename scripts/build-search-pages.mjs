@@ -380,7 +380,8 @@ sitemap=sitemap.replace(/<url>[\s\S]*?<\/url>/g,entry=>{
  const loc=entry.match(/<loc>https:\/\/albam09\.com([^<]*)<\/loc>/)?.[1];
  if(!changedPaths.has(loc))return entry;
  const pageModified=loc==='/page/karaoke1/'?sangmuPageModified:updated;
- return /<lastmod>/.test(entry)?entry.replace(/<lastmod>[^<]*<\/lastmod>/,`<lastmod>${pageModified}</lastmod>`):entry.replace('</url>',`<lastmod>${pageModified}</lastmod></url>`);
+ return /<lastmod>/.test(entry)?entry.replace(/<lastmod>([^<]*)<\/lastmod>/,(_tag,old)=>
+  `<lastmod>${Date.parse(old)>Date.parse(pageModified)?old:pageModified}</lastmod>`):entry.replace('</url>',`<lastmod>${pageModified}</lastmod></url>`);
 });
 write('sitemap.xml',sitemap);
 write('data/release.json',JSON.stringify({release,updatedAt:updated,directorySha256:createHash('sha256').update(serial(venues)).digest('hex'),venueCount:venues.length,regions:Object.fromEntries(Object.keys(regions).map(b=>[b,forBoard(b).length]))},null,2)+'\n');

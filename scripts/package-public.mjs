@@ -35,6 +35,11 @@ const readerTag=new RegExp(`<script\\b[^>]*src=["']((?:\\.\\.\\/|\\/)*js\\/(?:${
 const publicWordingVersion='20261217-public-wording2';
 const publicWordingModified='2026-12-17T08:23:39Z';
 const editorialChanges=new Set();
+// Restore titles from the verified 7 November snapshot after public wording
+// transforms, without changing page bodies or the site's visual components.
+const titleRestore=JSON.parse(await fs.readFile(path.join(root,'data/title-restore-20261107.json'),'utf8')).titles;
+const restoredTitles=new Set();
+const htmlEscape=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 async function cleanHtml(dir){
  for(const entry of await fs.readdir(dir,{withFileTypes:true})){
   const file=path.join(dir,entry.name);
@@ -44,6 +49,25 @@ async function cleanHtml(dir){
   const relative=path.relative(out,file).split(path.sep).join('/');
   const member=relative.startsWith('explore/');
   let next=editorial.text(html,member);
+  if(Object.hasOwn(titleRestore,relative)){
+   const title=htmlEscape(titleRestore[relative]);
+   let titleCount=0;
+   const socialCounts={'og:title':0,'twitter:title':0};
+   next=next.replace(/<title\b[^>]*>[\s\S]*?<\/title\s*>/gi,tag=>{
+    titleCount++;
+    return tag.replace(/>[\s\S]*?<\//,'>'+title+'</');
+   });
+   next=next.replace(/<meta\b[^>]*>/gi,tag=>{
+    const match=tag.match(/\b(?:property|name)\s*=\s*["'](og:title|twitter:title)["']/i);
+    if(!match)return tag;
+    const kind=match[1].toLowerCase();
+    socialCounts[kind]++;
+    return tag.replace(/\bcontent\s*=\s*(["'])[\s\S]*?\1/i,(_all,q)=>'content='+q+title+q);
+   });
+   if(titleCount!==1||socialCounts['og:title']!==1||socialCounts['twitter:title']!==1)
+    throw new Error('[package-public] Cannot safely restore title metadata for '+relative);
+   restoredTitles.add(relative);
+  }
   if(next!==html)editorialChanges.add('https://albam09.com/'+relative.replace(/index\.html$/,''));
   let hasHelper=false;
   next=next.replace(readerTag,(tag,src)=>{
@@ -56,11 +80,16 @@ async function cleanHtml(dir){
  }
 }
 await cleanHtml(out);
+for(const relative of Object.keys(titleRestore)){
+ if(!restoredTitles.has(relative))throw new Error('[package-public] Missing title restoration target: '+relative);
+}
+console.log(`[package-public] PASS: restored verified titles and social metadata for ${restoredTitles.size} pages`);
 const sitemapPath=path.join(out,'sitemap.xml');
 const sitemap=await fs.readFile(sitemapPath,'utf8');
 await fs.writeFile(sitemapPath,sitemap.replace(/<url>[\s\S]*?<\/url>/g,entry=>{
  const url=entry.match(/<loc>([^<]+)<\/loc>/)?.[1];
- return editorialChanges.has(url)?entry.replace(/<lastmod>[^<]+<\/lastmod>/,`<lastmod>${publicWordingModified}</lastmod>`):entry;
+ return editorialChanges.has(url)?entry.replace(/<lastmod>([^<]+)<\/lastmod>/,(_tag,old)=>
+  `<lastmod>${Date.parse(old)>Date.parse(publicWordingModified)?old:publicWordingModified}</lastmod>`):entry;
 }));
 const checks=['index.html','sitemap.xml','robots.txt','_redirects','css/master.css','js/home-region-preview.js','explore/post/index.html','data/public-venues.js'];
 for(const f of checks){const ok=await fs.stat(path.join(out,f)).catch(()=>null);if(!ok)throw new Error('Missing public file: '+f);}

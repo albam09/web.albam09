@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://albam09.com/map/</loc>
-    <lastmod>2026-11-08</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://albam09.com/map/karaoke1/</loc>
@@ -10,11 +10,11 @@
   </url>
   <url>
     <loc>https://albam09.com/map/karaoke2/</loc>
-    <lastmod>2026-11-08</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://albam09.com/map/karaoke3/</loc>
-    <lastmod>2026-11-08</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://albam09.com/map/karaoke4/</loc>
@@ -26,12 +26,12 @@
   </url>
   <url>
     <loc>https://albam09.com/map/karaoke6/</loc>
-    <lastmod>2026-11-08</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
 
   <url>
     <loc>https://albam09.com/</loc>
-    <lastmod>2026-11-08</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <image:image>
       <image:loc>https://albam09.com/img/og-image.jpg</image:loc>
       <image:caption>광주버블여지도 대표 이미지</image:caption>
@@ -39,7 +39,7 @@
   </url>
   <url>
     <loc>https://albam09.com/page/room/</loc>
-    <lastmod>2026-10-08</lastmod>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://albam09.com/page/karaoke1/</loc>
@@ -51,7 +51,7 @@
   </url>
   <url>
     <loc>https://albam09.com/page/karaoke2/</loc>
-    <lastmod>2026-11-08</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <image:image>
       <image:loc>https://albam09.com/thumbs/venues/simple-public.webp</image:loc>
       <image:caption>상무·광천동 노래방·가라오케 대표 이미지</image:caption>
@@ -159,7 +159,7 @@
   </url>
   <url>
     <loc>https://albam09.com/bbs/</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://albam09.com/bbs/001/</loc>
@@ -255,11 +255,11 @@
   </url>
   <url>
     <loc>https://albam09.com/bbs/344/</loc>
-    <lastmod>2026-11-08</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://albam09.com/bbs/345/</loc>
-    <lastmod>2026-10-08</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://albam09.com/bbs/346/</loc>
@@ -337,7 +337,7 @@
   </url>
   <url>
     <loc>https://albam09.com/bbs/region/karaoke2/</loc>
-    <lastmod>2026-10-25</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://albam09.com/bbs/region/karaoke3/</loc>
@@ -365,7 +365,7 @@
   </url>
   <url>
     <loc>https://albam09.com/bbs/362/</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://albam09.com/bbs/361/</loc>
@@ -373,7 +373,7 @@
   </url>
   <url>
     <loc>https://albam09.com/bbs/360/</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://albam09.com/bubble-alba/</loc>
@@ -425,6 +425,7 @@
   </url>
   <url>
     <loc>https://albam09.com/bbs/036/</loc>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://albam09.com/bbs/048/</loc>
@@ -437,6 +438,7 @@
   </url>
   <url>
     <loc>https://albam09.com/bbs/135/</loc>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://albam09.com/bbs/144/</loc>
@@ -467,7 +469,7 @@
   </url>
   <url>
     <loc>https://albam09.com/place/garaoke-sangmu/</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url><loc>https://albam09.com/place/daily-room-gwangju/</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://albam09.com/place/orange-room-yongbong/</loc><lastmod>2026-12-20</lastmod></url>
