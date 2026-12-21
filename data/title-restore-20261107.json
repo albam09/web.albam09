@@ -15,6 +15,15 @@
     "map/karaoke6/index.html": "목포 업소 위치 지도 | 광주버블여지도",
     "map/karaoke7/index.html": "광주동구여지도 | 광주버블여지도",
     "map/karaoke8/index.html": "광주남구여지도 | 광주버블여지도",
-    "map/room/index.html": "룸소주방여지도 | 광주버블여지도"
-  }
+    "map/room/index.html": "룸소주방여지도 | 광주버블여지도",
+    "page/karaoke1/index.html": "광주버블여지도 | 상무지구노래방 | 상무지구가라오케 | 치평동 업소 지도",
+    "page/karaoke2/index.html": "광주버블여지도 | 광천동노래방 | 광천동가라오케 | 광주 서구 방문 안내",
+    "page/karaoke3/index.html": "광주버블여지도 | 신안동노래방 | 신안동가라오케 | 유동 업소 지도",
+    "page/karaoke4/index.html": "광주버블여지도 | 용봉동노래방 | 용봉동가라오케 | 전남대 후문 업소 지도",
+    "page/karaoke5/index.html": "광주버블여지도 | 첨단지구노래방 | 첨단지구가라오케 | 쌍암동 업소 지도",
+    "page/karaoke6/index.html": "광주버블여지도 | 목포노래방 | 목포가라오케 | 목포 업소 지도",
+    "page/karaoke7/index.html": "광주버블여지도 | 광주 동구 노래방 | 동구 가라오케 지역 안내",
+    "page/karaoke8/index.html": "광주버블여지도 | 광주 남구 노래방 | 남구 가라오케 지역 안내"
+  },
+  "regionalTitleOverride": "User-requested homepage-style title format on 2026-12-22 KST; only page/karaoke1–8 are new overrides, not from the snapshot."
 }
