@@ -252,8 +252,17 @@ for(const r of Object.values(regions)){
 
 let home=read('index.html');
 home=block(home,'HERO',nov7.home.hero);
+// Homepage-only images, matched to the same venue in the owner's 08 directory.
+const homeSpotlightImages=json('data/home-spotlight-08.json').images;
+function isHome08Image(value){
+ try{const u=new URL(value);return u.origin==='https://albam08.com'&&u.pathname==='/.netlify/images'&&/^\/img\/venue-thumbnails\/[a-z0-9_-]+\.png$/i.test(u.searchParams.get('url')||'')&&u.searchParams.get('w')==='480'&&u.searchParams.get('fm')==='webp';}catch{return false;}
+}
+for(const [slug,photo] of Object.entries(homeSpotlightImages)){
+ if(!venues.some(v=>v.slug===slug)||!isHome08Image(photo.image))throw Error('Invalid homepage-only photo '+slug);
+}
+const homeSpotlightImage=v=>homeSpotlightImages[v.slug]?.image||v.image;
 function homeSpotlight(v,index,total){
- return `<a class="ab09-spotlight" href="${route(v)}" aria-label="${esc(v.name)} 지도 위치 보기"><span class="ab09-spotlight__media"><img src="${esc(v.image)}" alt="${esc(v.name)} 등록 이미지" loading="lazy" decoding="async"></span><span class="ab09-spotlight__veil" aria-hidden="true"></span><span class="ab09-spotlight__content"><span class="ab09-spotlight__eyebrow">VENUE <b>${String(index+1).padStart(2,'0')} / ${String(total).padStart(2,'0')}</b></span><strong class="ab09-spotlight__name">${esc(v.name)}</strong><span class="ab09-spotlight__cta">지도에서 보기 <span aria-hidden="true">↗</span></span></span></a>`;
+ return `<a class="ab09-spotlight" href="${route(v)}" aria-label="${esc(v.name)} 지도 위치 보기"><span class="ab09-spotlight__media"><img src="${esc(homeSpotlightImage(v))}" ${homeSpotlightImages[v.slug]?`data-home-photo-fallback="${esc(v.image)}"`:''} alt="${esc(v.name)} 등록 이미지" loading="lazy" decoding="async"></span><span class="ab09-spotlight__veil" aria-hidden="true"></span><span class="ab09-spotlight__content"><span class="ab09-spotlight__eyebrow">VENUE <b>${String(index+1).padStart(2,'0')} / ${String(total).padStart(2,'0')}</b></span><strong class="ab09-spotlight__name">${esc(v.name)}</strong><span class="ab09-spotlight__cta">지도에서 보기 <span aria-hidden="true">↗</span></span></span></a>`;
 }
 const homeCards=Object.values(regions).map(r=>{
  const rows=forBoard(r.board);
@@ -301,8 +310,11 @@ const homeSecondary=nov7.home.secondary_guide
 home=block(home,'HOME_SECONDARY',homeSecondary.replaceAll('{{KARAOKE1_COUNT}}',String(forBoard('karaoke1').length)));
 const homeUrl='https://albam09.com/';
 home=head(home,{title:nov7.home.title,description:nov7.home.description,url:homeUrl,schema:{'@context':'https://schema.org','@graph':[org,{'@type':'WebSite','@id':homeUrl+'#website',url:homeUrl,name:'광주버블여지도',inLanguage:'ko-KR',publisher:{'@id':org['@id']}},{'@type':'CollectionPage','@id':homeUrl+'#webpage',url:homeUrl,name:nov7.home.h1,mainEntity:{'@id':homeUrl+'#regions'}},{'@type':'ItemList','@id':homeUrl+'#regions',name:'지역별 안내',numberOfItems:8,itemListElement:Object.values(regions).map((r,i)=>({'@type':'ListItem',position:i+1,name:r.label,url:regionUrl(r.board)}))}]}});
-if(!home.includes('js/home-region-preview.js'))home=home.replace('</body>','<script src="js/home-region-preview.js?v=20261108-v11" defer></script>\n</body>');
-else home=home.replace(/js\/home-region-preview\.js\?v=[^"']+/g,'js/home-region-preview.js?v=20261108-v11');
+const homeSpotlightManifest='<script type="application/json" id="ab09-home-spotlight-images">'+serial(Object.fromEntries(Object.entries(homeSpotlightImages).map(([slug,photo])=>[slug,{image:photo.image}])))+'</script>';
+home=home.replace(/<script\b(?=[^>]*id="ab09-home-spotlight-images")[^>]*>[\s\S]*?<\/script>/g,'');
+home=home.replace('</body>',homeSpotlightManifest+'\n</body>');
+if(!home.includes('js/home-region-preview.js'))home=home.replace('</body>','<script src="js/home-region-preview.js?v=20261223-home08" defer></script>\n</body>');
+else home=home.replace(/js\/home-region-preview\.js\?v=[^"']+/g,'js/home-region-preview.js?v=20261223-home08');
 write('index.html',removeLandingPromotions(home));
 
 const roomMap=json('data/room-map.json');
