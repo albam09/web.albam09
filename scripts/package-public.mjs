@@ -91,6 +91,19 @@ await fs.writeFile(sitemapPath,sitemap.replace(/<url>[\s\S]*?<\/url>/g,entry=>{
  return editorialChanges.has(url)?entry.replace(/<lastmod>([^<]+)<\/lastmod>/,(_tag,old)=>
   `<lastmod>${Date.parse(old)>Date.parse(publicWordingModified)?old:publicWordingModified}</lastmod>`):entry;
 }));
+// Owner-approved GA4 measurement: homepage and the eight karaoke region
+// directories only. Retain the existing loader, config and historical stream.
+const gaId='G-VCT3PGZY5T';
+const gaConfig=`gtag('config', '${gaId}', {allow_google_signals:false,allow_ad_personalization_signals:false,page_location:location.origin+location.pathname,page_referrer:document.referrer?new URL(document.referrer).origin:''});`;
+const gaPages=['index.html',...Array.from({length:8},(_,i)=>`page/karaoke${i+1}/index.html`)];
+const oldGaConfig="gtag('config', 'G-KG9Z9ZBBGD');";
+for(const relative of gaPages){
+ const file=path.join(out,relative),html=await fs.readFile(file,'utf8');
+ if(html.includes(gaId)||html.split(oldGaConfig).length!==2||!html.includes('analytics-lazy.js'))throw new Error('[analytics] Unexpected existing tag on '+relative);
+ await fs.writeFile(file,html.replace(oldGaConfig,oldGaConfig+'\n  '+gaConfig));
+}
+console.log(`[analytics] PASS: existing loader and old measurement retained; new measurement on ${gaPages.length} approved pages only`);
+
 const checks=['index.html','sitemap.xml','robots.txt','_redirects','css/master.css','js/home-region-preview.js','explore/post/index.html','data/public-venues.js'];
 for(const f of checks){const ok=await fs.stat(path.join(out,f)).catch(()=>null);if(!ok)throw new Error('Missing public file: '+f);}
 for(const f of ['SUPABASE09.sql','SUPABASE09_SAFE_FINAL.sql','netlify.toml','scripts/build-site.mjs','data/build/public-content-snapshot.json','data/venue-directory.json','data/region-guide-content.json']){
