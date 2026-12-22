@@ -12,10 +12,16 @@
   const attr=s=>esc(s);
   const prefersReduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const venueLink=v=>'/map/'+encodeURIComponent(v.board)+'/?venue='+encodeURIComponent(v.slug);
+  let homePhotos={};
+  try{homePhotos=JSON.parse(document.getElementById('ab09-home-spotlight-images')?.textContent||'{}')}catch(_err){homePhotos={}}
   function cardMarkup(v,index,total){
-    const img=String(v.image||'');
+    const match=homePhotos[v.slug]?.image;
+    let external=false;
+    try{const u=new URL(match);external=u.origin==='https://albam08.com'&&u.pathname==='/.netlify/images'&&/^\/img\/venue-thumbnails\/[a-z0-9_-]+\.png$/i.test(u.searchParams.get('url')||'')&&u.searchParams.get('w')==='480'&&u.searchParams.get('fm')==='webp'}catch(_err){}
+    const img=String((external?match:v.image)||'');
+    const fallback=external?' data-home-photo-fallback="'+attr(v.image)+'"':'';
     return '<a class="ab09-spotlight" href="'+attr(venueLink(v))+'" aria-label="'+attr(v.name)+' 지도 위치 보기">'+
-      '<span class="ab09-spotlight__media"><img src="'+attr(img)+'" alt="'+attr(v.name)+' 등록 이미지" loading="lazy" decoding="async"></span>'+
+      '<span class="ab09-spotlight__media"><img src="'+attr(img)+'"'+fallback+' alt="'+attr(v.name)+' 등록 이미지" loading="lazy" decoding="async"></span>'+
       '<span class="ab09-spotlight__veil" aria-hidden="true"></span>'+
       '<span class="ab09-spotlight__content">'+
         '<span class="ab09-spotlight__eyebrow">VENUE <b>'+String(index+1).padStart(2,'0')+' / '+String(total).padStart(2,'0')+'</b></span>'+
@@ -23,6 +29,15 @@
         '<span class="ab09-spotlight__cta">지도에서 보기 <span aria-hidden="true">↗</span></span>'+
       '</span></a>';
   }
+  // If the public 08 image is temporarily unavailable, the corresponding
+  // original 09 image is retained as a same-venue fallback.
+  document.addEventListener('error',e=>{
+    const img=e.target;
+    if(!(img instanceof HTMLImageElement)||!img.closest('[data-region-preview]'))return;
+    const fallback=img.getAttribute('data-home-photo-fallback');
+    if(!fallback)return;
+    img.removeAttribute('data-home-photo-fallback');img.src=fallback;
+  },true);
   function mount(){
     const data=Array.isArray(window.PUBLIC_VENUES)?window.PUBLIC_VENUES:[];
     document.querySelectorAll('[data-region-preview]').forEach(function(shell,idx){

@@ -1,0 +1,260 @@
+{
+  "version": "20261223-home08",
+  "images": {
+    "7seven": {
+      "image": "https://albam08.com/.netlify/images?url=%2Fimg%2Fvenue-thumbnails%2F7seven.png&w=480&q=70&fm=webp",
+      "source": "https://albam08.com/img/venue-thumbnails/7seven.png",
+      "sourceSlug": "7seven"
+    },
+    "puppy": {
+      "image": "https://albam08.com/.netlify/images?url=%2Fimg%2Fvenue-thumbnails%2Fpuppy.png&w=480&q=70&fm=webp",
+      "source": "https://albam08.com/img/venue-thumbnails/puppy.png",
+      "sourceSlug": "puppy"
+    },
+    "gisaeng": {
+      "image": "https://albam08.com/.netlify/images?url=%2Fimg%2Fvenue-thumbnails%2Fgisaeng.png&w=480&q=70&fm=webp",
+      "source": "https://albam08.com/img/venue-thumbnails/gisaeng.png",
+      "sourceSlug": "gisaeng"
+    },
+    "running-rabbit": {
+      "image": "https://albam08.com/.netlify/images?url=%2Fimg%2Fvenue-thumbnails%2Frunning-rabbit.png&w=480&q=70&fm=webp",
+      "source": "https://albam08.com/img/venue-thumbnails/running-rabbit.png",
+      "sourceSlug": "running-rabbit"
+    },
+    "russian-public": {
+      "image": "https://albam08.com/.netlify/images?url=%2Fimg%2Fvenue-thumbnails%2Frussian-public.png&w=480&q=70&fm=webp",
+      "source": "https://albam08.com/img/venue-thumbnails/russian-public.png",
+      "sourceSlug": "russian-public"
+    },
+    "royal": {
+      "image": "https://albam08.com/.netlify/images?url=%2Fimg%2Fvenue-thumbnails%2Froyal.png&w=480&q=70&fm=webp",
+      "source": "https://albam08.com/img/venue-thumbnails/royal.png",
+      "sourceSlug": "royal"
+    },
+    "roel-vip": {
+      "image": "https://albam08.com/.netlify/images?url=%2Fimg%2Fvenue-thumbnails%2Froel-vip.png&w=480&q=70&fm=webp",
+      "source": "https://albam08.com/img/venue-thumbnails/roel-vip.png",
+      "sourceSlug": "roel-vip"
+    },
+    "rolex": {
+      "image": "https://albam08.com/.netlify/images?url=%2Fimg%2Fvenue-thumbnails%2Frolex.png&w=480&q=70&fm=webp",
+      "source": "https://albam08.com/img/venue-thumbnails/rolex.png",
+      "sourceSlug": "rolex"
+    },
+    "ruby-room-cafe": {
+      "image": "https://albam08.com/.netlify/images?url=%2Fimg%2Fvenue-thumbnails%2Fruby-room-cafe.png&w=480&q=70&fm=webp",
+      "source": "https://albam08.com/img/venue-thumbnails/ruby-room-cafe.png",
+      "sourceSlug": "ruby-room-cafe"
+    },
+    "room-flower-deer": {
+      "image": "https://albam08.com/.netlify/images?url=%2Fimg%2Fvenue-thumbnails%2Froom-flower-deer.png&w=480&q=70&fm=webp",
+      "source": "https://albam08.com/img/venue-thumbnails/room-flower-deer.png",
+      "sourceSlug": "room-flower-deer"
+    },
+    "room-my-my": {
+      "image": "https://albam08.com/.netlify/images?url=%2Fimg%2Fvenue-thumbnails%2Froom-my-my.png&w=480&q=70&fm=webp",
+      "source": "https://albam08.com/img/venue-thumbnails/room-my-my.png",
+      "sourceSlug": "room-my-my"
+    },
+    "room-beauty": {
+      "image": "https://albam08.com/.netlify/images?url=%2Fimg%2Fvenue-thumbnails%2Froom-beauty.png&w=480&q=70&fm=webp",
+      "source": "https://albam08.com/img/venue-thumbnails/room-beauty.png",
+      "sourceSlug": "room-beauty"
+    },
+    "flex-membership": {
+      "image": "https://albam08.com/.netlify/images?url=%2Fimg%2Fvenue-thumbnails%2Fflex-membership.png&w=480&q=70&fm=webp",
+      "source": "https://albam08.com/img/venue-thumbnails/flex-membership.png",
+      "sourceSlug": "flex-membership"
+    },
+    "art-gallery": {
+      "image": "https://albam08.com/.netlify/images?url=%2Fimg%2Fvenue-thumbnails%2Fart-gallery.png&w=480&q=70&fm=webp",
+      "source": "https://albam08.com/img/venue-thumbnails/art-gallery.png",
+      "sourceSlug": "art-gallery"
+    },
+    "salute": {
+      "image": "https://albam08.com/.netlify/images?url=%2Fimg%2Fvenue-thumbnails%2Fsalute.png&w=480&q=70&fm=webp",
+      "source": "https://albam08.com/img/venue-thumbnails/salute.png",
+      "sourceSlug": "salute"
+    },
+    "simple-public": {
+      "image": "https://albam08.com/.netlify/images?url=%2Fimg%2Fvenue-thumbnails%2Fsimple-public.png&w=480&q=70&fm=webp",
+      "source": "https://albam08.com/img/venue-thumbnails/simple-public.png",
+      "sourceSlug": "simple-public"
+    },
+    "wangga-joseon": {
+      "image": "https://albam08.com/.netlify/images?url=%2Fimg%2Fvenue-thumbnails%2Fwangga-joseon.png&w=480&q=70&fm=webp",
+      "source": "https://albam08.com/img/venue-thumbnails/wangga-joseon.png",
+      "sourceSlug": "wangga-joseon"
+    },
+    "youtube": {
+      "image": "https://albam08.com/.netlify/images?url=%2Fimg%2Fvenue-thumbnails%2Fyoutube.png&w=480&q=70&fm=webp",
+      "source": "https://albam08.com/img/venue-thumbnails/youtube.png",
+      "sourceSlug": "youtube"
+    },
+    "secret-place": {
+      "image": "https://albam08.com/.netlify/images?url=%2Fimg%2Fvenue-thumbnails%2Fsecret-place.png&w=480&q=70&fm=webp",
+      "source": "https://albam08.com/img/venue-thumbnails/secret-place.png",
+      "sourceSlug": "secret-place"
+    },
+    "chair-king": {
+      "image": "https://albam08.com/.netlify/images?url=%2Fimg%2Fvenue-thumbnails%2Fchair-king.png&w=480&q=70&fm=webp",
+      "source": "https://albam08.com/img/venue-thumbnails/chair-king.png",
+      "sourceSlug": "chair-king"
+    },
+    "jottang": {
+      "image": "https://albam08.com/.netlify/images?url=%2Fimg%2Fvenue-thumbnails%2Fjottang.png&w=480&q=70&fm=webp",
+      "source": "https://albam08.com/img/venue-thumbnails/jottang.png",
+      "sourceSlug": "jottang"
+    },
+    "tiffany": {
+      "image": "https://albam08.com/.netlify/images?url=%2Fimg%2Fvenue-thumbnails%2Ftiffany.png&w=480&q=70&fm=webp",
+      "source": "https://albam08.com/img/venue-thumbnails/tiffany.png",
+      "sourceSlug": "tiffany"
+    },
+    "face": {
+      "image": "https://albam08.com/.netlify/images?url=%2Fimg%2Fvenue-thumbnails%2Fface.png&w=480&q=70&fm=webp",
+      "source": "https://albam08.com/img/venue-thumbnails/face.png",
+      "sourceSlug": "face"
+    },
+    "fix": {
+      "image": "https://albam08.com/.netlify/images?url=%2Fimg%2Fvenue-thumbnails%2Ffix.png&w=480&q=70&fm=webp",
+      "source": "https://albam08.com/img/venue-thumbnails/fix.png",
+      "sourceSlug": "fix"
+    },
+    "homerun": {
+      "image": "https://albam08.com/.netlify/images?url=%2Fimg%2Fvenue-thumbnails%2Fhomerun.png&w=480&q=70&fm=webp",
+      "source": "https://albam08.com/img/venue-thumbnails/homerun.png",
+      "sourceSlug": "homerun"
+    },
+    "padam-padam": {
+      "image": "https://albam08.com/.netlify/images?url=%2Fimg%2Fvenue-thumbnails%2Fpadam-padam.png&w=480&q=70&fm=webp",
+      "source": "https://albam08.com/img/venue-thumbnails/padam-padam.png",
+      "sourceSlug": "padam-padam"
+    },
+    "heart-songhall": {
+      "image": "https://albam08.com/.netlify/images?url=%2Fimg%2Fvenue-thumbnails%2Fheart-songhall.png&w=480&q=70&fm=webp",
+      "source": "https://albam08.com/img/venue-thumbnails/heart-songhall.png",
+      "sourceSlug": "heart-songhall"
+    },
+    "fox-songhall": {
+      "image": "https://albam08.com/.netlify/images?url=%2Fimg%2Fvenue-thumbnails%2Ffox-songhall.png&w=480&q=70&fm=webp",
+      "source": "https://albam08.com/img/venue-thumbnails/fox-songhall.png",
+      "sourceSlug": "fox-songhall"
+    },
+    "ilbeon-songhall": {
+      "image": "https://albam08.com/.netlify/images?url=%2Fimg%2Fvenue-thumbnails%2Filbeon-songhall.png&w=480&q=70&fm=webp",
+      "source": "https://albam08.com/img/venue-thumbnails/ilbeon-songhall.png",
+      "sourceSlug": "ilbeon-songhall"
+    },
+    "first": {
+      "image": "https://albam08.com/.netlify/images?url=%2Fimg%2Fvenue-thumbnails%2Ffirst.png&w=480&q=70&fm=webp",
+      "source": "https://albam08.com/img/venue-thumbnails/first.png",
+      "sourceSlug": "first"
+    },
+    "kungkungtta-songhall": {
+      "image": "https://albam08.com/.netlify/images?url=%2Fimg%2Fvenue-thumbnails%2Fkungkungtta-songhall.png&w=480&q=70&fm=webp",
+      "source": "https://albam08.com/img/venue-thumbnails/kungkungtta-songhall.png",
+      "sourceSlug": "kungkungtta-songhall"
+    },
+    "queen": {
+      "image": "https://albam08.com/.netlify/images?url=%2Fimg%2Fvenue-thumbnails%2Fqueen.png&w=480&q=70&fm=webp",
+      "source": "https://albam08.com/img/venue-thumbnails/queen.png",
+      "sourceSlug": "queen"
+    },
+    "taehoo-songhall": {
+      "image": "https://albam08.com/.netlify/images?url=%2Fimg%2Fvenue-thumbnails%2Ftaehoo-songhall.png&w=480&q=70&fm=webp",
+      "source": "https://albam08.com/img/venue-thumbnails/taehoo-songhall.png",
+      "sourceSlug": "taehoo-songhall"
+    },
+    "hong-songhall": {
+      "image": "https://albam08.com/.netlify/images?url=%2Fimg%2Fvenue-thumbnails%2Fhong-songhall.png&w=480&q=70&fm=webp",
+      "source": "https://albam08.com/img/venue-thumbnails/hong-songhall.png",
+      "sourceSlug": "hong-songhall"
+    },
+    "top": {
+      "image": "https://albam08.com/.netlify/images?url=%2Fimg%2Fvenue-thumbnails%2Ftop.png&w=480&q=70&fm=webp",
+      "source": "https://albam08.com/img/venue-thumbnails/top.png",
+      "sourceSlug": "top"
+    },
+    "cat-songhall": {
+      "image": "https://albam08.com/.netlify/images?url=%2Fimg%2Fvenue-thumbnails%2Fcat-songhall.png&w=480&q=70&fm=webp",
+      "source": "https://albam08.com/img/venue-thumbnails/cat-songhall.png",
+      "sourceSlug": "cat-songhall"
+    },
+    "numberone-songhall": {
+      "image": "https://albam08.com/.netlify/images?url=%2Fimg%2Fvenue-thumbnails%2Fnumberone-songhall.png&w=480&q=70&fm=webp",
+      "source": "https://albam08.com/img/venue-thumbnails/numberone-songhall.png",
+      "sourceSlug": "numberone-songhall"
+    },
+    "sweet-karaoke": {
+      "image": "https://albam08.com/.netlify/images?url=%2Fimg%2Fvenue-thumbnails%2Fsweet-karaoke.png&w=480&q=70&fm=webp",
+      "source": "https://albam08.com/img/venue-thumbnails/sweet-karaoke.png",
+      "sourceSlug": "sweet-karaoke"
+    },
+    "luxury-songhall": {
+      "image": "https://albam08.com/.netlify/images?url=%2Fimg%2Fvenue-thumbnails%2Fluxury-songhall.png&w=480&q=70&fm=webp",
+      "source": "https://albam08.com/img/venue-thumbnails/luxury-songhall.png",
+      "sourceSlug": "luxury-songhall"
+    },
+    "hundred-percent-songhall": {
+      "image": "https://albam08.com/.netlify/images?url=%2Fimg%2Fvenue-thumbnails%2Fhundred-percent-songhall.png&w=480&q=70&fm=webp",
+      "source": "https://albam08.com/img/venue-thumbnails/hundred-percent-songhall.png",
+      "sourceSlug": "hundred-percent-songhall"
+    },
+    "boss": {
+      "image": "https://albam08.com/.netlify/images?url=%2Fimg%2Fvenue-thumbnails%2Fboss.png&w=480&q=70&fm=webp",
+      "source": "https://albam08.com/img/venue-thumbnails/boss.png",
+      "sourceSlug": "boss"
+    },
+    "bingo-songhall": {
+      "image": "https://albam08.com/.netlify/images?url=%2Fimg%2Fvenue-thumbnails%2Fbingo-songhall.png&w=480&q=70&fm=webp",
+      "source": "https://albam08.com/img/venue-thumbnails/bingo-songhall.png",
+      "sourceSlug": "bingo-songhall"
+    },
+    "K-1": {
+      "image": "https://albam08.com/.netlify/images?url=%2Fimg%2Fvenue-thumbnails%2FK.png&w=480&q=70&fm=webp",
+      "source": "https://albam08.com/img/venue-thumbnails/K.png",
+      "sourceSlug": "K"
+    },
+    "geurae-music-hall": {
+      "image": "https://albam08.com/.netlify/images?url=%2Fimg%2Fvenue-thumbnails%2Fgeurae-music-hall.png&w=480&q=70&fm=webp",
+      "source": "https://albam08.com/img/venue-thumbnails/geurae-music-hall.png",
+      "sourceSlug": "geurae-music-hall"
+    },
+    "white-house": {
+      "image": "https://albam08.com/.netlify/images?url=%2Fimg%2Fvenue-thumbnails%2Fwhite-house.png&w=480&q=70&fm=webp",
+      "source": "https://albam08.com/img/venue-thumbnails/white-house.png",
+      "sourceSlug": "white-house"
+    },
+    "zzang-songhall": {
+      "image": "https://albam08.com/.netlify/images?url=%2Fimg%2Fvenue-thumbnails%2Fzzang-songhall.png&w=480&q=70&fm=webp",
+      "source": "https://albam08.com/img/venue-thumbnails/zzang-songhall.png",
+      "sourceSlug": "zzang-songhall"
+    },
+    "cheomdan-i": {
+      "image": "https://albam08.com/.netlify/images?url=%2Fimg%2Fvenue-thumbnails%2Fcheomdan-i.png&w=480&q=70&fm=webp",
+      "source": "https://albam08.com/img/venue-thumbnails/cheomdan-i.png",
+      "sourceSlug": "cheomdan-i"
+    },
+    "king-songhall": {
+      "image": "https://albam08.com/.netlify/images?url=%2Fimg%2Fvenue-thumbnails%2Fking-songhall.png&w=480&q=70&fm=webp",
+      "source": "https://albam08.com/img/venue-thumbnails/king-songhall.png",
+      "sourceSlug": "king-songhall"
+    },
+    "yeodaesaeng": {
+      "image": "https://albam08.com/.netlify/images?url=%2Fimg%2Fvenue-thumbnails%2Fyeodaesaeng.png&w=480&q=70&fm=webp",
+      "source": "https://albam08.com/img/venue-thumbnails/yeodaesaeng.png",
+      "sourceSlug": "yeodaesaeng"
+    },
+    "partner": {
+      "image": "https://albam08.com/.netlify/images?url=%2Fimg%2Fvenue-thumbnails%2Fpartner.png&w=480&q=70&fm=webp",
+      "source": "https://albam08.com/img/venue-thumbnails/partner.png",
+      "sourceSlug": "partner"
+    },
+    "oracle-karaoke-pub": {
+      "image": "https://albam08.com/.netlify/images?url=%2Fimg%2Fvenue-thumbnails%2Foracle-karaoke-pub.png&w=480&q=70&fm=webp",
+      "source": "https://albam08.com/img/venue-thumbnails/oracle-karaoke-pub.png",
+      "sourceSlug": "oracle-karaoke-pub"
+    }
+  }
+}
