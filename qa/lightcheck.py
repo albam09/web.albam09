@@ -8,7 +8,7 @@ pages=list(root.rglob("index.html"))
 assert len(pages)>170
 assert all(p.read_text().count('/css/'+cssfile+'?v='+key)==1 for p in pages)
 print('PAGES',len(pages),key,flush=True)
-previous=subprocess.check_output(['git','show','6e441b859dc088398e7423861134cf33c7fdfa7d:scripts/package-public.mjs']).decode().split('const flowCss=String.raw'+chr(96))[1].split(chr(96)+';\nconst flowJs')[0]
+previous=subprocess.check_output(['git','show','32e04a112bfd6429e8c3eacabb1b98e08e34aa38:scripts/package-public.mjs']).decode().split('const flowCss=String.raw'+chr(96))[1].split(chr(96)+';\nconst flowJs')[0]
 assert '@keyframes ab09-flow-orbit' in previous and 'const flowJs' not in previous
 out=Path('art')
 report={};errs=[]

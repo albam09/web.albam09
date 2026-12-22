@@ -665,6 +665,30 @@ html body .ab09-flow-control:not(#ab09-flow-skip){
 html body .ab09-flow-control:active:not(#ab09-flow-skip){
  box-shadow:inset 0 2px 5px rgba(0,0,0,.35),inset 0 1px 1px rgba(210,255,245,.12),0 1px 0 rgba(3,13,12,.9)!important
 }
+/* Readable text on dark rotated/animated controls, including older
+   detail-page and article buttons that used the former purple variable. */
+html body .bbs-breadcrumb a,html body .bbs-related-links a,html body.detail-renew .seo-breadcrumb a,html body.detail-renew .detail-sticky-call a,
+html body .bbs-related-links a:visited,html body.detail-renew .detail-sticky-call a:visited{
+ color:#dffbf5!important;-webkit-text-fill-color:#dffbf5!important;text-shadow:none!important
+}
+html body .bbs-related-links a,html body.detail-renew .detail-sticky-call a:last-child{
+ background:#0c2624!important;border-color:#2e8178!important
+}
+html body .bbs-breadcrumb a,html body.detail-renew .seo-breadcrumb a{color:#2ddcbb!important;-webkit-text-fill-color:#2ddcbb!important}
+html body .ab09-flow-control.ab09-flow-live:not(#ab09-flow-skip):not(.danger):not([disabled]),
+html body .ab09-flow-control.ab09-flow-live:not(#ab09-flow-skip) :is(span,strong,b,small,em):not(.ab09-ad-label){
+ color:#edfff9!important;-webkit-text-fill-color:#edfff9!important;text-shadow:0 1px 2px rgba(0,0,0,.28)!important
+}
+html body .area-wrap .area-list li.current a.ab09-flow-control.ab09-flow-live:not(#ab09-flow-skip),
+html body .area-wrap .area-list li[aria-current="page"] a.ab09-flow-control.ab09-flow-live:not(#ab09-flow-skip){
+ color:#b7ff48!important;-webkit-text-fill-color:#b7ff48!important
+}
+html body .ab09-region-intent .ab09-region-intent__links a.ab09-flow-control.ab09-flow-live:hover:not(#ab09-flow-skip){
+ color:#b7ff48!important;-webkit-text-fill-color:#b7ff48!important
+}
+/* Intentional light gold AD badges and yellow map warning keep dark ink. */
+html body .ab09-ad-label{color:#060f0f!important;-webkit-text-fill-color:#060f0f!important;text-shadow:none!important}
+html body .map-tile-retry{color:#211b00!important;-webkit-text-fill-color:#211b00!important}
 @property --ab09-flow-pos {syntax:"<percentage>";inherits:false;initial-value:0%}
 @property --ab09-orbit-angle {syntax:"<angle>";inherits:false;initial-value:0deg}
 @property --ab09-frame-angle {syntax:"<angle>";inherits:true;initial-value:0deg}
@@ -757,7 +781,7 @@ const flowJs=String.raw`(()=>{
  const isMap=location.pathname.startsWith("/map/");
  const controls=isMap
   ? "#top button, #top a, #panel button:not(.place-item), #panel a[role=button], .map-personal-toolbar button, .map-list-toggle, #zoom button, .leaflet-control-zoom a, .pop-actions a, .pop-actions button"
-  : "button:not([disabled]):not(.danger):not([aria-disabled='true']), input[type=button]:not([disabled]), input[type=submit]:not([disabled]), a[role=button], a[class*=btn], a[class*=button], a[class*=__cta], a[class*=__action], .area-list li > a, .site-member-login, .site-drawer__link, .global-place-search__button, .balba-button, .business-desc-card__button, .directory-map-pin, .explorer-btn:not(.danger), .detail-btn, .bbs-pagination a, .bbs-intent-links a, .ab09-region-intent__links a, .ab09-ad-arrow, .balba-home-promo__button, .ab09-partner-card__button, .index-partner-contact-card__button, summary";
+  : "button:not([disabled]):not(.danger):not([aria-disabled='true']), input[type=button]:not([disabled]), input[type=submit]:not([disabled]), a[role=button], a[class*=btn], a[class*=button], a[class*=__cta], a[class*=__action], .area-list li > a, .site-member-login, .site-drawer__link, .global-place-search__button, .balba-button, .business-desc-card__button, .directory-map-pin, .explorer-btn:not(.danger), .detail-btn, .bbs-pagination a, .bbs-intent-links a, .ab09-region-intent__links a, .bbs-related-links a, .detail-sticky-call a, .ab09-ad-arrow, .balba-home-promo__button, .ab09-partner-card__button, .index-partner-contact-card__button, summary";
  const cards=isMap?"":".ab09-shared-hero,.balba-hero,.rotating-list-container,section[list]>div[wrapper]>ul,.business-desc-card,.ab09-index-intro-card,.info-fold-card,.info-map-card,.ab09-partner-card,.partner-contact-card,.explore-index-card,.explorer-card,.explorer-panel,.bbs-table,.bbs-article-card,.balba-section,.balba-sidecard,.balba-item,.detail-info-card,.detail-section,.top12-item,.nearest-card";
  const candidates=controls+(cards?","+cards:"");
  const tracked=new WeakSet();
@@ -808,7 +832,7 @@ async function flowHtml(dir){
   if(ent.isDirectory()){await flowHtml(f);continue;}
   if(ent.name!=='index.html')continue;
   const h=await fs.readFile(f,'utf8');if(!/<\/head>/i.test(h))continue;
-  const next=h.replace('</head>','<link rel="stylesheet" href="/css/ab09-cyber-flow-20261223.css?v='+lightKey+'"><script defer src="/js/ab09-cyber-flow-20261223.js?v=20261223-0803-depth"></script>\n</head>');
+  const next=h.replace('</head>','<link rel="stylesheet" href="/css/ab09-cyber-flow-20261223.css?v='+lightKey+'"><script defer src="/js/ab09-cyber-flow-20261223.js?v=20261223-0811-contrast"></script>\n</head>');
   if(next!==h){await fs.writeFile(f,next);flowCount++;}
  }
 }

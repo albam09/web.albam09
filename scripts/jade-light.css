@@ -130,9 +130,12 @@
   html body .ab09-flow-control.ab09-flow-live:is(#nearest-open-button,#floating-top12-btn,.global-place-search__button,.detail-btn.primary)::after {
     animation-duration:3.8s;animation-delay:-.65s;
   }
-  html body .ab09-flow-control.ab09-flow-live:is(.balba-button--hero,.top12-location-btn):not(#ab09-flow-skip) {
-    color:#03221e!important;-webkit-text-fill-color:#03221e!important;
+  html body .ab09-flow-control.ab09-flow-live:is(.balba-button--hero,.top12-location-btn):not(#ab09-flow-skip):not(.danger,[disabled]):not([aria-disabled=true]) {
+    color:#03221e!important;-webkit-text-fill-color:#03221e!important;text-shadow:none!important;
     background-image:linear-gradient(112deg,#1cc5a9 23%,#70f7ce 50%,#22c8ae 74%)!important;
+  }
+  html body .ab09-flow-control.ab09-flow-live:is(.balba-button--hero,.top12-location-btn):not(#ab09-flow-skip) :is(span,strong,small,em,b) {
+    color:inherit!important;-webkit-text-fill-color:inherit!important;text-shadow:none!important;
   }
   html body .ab09-flow-control.ab09-flow-live:is(.global-place-search__button,.auth-tab:not(.is-active),.nearest-action-btn,.explorer-btn,.site-drawer__tab,.site-drawer__action,.btn:not(.active),.chip:not(.selected-area),.site-member-login):not(.danger):not(#ab09-flow-skip) {
     color:#edfffb!important;-webkit-text-fill-color:#edfffb!important;
