@@ -43,9 +43,22 @@ def shot(p,name):p.screenshot(path=out/(name+'.png'))
 def run(p,m,n):
  tag=n+('_m' if m else '_pc')
  print('page',tag,flush=True)
- one(p,n,False);before=geom(p)
+ # The site intentionally reshuffles businesses on reload. Change just the
+ # sheet in one document to compare identical text, photos and ordering.
+ one(p,n)
+ p.evaluate("""css=>{
+   const sheet=document.querySelector('link[href*="ab09-cyber-flow"]')
+   sheet.disabled=true
+   const original=document.createElement('style')
+   original.id='baseline-lighting';original.textContent=css;document.head.append(original)
+ }""",previous)
+ p.wait_for_timeout(220);before=geom(p)
  if n=='home':shot(p,'before_'+tag)
- one(p,n);after=geom(p)
+ p.evaluate("""()=>{
+   document.querySelector('link[href*="ab09-cyber-flow"]').disabled=false
+   document.getElementById('baseline-lighting').remove()
+ }""")
+ p.wait_for_timeout(340);after=geom(p)
  changes=[(k,str(before[k])[:95],str(after[k])[:95]) for k in before if before[k]!=after[k]]
  check(not changes,(tag,changes[:4]))
  report[tag]={'delta':changes,'width':after['width'],'rows':effects(p)}
@@ -54,6 +67,9 @@ def run(p,m,n):
   if r[6]=='jade-satin':check(r[2]!='static' and r[9]=='none',(tag,'off control',r[:8]))
  if n in ('home','region','map','story','login','detail','explore'):shot(p,tag)
  if n=='home':
+  if m:
+   label=p.locator('.area-list li[data-page="karaoke2"] a').first.evaluate("""e=>{const s=getComputedStyle(e,'::after');return [s.content,s.position,s.opacity,s.animationName]}""")
+   check('광천동' in label[0] and label[1]=='static' and label[2]=='1' and label[3]=='none',('mobile district',label))
   check(len([r for r in moving if r[6]=='jade-satin'])>=12,('buttons',tag))
   check(len([r for r in moving if r[5]=='jade-orbit'])>=2,('orbit',tag))
   check(len(set(r[7] for r in moving if r[6]=='jade-satin'))>=10,('phase',tag))
@@ -76,6 +92,9 @@ def run(p,m,n):
   p.locator('.info-fold-card summary').first.click()
   p.evaluate("window.scrollTo({top:0,behavior:'instant'})")
  if n in ('home','region'):
+  if n=='home':
+   top=p.locator('#top12-panel a.top12-item')
+   check(top.count()==12 and top.evaluate_all('els=>els.every(e=>e.protocol==="tel:")'),('top12 links',tag,top.count()))
   p.locator('#nearest-open-button').click()
   p.wait_for_selector('.nearest-item .nearest-dist')
   p.wait_for_timeout(380)
@@ -109,6 +128,12 @@ with sync_playwright() as pw:
   p=b.new_page(viewport={'width':375 if m else 1366,'height':820},reduced_motion="reduce",is_mobile=m)
   one(p,'home')
   check(not p.evaluate("document.getAnimations().filter(a=>/^(jade-|ab09-)/.test(a.animationName)).length"),('reduce',m))
+  p.close()
+ for q in [320,350,414]:
+  p=b.new_page(viewport={'width':q,'height':844},is_mobile=True,has_touch=True)
+  one(p,'home')
+  check(p.evaluate("""()=>{const a=document.querySelector('.area-list li[data-page="karaoke2"] a'),s=getComputedStyle(a,'::after');return s.content.includes('광천동')&&s.opacity==='1'&&s.position==='static'&&s.animationName==='none'&&[...document.querySelectorAll('.area-list a')].every(e=>e.getBoundingClientRect().right<=innerWidth+1)}"""),('mobile labels',q))
+  shot(p,'narrow_'+str(q))
   p.close()
  b.close()
 (out/'results.json').write_text(json.dumps(report,ensure_ascii=False))

@@ -34,3 +34,9 @@ jobs:
           name: jade-inspection
           retention-days: 1
           path: art/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jade-public
+          retention-days: 1
+          include-hidden-files: false
+          path: dist/
