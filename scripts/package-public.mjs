@@ -692,7 +692,7 @@ html body .map-tile-retry{color:#211b00!important;-webkit-text-fill-color:#211b0
 @property --ab09-flow-pos {syntax:"<percentage>";inherits:false;initial-value:0%}
 @property --ab09-orbit-angle {syntax:"<angle>";inherits:false;initial-value:0deg}
 @property --ab09-frame-angle {syntax:"<angle>";inherits:true;initial-value:0deg}
-@property --ab09-frame-step {syntax:"<length>";inherits:true;initial-value:0px}
+@property --ab09-frame-step {syntax:"<length>";inherits:false;initial-value:0px}
 @keyframes ab09-flow-slide{0%{--ab09-flow-pos:0%}100%{--ab09-flow-pos:100%}}
 @keyframes ab09-flow-orbit{to{--ab09-orbit-angle:360deg}}
 @keyframes ab09-frame-orbit{to{--ab09-frame-angle:360deg}}
@@ -712,7 +712,7 @@ html body .map-tile-retry{color:#211b00!important;-webkit-text-fill-color:#211b0
  @supports ((mask-composite:exclude) or (-webkit-mask-composite:xor)){
   /* Regular pages intentionally hide the fixed viewport frame; animate
      their original full-document shell instead of creating a second border. */
-  html body.ui-unified-page{animation:ab09-shell-stream 5s linear infinite!important}
+  html body.ui-unified-page::before{animation:ab09-shell-stream 5s linear infinite!important}
   html body.ui-unified-page::before{
    border-color:transparent!important;box-shadow:none!important;padding:2px!important;box-sizing:border-box!important;
    background:linear-gradient(180deg,#245b56 0%,#245b56 23%,#24d5b5 37%,#b7ff48 48%,#24d5b5 59%,#245b56 77%,#245b56 100%)!important;
@@ -732,7 +732,7 @@ html body .map-tile-retry{color:#211b00!important;-webkit-text-fill-color:#211b0
  /* Light travels diagonally across each visible button and link. The
     existing text, border thickness, shape and click targets do not move. */
  html body .ab09-flow-control.ab09-flow-live:not(#ab09-flow-skip){
-  background-image:linear-gradient(116deg,#0b1b1a 0%,#0c2624 22%,#17514c 39%,#23766b 48%,#2b8b7b 52%,#17514c 57%,#0c2624 75%,#0b1b1a 100%)!important;
+  background-image:linear-gradient(116deg,#0b1b1a 0%,#0c2624 22%,#17514c 39%,#17564e 48%,#1b655c 52%,#17514c 57%,#0c2624 75%,#0b1b1a 100%)!important;
   background-size:320% 100%!important;background-position:var(--ab09-flow-pos) 50%!important;background-repeat:no-repeat!important;
   border-color:#2e8178!important;outline-color:rgba(36,213,181,.45)!important;
   animation:ab09-flow-slide 4.8s linear infinite alternate!important;
@@ -818,7 +818,12 @@ const flowJs=String.raw`(()=>{
  }
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start,{once:true});else start();
 })();`;
-await fs.writeFile(path.join(out,'css/ab09-cyber-flow-20261223.css'),flowCss);
+// Package the highlights with the existing observer's stylesheet. Keep one
+// request per asset and give changed CSS a fresh browser cache key.
+const {createHash}=await import('node:crypto');
+const lightSheet=flowCss+'\n'+await fs.readFile(path.join(root,'scripts/jade-light.css'),'utf8');
+const lightKey=createHash('sha256').update(lightSheet).digest('hex').slice(0,12);
+await fs.writeFile(path.join(out,'css/ab09-cyber-flow-20261223.css'),lightSheet);
 await fs.writeFile(path.join(out,'js/ab09-cyber-flow-20261223.js'),flowJs);
 let flowCount=0;
 async function flowHtml(dir){
@@ -827,7 +832,7 @@ async function flowHtml(dir){
   if(ent.isDirectory()){await flowHtml(f);continue;}
   if(ent.name!=='index.html')continue;
   const h=await fs.readFile(f,'utf8');if(!/<\/head>/i.test(h))continue;
-  const next=h.replace('</head>','<link rel="stylesheet" href="/css/ab09-cyber-flow-20261223.css?v=20261223-0811-contrast"><script defer src="/js/ab09-cyber-flow-20261223.js?v=20261223-0811-contrast"></script>\n</head>');
+  const next=h.replace('</head>','<link rel="stylesheet" href="/css/ab09-cyber-flow-20261223.css?v='+lightKey+'"><script defer src="/js/ab09-cyber-flow-20261223.js?v=20261223-0811-contrast"></script>\n</head>');
   if(next!==h){await fs.writeFile(f,next);flowCount++;}
  }
 }
