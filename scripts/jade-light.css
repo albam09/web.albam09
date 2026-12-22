@@ -1,0 +1,198 @@
+/* Albam09 | jade and champagne light. Decorations are non-interactive.
+   Nothing animates a control's box or its label. Keep the page usable if
+   motion paths, masks or any of the animation features are unavailable. */
+@keyframes jade-orbit {to{offset-distance:100%}}
+@keyframes jade-satin {
+  0%     {background-position:130% 50%;opacity:0}
+  5%     {opacity:.94}
+  31%    {opacity:1}
+  39%,100% {background-position:-30% 50%;opacity:0}
+}
+@keyframes jade-current {
+  0% {background-position:115% 50%}
+  100% {background-position:-15% 50%}
+}
+@keyframes jade-dawn {
+  0%,100% {transform:translate3d(-7%,-6%,0) scale(.95);opacity:.63}
+  52% {transform:translate3d(4%,8%,0) scale(1.05);opacity:1}
+}
+@keyframes jade-flare {
+  0%,100% {opacity:.32}
+  48% {opacity:.95}
+  65% {opacity:.58}
+  76% {opacity:.84}
+}
+@keyframes jade-pulse {
+  0%,100% {box-shadow:0 0 3px 1px #a8ff3c94,0 0 0 2px #a8ff3c2b}
+  60% {box-shadow:0 0 11px 2px #a8ff3ca6,0 0 0 8px #a8ff3c00}
+}
+@keyframes jade-signal {
+  0%,100% {opacity:.44;transform:scale(.78) rotate(0deg)}
+  46% {opacity:1;transform:scale(1.05) rotate(18deg)}
+}
+@media screen and (prefers-reduced-motion:no-preference) and (forced-colors:none) {
+  :root {
+    --jade-stream:linear-gradient(90deg,transparent 27%,#0fd5aa00 31%,#19d5b378 43%,#6fffe1 49%,#ffffdb 50%,#3de9cf 51%,#23d4be38 56%,transparent 63%);
+    --jade-glass:linear-gradient(112deg,transparent 34%,#23e1c00d 40%,#7cffe827 46%,#e8fff84d 49%,#adfff732 50%,#4affd915 53%,transparent 60%);
+    --jade-gold:linear-gradient(112deg,transparent 34%,#f9cd5412 42%,#fff5ba55 48%,#ffffed88 49.5%,#fff1b341 51%,transparent 59%);
+  }
+
+  :where(header.site-menu-host) {position:relative}
+  /* A travelling reflection connects the masthead to the regional keys. */
+  html body:is(.ui-unified-page,.detail-renew) header.site-menu-host::after {
+    content:"";pointer-events:none;position:absolute;bottom:0;left:0;
+    width:100%;height:1px;background:var(--jade-stream) 0 0 / 230% 100% no-repeat;
+    animation:jade-current 5.8s linear -2.4s infinite;
+  }
+  html body header.site-menu-host [logo] :is([title],[data-title]) {
+    background-image:linear-gradient(109deg,#e6bf5a 32%,#f6dd89 44%,#fffef1 49%,#fff6c1 51%,#ecc65f 58%,#f4d77b 72%)!important;
+    background-size:230% 100%!important;
+    background-position:var(--ab09-glow-position) 50%!important;
+    animation:ab09-plum-flow 5.6s ease-in-out -1s infinite!important;
+  }
+  html body .balba-hero .balba-eyebrow__dot {animation:jade-pulse 2.9s ease-in-out infinite}
+  html body .balba-hero .balba-hero__index strong {
+    background:linear-gradient(106deg,#2ddbb832 32%,#6cffed78 50%,#23b79b36 69%) 0 50% / 250% 100%;
+    background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+    animation:jade-current 7s ease-in-out -1.6s infinite;
+  }
+
+  /* A moving pool of light and two constellations behind the introduction. */
+  html body .balba-hero.balba-hero .balba-hero__shine {
+    inset:0 0 0 auto!important;width:min(65%,780px)!important;height:100%!important;
+    border-radius:0!important;background:none!important;pointer-events:none!important;
+  }
+  html body .balba-hero .balba-hero__shine::before,
+  html body .balba-hero .balba-hero__shine::after {
+    content:"";position:absolute;inset:0;pointer-events:none;
+  }
+  html body .balba-hero .balba-hero__shine::before {
+    background:
+      radial-gradient(ellipse 46% 47% at 74% 38%,#24ecc035,transparent),
+      radial-gradient(ellipse 36% 50% at 94% 82%,#f6cc6619,transparent),
+      radial-gradient(ellipse 49% 39% at 40% 85%,#0ebcb11a,transparent);
+    animation:jade-dawn 8s ease-in-out -2s infinite;
+  }
+  html body .balba-hero .balba-hero__shine::after {
+    background:
+      radial-gradient(ellipse 1px 11px at 78% 34%,#eafff7,transparent),
+      radial-gradient(ellipse 10px 1px at 78% 34%,#eafff7,transparent),
+      radial-gradient(circle at 78% 34%,#f5fffd 1px,#56ffe580 2px,transparent 10px),
+      radial-gradient(ellipse 1px 7px at 58% 17%,#fff4bb,transparent),
+      radial-gradient(ellipse 7px 1px at 58% 17%,#fff4bb,transparent),
+      radial-gradient(circle at 58% 17%,#fffce4 1px,#fad8676b 2px,transparent 8px),
+      radial-gradient(circle at 88% 65%,#eafff8 1px,#53ffd466 2px,transparent 6px),
+      radial-gradient(circle at 65% 71%,#6bffda 1px,transparent 2px),
+      radial-gradient(circle at 94% 23%,#a8ffec 1px,transparent 2px),
+      radial-gradient(circle at 47% 54%,#56ebd7ae 1px,transparent 2px),
+      radial-gradient(circle at 83% 84%,#f8dd8d 1px,transparent 2px);
+    animation:jade-flare 4.7s ease-in-out -1.6s infinite;
+  }
+  html body .balba-hero .balba-hero__foot {
+    position:relative;
+  }
+  html body .balba-hero .balba-hero__foot::before {
+    content:"";position:absolute;top:-1px;left:0;width:100%;height:1px;pointer-events:none;
+    background:var(--jade-stream) 0 50% / 200% 100% no-repeat;
+    animation:jade-current 7s ease-in-out -4.1s infinite;
+  }
+  html body .ab09-ad-inquiry .ab09-ad-label {position:relative}
+  html body .ab09-ad-inquiry .ab09-ad-label::before {
+    content:"";position:absolute;top:-7px;right:-6px;width:14px;height:14px;pointer-events:none;
+    background:radial-gradient(ellipse 1px 7px,#fff,transparent),radial-gradient(ellipse 7px 1px,#fff,transparent),
+               radial-gradient(circle,#fffdec 1px,#ffe6a855 3px,transparent 7px);
+    animation:jade-signal 3.3s ease-in-out infinite;
+  }
+  html body .top-ad-recruit--fruit .ab09-ad-label::before {animation-delay:-1.7s}
+
+  /* Reflect only on visible controls registered by the shared observer.
+     Leave existing disclosure labels, fixed controls, map pins and relative
+     placement of the mobile menu trigger alone. */
+  :where(.ab09-flow-control:not(summary,input,.site-menu-trigger,#nearest-open-button,#floating-top12-btn,.map-list-toggle,.map-popup-close),
+    .balba-hero__foot a,.footer-sns-icons a,.map-preview-card__cta,.nearest-call,.top12-call) {
+    position:relative;
+  }
+  html body :is(.ab09-flow-control.ab09-flow-live:not(summary,input,.site-menu-trigger),
+    .balba-hero__foot a,.footer-sns-icons a,.map-preview-card__cta,.nearest-call,.top12-call):not(:disabled,[aria-disabled=true],.danger)::after {
+    content:"";pointer-events:none;user-select:none;position:absolute;inset:0;
+    border-radius:inherit;background-image:var(--jade-glass);background-size:235% 100%;
+    background-repeat:no-repeat;animation:jade-satin 5.8s ease-in-out var(--jade-phase,-1.25s) infinite;
+  }
+  html body .ab09-flow-control.ab09-flow-live:is(.balba-button--hero,.top12-location-btn,.ab09-ad-arrow,.ab09-partner-card__button):not(:disabled,[aria-disabled=true],.danger)::after {
+    background-image:var(--jade-gold);animation-duration:4.4s;
+  }
+  html body .ab09-flow-control.ab09-flow-live:is(#nearest-open-button,#floating-top12-btn,.global-place-search__button,.detail-btn.primary)::after {
+    animation-duration:3.8s;animation-delay:-.65s;
+  }
+  html body .ab09-flow-control.ab09-flow-live:is(.balba-button--hero,.top12-location-btn):not(#ab09-flow-skip) {
+    color:#03221e!important;-webkit-text-fill-color:#03221e!important;
+    background-image:linear-gradient(112deg,#1cc5a9 23%,#70f7ce 50%,#22c8ae 74%)!important;
+  }
+  html body .ab09-flow-control.ab09-flow-live:is(.global-place-search__button,.auth-tab:not(.is-active),.nearest-action-btn,.explorer-btn,.site-drawer__tab,.site-drawer__action,.btn:not(.active),.chip:not(.selected-area),.site-member-login):not(.danger):not(#ab09-flow-skip) {
+    color:#edfffb!important;-webkit-text-fill-color:#edfffb!important;
+  }
+  html body :is(.area-list li,.site-drawer__link,.balba-hero__foot a,.explore-index-card,
+    .info-fold-card,.business-desc-card,button,.chip,.footer-sns-icons a):nth-child(3n+1){--jade-phase:-2.25s}
+  html body :is(.area-list li,.site-drawer__link,.balba-hero__foot a,.explore-index-card,
+    .info-fold-card,.business-desc-card,button,.chip,.footer-sns-icons a):nth-child(3n+2){--jade-phase:-1.55s}
+  html body :is(.area-list li,.site-drawer__link,.balba-hero__foot a,.explore-index-card,
+    .info-fold-card,.business-desc-card,button,.chip,.footer-sns-icons a):nth-child(3n){--jade-phase:-.85s}
+  html body .area-list li:nth-child(1){--jade-phase:-1.5s}
+  html body .area-list li:nth-child(2){--jade-phase:-1.12s}
+  html body .area-list li:nth-child(3){--jade-phase:-.74s}
+  html body .area-list li:nth-child(4){--jade-phase:-.36s}
+  html body .area-list li:nth-child(5){--jade-phase:-5.78s}
+  html body .area-list li:nth-child(6){--jade-phase:-5.4s}
+  html body .area-list li:nth-child(7){--jade-phase:-5.02s}
+  html body .area-list li:nth-child(8){--jade-phase:-4.64s}
+  html body .area-list li:nth-child(9){--jade-phase:-4.26s}
+  html body .area-list li:nth-child(10){--jade-phase:-3.88s}
+  html body .area-list li:nth-child(11){--jade-phase:-3.5s}
+  html body .area-list li:nth-child(12){--jade-phase:-3.12s}
+
+  /* The moving point runs along the perimeter, not across the label. */
+  @supports (offset-path:inset(1px round 11px)) {
+    html body .ab09-flow-control.ab09-flow-live:is(.area-list li.current>a,.area-list li[aria-current=page]>a,
+       #nearest-open-button,#floating-top12-btn,.balba-button--hero,.global-place-search__button,
+       .detail-btn.primary,.ab09-ad-arrow,.explorer-grid-cta__button,.chip.selected-area,
+       .auth-tab.is-active,.site-member-login,.pop-actions .pop-link:first-child)::before {
+      content:"";position:absolute;top:0;left:0;width:26px;height:2px;
+      offset-path:inset(1px round var(--jade-radius,11px));offset-anchor:78% 50%;offset-rotate:auto;
+      pointer-events:none;border-radius:100%;box-shadow:0 0 7px 1px #29e8bf88;
+      background:linear-gradient(90deg,transparent 0%,#41eac7aa 33%,#b0fff4 63%,#fffeee 78%,#6fffe3 86%,transparent);
+      animation:jade-orbit var(--jade-period,4.8s) linear var(--jade-phase,-.65s) infinite;
+    }
+    html body :is(.ab09-ad-arrow,.detail-btn){--jade-radius:40px;--jade-period:4.2s}
+    html body .ab09-ad-arrow::before {width:13px}
+    html body .area-list li.current>a {--jade-period:3.8s}
+    html body .chip.selected-area {--jade-radius:4px}
+    html body #nearest-open-button {--jade-radius:15px;--jade-period:5s}
+    html body .balba-button--hero::before {
+      width:35px;background:linear-gradient(90deg,transparent,#fffabd 50%,#fff 78%,transparent);
+      box-shadow:0 0 6px 2px #ffe09e9c;
+    }
+  }
+
+  /* Sweep only the top of search, gallery, article and detail panels.
+     Other cards already have the orbiting frame in the base stylesheet. */
+  :where(.global-place-search,.explorer-preview,.map-preview-card,.balba-home-promo,.place-thumb-link,.map-personal-toolbar) {position:relative}
+  html body :is(.global-place-search,.explorer-preview,.map-preview-card,.balba-home-promo,
+      .map-personal-toolbar,.ab09-flow-card.ab09-flow-live:is(.info-fold-card,.explore-index-card,.business-desc-card),
+      .place-thumb-link:is(:hover,:focus-visible))::after {
+    content:"";position:absolute;top:0;left:6%;width:88%;height:2px;pointer-events:none;
+    border-radius:10px;opacity:.8;
+    background:var(--jade-stream) 0 50% / 225% 100% no-repeat;
+    animation:jade-current 6s ease-in-out var(--jade-phase,-2.8s) infinite;
+  }
+  :where(.info-fold-card,.explore-index-card,.business-desc-card) {position:relative}
+  html body .ab09-flow-control.ab09-flow-live:not(summary,input,.site-menu-trigger,:disabled,[aria-disabled=true],.danger):is(:hover,:focus-visible)::after {
+    animation-duration:2.6s;animation-delay:-.53s;
+  }
+  html body .ab09-flow-control.ab09-flow-live:focus-visible {
+    outline:2px solid #a6ffe7!important;outline-offset:2px;
+  }
+  @media(max-width:660px) {
+    html body .balba-hero.balba-hero .balba-hero__shine {height:240px!important;width:49%!important}
+    html body .balba-hero .balba-hero__shine::after {inset:-4% -2% 22% 5%}
+  }
+}

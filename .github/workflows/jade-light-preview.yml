@@ -12,6 +12,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -24,6 +25,7 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/environment"
           source "$RUNNER_TEMP/environment/bin/activate"
           pip -q install playwright==1.51.0
+          sudo apt-get install -y -qq fonts-noto-cjk > /dev/null || true
           python3 -m http.server 8035 -b 127.0.0.1 -d dist > /dev/null 2>&1 &
           if test -f qa/lightcheck.py; then python3 qa/lightcheck.py; else python3 qa/controls.py; fi
       - uses: actions/upload-artifact@v4
