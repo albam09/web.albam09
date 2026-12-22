@@ -830,8 +830,13 @@ const flowJs=String.raw`(()=>{
     for(const record of records)for(const node of record.addedNodes)if(node instanceof Element)pending.add(node);
     if(!pending.size||frame)return;
     frame=requestAnimationFrame(()=>{
-     frame=0;const roots=[...pending];pending.clear();
-     for(const node of roots)if(node.isConnected&&!roots.some(other=>other!==node&&other.contains(node)))scan(node);
+     frame=0;const roots=new Set(pending);pending.clear();
+     for(const node of roots){
+      if(!node.isConnected)continue;
+      let ancestor=node.parentElement,covered=false;
+      while(ancestor){if(roots.has(ancestor)){covered=true;break}ancestor=ancestor.parentElement}
+      if(!covered)scan(node);
+     }
     });
    });
    changes.observe(document.body,{childList:true,subtree:true});
@@ -867,9 +872,14 @@ const motionPerformanceCss=String.raw`
     animation-timing-function:steps(200,end),ease-in-out!important;
   }
   /* Pause out-of-view decorations; observer resumes them on scrolling. */
+  html body :is(.ab09-flow-control,.ab09-flow-card):not(.ab09-flow-live):not(#ab09-flow-skip) {
+    animation-play-state:paused!important;
+  }
   html body header.site-menu-host:not(.ab09-fx-visible)::after,
   html body header.site-menu-host:not(.ab09-fx-visible) [logo] :is([title],[data-title]),
   html body .balba-hero:not(.ab09-fx-visible)::after,
+  html body .ab09-shared-hero.ab09-shared-hero.ab09-shared-hero:not(.ab09-fx-visible)::after,
+  html body .top-ad-zone .ab09-ad-inquiry.ab09-ad-inquiry:not(.ab09-fx-visible)::after,
   html body .balba-hero:not(.ab09-fx-visible) .balba-hero__shine::before,
   html body .balba-hero:not(.ab09-fx-visible) .balba-hero__shine::after,
   html body .balba-hero:not(.ab09-fx-visible) .balba-eyebrow__dot::before,
@@ -883,6 +893,8 @@ const motionPerformanceCss=String.raw`
   /* The first paint and input handlers settle before decorative motion
      begins. The original button surfaces and labels are visible from frame one. */
   html.ab09-motion-pending body.ui-unified-page::before,
+  html.ab09-motion-pending body .ab09-shared-hero.ab09-shared-hero.ab09-shared-hero::after,
+  html.ab09-motion-pending body .top-ad-zone .ab09-ad-inquiry.ab09-ad-inquiry::after,
   html.ab09-motion-pending body #bubble-viewport-frame,
   html.ab09-motion-pending body :is(.ab09-flow-control,.ab09-flow-card,.balba-hero__shine,.balba-hero__index strong,.site-menu-host [logo] [title],.site-menu-host [logo] [data-title]),
   html.ab09-motion-pending body :is(.ab09-flow-control,.ab09-flow-card,.balba-hero__shine,.balba-eyebrow__dot,.balba-hero__foot,.ab09-ad-inquiry,.ab09-ad-label,.site-menu-host,.global-place-search,.explorer-preview,.map-preview-card,.balba-home-promo,.map-personal-toolbar)::before,
@@ -902,7 +914,7 @@ async function flowHtml(dir){
   if(ent.isDirectory()){await flowHtml(f);continue;}
   if(ent.name!=='index.html')continue;
   const h=await fs.readFile(f,'utf8');if(!/<\/head>/i.test(h))continue;
-  const next=h.replace('</head>','<link rel="stylesheet" href="/css/ab09-cyber-flow-20261223.css?v='+lightKey+'"><script defer src="/js/ab09-cyber-flow-20261223.js?v=20261223-0834-motion-perf"></script>\n</head>');
+  const next=h.replace('</head>','<link rel="stylesheet" href="/css/ab09-cyber-flow-20261223.css?v='+lightKey+'"><script defer src="/js/ab09-cyber-flow-20261223.js?v=20261223-0835-motion-perf"></script>\n</head>');
   if(next!==h){await fs.writeFile(f,next);flowCount++;}
  }
 }
