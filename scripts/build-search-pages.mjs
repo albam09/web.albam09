@@ -88,7 +88,7 @@ function schemaFor(r,items){
  const url=regionUrl(r.board);
  return {'@context':'https://schema.org','@graph':[
   org,
-  {'@type':'CollectionPage','@id':url+'#webpage',url,name:r.h1,description:r.intro,inLanguage:'ko-KR',dateModified:r.board==='karaoke1'?sangmuPageModified:updated,
+  {'@type':'CollectionPage','@id':url+'#webpage',url,name:r.h1,description:r.intro,inLanguage:'ko-KR',dateModified:regionEditorialModified,
    isPartOf:{'@id':'https://albam09.com/#website'},publisher:{'@id':org['@id']},mainEntity:{'@id':url+'#places'}},
   {'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'홈',item:'https://albam09.com/'},{'@type':'ListItem',position:2,name:r.label,item:url}]},
   {'@type':'ItemList','@id':url+'#places',name:r.label+' 업소 목록',numberOfItems:items.length,
@@ -158,18 +158,92 @@ for(const board of ['index',...Object.keys(regions),'room']){
  write(`data/pages/${board}.js`,`/* Generated ${release}: ${board} */\nwindow.PUBLIC_PAGE_VENUES=${serial(rows)};\n`);
 }
 
+// Owner-requested search intent separation: keep the homepage and all existing
+// region URLs/titles, but give each regional intro its own practical focus.
+// Facts and place names come from the existing directory and regional guides.
+const regionEditorialModified='2026-12-22T22:38:30Z';
+const approvedTitles=json('data/title-restore-20261107.json').titles;
+function regionalEditorial(r,items){
+ const count=items.length;
+ const copy={
+  karaoke1:{
+   h1:'상무지구노래방 · 상무지구가라오케',
+   key:'치평동 · 상무역 · 상무연하로',
+   lead:`치평동 상무지구에 등록된 ${count}곳의 노래방·가라오케 등 업소를 위치와 개별 예약 문의 기준으로 비교합니다. 상무역, 광주시청, 라마다호텔 중 일행이 모일 기준점을 먼저 정해 보세요.`,
+   why:'상무중앙로와 상무연하로 일대에서는 가까운 상호라도 실제 출입 건물이 다를 수 있습니다. 업소 카드의 등록 주소와 지도 참고 위치를 구분해서 확인하고, 인원에 맞는 룸이나 주차 가능 여부는 해당 업소에 문의하세요.',
+   extra:sangmuBookingNote,
+   description:'상무지구 노래방·가라오케의 치평동 등록 업소 위치와 예약 문의를 한곳에서 확인하세요. 상무역·광주시청·라마다호텔 주변 이동 기준과 업소별 주소·이용 안내를 제공합니다.'
+  },
+  karaoke2:{
+   h1:'광천동노래방 · 광천동가라오케',
+   key:'유스퀘어 · 광주신세계 · 화정동',
+   lead:`광주종합버스터미널(유스퀘어)에서 출발하는 일행을 위한 광천동·서구권 노래방과 가라오케 안내입니다. 현재 서구권 등록 업소는 ${count}곳이며 실제 위치가 화정동으로 기재된 곳도 있습니다.`,
+   why:'왕가구조선은 화정동으로 등록되어 있고, 썸데이와 엘리트는 서구권의 위치 자료로 안내됩니다. 터미널과 백화점에서 만나는 장소와 업소가 있는 건물은 따로 확인하세요.',
+   extra:'유스퀘어·광주신세계·금호월드는 출발 위치를 정하는 기준점입니다. 도보 또는 차량 이동을 계획할 때는 업소의 주소나 지도 참고 위치가 확인되는지 먼저 살피고, 터미널 주차장과 목적지 주차 조건을 구분하세요.',
+   description:'광천동 노래방·가라오케를 찾는 분을 위한 유스퀘어·광주신세계·금호월드 출발 및 화정동·서구권 업소 위치 안내입니다. 등록 주소와 이동 경로를 비교할 수 있습니다.'
+  },
+  karaoke3:{
+   h1:'신안동노래방 · 신안동가라오케',
+   key:'광주역 · 중흥로 · 유동',
+   lead:`광주역을 출발점으로 신안동과 유동에서 노래방·가라오케 등 등록 업소 ${count}곳을 살펴보는 페이지입니다. 중흥로와 경양로 방향은 실제 방문 주소를 기준으로 나누어 안내합니다.`,
+   why:'광주역 주변에서 일행과 만난다면 업소가 있는 도로명이나 지번까지 확인한 뒤 이동하세요. 심쿵노래홀처럼 등록 주소가 있는 곳과 지도 핀 기준 위치만 있는 곳을 구분해 표시합니다.',
+   extra:'유동 방향과 신안동 안쪽은 같은 북구 안에서도 목적지가 다를 수 있습니다. 차량으로 오는 경우 광주역 부근 공영 주차장 운영 공지와 실제 업소 자체 주차 여부를 따로 확인하는 것이 좋습니다.',
+   description:'신안동 노래방·가라오케를 광주역, 중흥로, 경양로, 유동의 등록 업소 위치를 기준으로 찾아보세요. 주소 확인, 방문 동선, 지역 기사와 탐험기를 안내합니다.'
+  },
+  karaoke4:{
+   h1:'용봉동노래방 · 용봉동가라오케',
+   key:'전남대 후문 · 저불로 · 전철우사거리',
+   lead:`용봉동에서 전남대 후문이나 전철우사거리 주변 모임 장소를 찾는 분들을 위한 ${count}곳의 등록 업소 안내입니다. 노래방·가라오케 위치를 저불로와 용봉동 주소 자료에 따라 비교합니다.`,
+   why:'빠담빠담은 용봉동 1365-4, top탑은 저불로 55로 등록되어 있으며 오렌지는 용봉동으로 안내됩니다. 전남대 정문과 후문 중 어느 쪽에서 모일지 결정한 뒤 실제 목적지를 확인하세요.',
+   extra:'광주비엔날레 주변에서 출발하는 일정과 전대후문 상권에서 출발하는 일정은 이동 경로가 다릅니다. 골목 진입과 주차 조건은 방문 전에 각 업소에 문의하세요.',
+   description:'전남대 후문·전철우사거리·저불로를 기준으로 용봉동 노래방·가라오케의 등록 위치를 비교하세요. 용봉동 업소 목록, 대학가 이동 및 관련 기사 안내입니다.'
+  },
+  karaoke5:{
+   h1:'첨단지구노래방 · 첨단지구가라오케',
+   key:'쌍암동 · 첨단중앙로 · 쌍암공원',
+   lead:`광산구 첨단지구 쌍암동의 노래방·가라오케 등 등록 업소 ${count}곳을 비교합니다. 첨단중앙로에서 출발하는지, 쌍암공원 주변에서 모이는지 먼저 정하면 목적지 찾기가 쉽습니다.`,
+   why:'업무 모임 후 이동하는 일행은 상호뿐 아니라 건물 번지와 지도 위치를 공유하세요. 등록 주소가 있는 곳과 지도 핀 참고 위치를 각각 표시하므로 실제 방문할 건물을 확인할 수 있습니다.',
+   extra:'쌍암공원 주차시설을 이용하는 일정과 업소 자체 주차는 별개입니다. 이용 인원과 예약 가능 시간, 주차 여부는 해당 장소에서 직접 확인하세요.',
+   description:'첨단지구 노래방·가라오케를 쌍암동, 첨단중앙로와 쌍암공원 기준으로 찾아보세요. 광산구 첨단권 등록 업소의 주소·지도와 방문 전 주차 확인 정보를 제공합니다.'
+  },
+  karaoke6:{
+   h1:'목포노래방 · 목포가라오케',
+   key:'하당 · 평화광장 · 남악',
+   lead:`목포와 남악 생활권에서 노래방·가라오케 등 등록 업소 ${count}곳을 찾아볼 수 있습니다. 목포역 원도심에서 출발하는 일정과 하당·평화광장 주변에서 모이는 일정의 위치 기준을 나누었습니다.`,
+   why:'목포시 하당·상동과 무안군 남악읍은 별도 행정구역이므로 실제 주소를 확인한 뒤 이동하세요. 이 페이지의 업소와 기사는 목포·남악권을 중심으로 안내합니다.',
+   extra:'평화광장 주변에서 모이는 경우 공영 주차시설 안내와 업소의 주차 가능 여부를 구분하고, 여행·출장 일행의 복귀 교통편도 미리 확인하세요.',
+   description:'목포 노래방·가라오케를 하당, 평화광장, 목포역 원도심과 남악의 위치 기준으로 비교합니다. 전남 목포·남악권 등록 업소 및 이동·주차 안내입니다.'
+  },
+  karaoke7:{
+   h1:'광주동구노래방 · 광주동구가라오케',
+   key:'충장로 · 금남로 · 문화전당역',
+   lead:'광주 동구 충장로·금남로·문화전당역 주변에서 노래방이나 가라오케를 찾기 전 동선을 확인하는 지역 안내입니다. 현재 이 페이지에 공개 등록된 업소는 없습니다.',
+   why:'충장로의 보행 구간에서 모이는 경우와 금남로에서 차량으로 이동하는 경우는 접근 방식이 다릅니다. 국립아시아문화전당을 기준으로 일행이 합류할 장소와 목적지를 나누어 확인하세요.',
+   extra:'문화전당 주차장과 충장로 주변 주차시설은 방문할 업소의 전용 주차 공간과 구분됩니다. 실제 영업장 자료가 확인된 경우에만 동구 업소 목록에 추가합니다.',
+   description:'광주 동구의 충장로·금남로·문화전당역 주변 노래방·가라오케 방문 전 도보·차량 이동 정보를 안내합니다. 현재 공개 등록된 업소가 없어 지역 가이드 중심으로 제공합니다.'
+  },
+  karaoke8:{
+   h1:'광주남구노래방 · 광주남구가라오케',
+   key:'봉선동 · 진월동 · 백운광장',
+   lead:'광주 남구에서 노래방이나 가라오케 모임을 계획할 때 봉선동, 진월동, 백운광장을 구분해 이동 위치를 살펴보는 페이지입니다. 현재 공개 등록된 업소는 없습니다.',
+   why:'봉선동 상권에서 출발하는 모임과 백운광장을 거쳐 진월동으로 이동하는 모임은 서로 다른 동선입니다. 출발지와 실제 도착 주소를 먼저 정해 두는 편이 편리합니다.',
+   extra:'봉선시장 공영주차장과 지역 도로 접근 안내는 아래 지역 정보를 참고하세요. 업소별 주소와 영업 정보는 실제 자료가 확인된 뒤 별도로 등록합니다.',
+   description:'광주 남구의 봉선동·진월동·백운광장 노래방과 가라오케 방문 전 생활권별 위치와 교통을 안내합니다. 현재 공개 등록 업소가 없는 지역 정보 페이지입니다.'
+  }
+ }[r.board];
+ if(!copy)throw Error('Missing unique editorial '+r.board);
+ return copy;
+}
+
 for(const r of Object.values(regions)){
  const items=forBoard(r.board),file=`page/${r.board}/index.html`;
- const old=nov7.regions[r.board];
- // The user later requested these region-specific landmark and search terms.
- // Keep them inside the original collapsed introduction with its original heading.
- const restoredHero=old.hero.replace('</details>',`<p class="daum-wm-content hero-desc hero-intro-rest">${esc(r.intro)}</p><p class="daum-wm-content hero-desc hero-intro-rest">${esc(r.more+(r.board==='karaoke1'?' '+sangmuBookingNote:''))}</p></details>`);
- if(restoredHero===old.hero)throw Error('Historical region fold missing: '+r.board);
+ const copy=regionalEditorial(r,items);
  let s=read(file);
- const visibleHero=restoredHero;
+ const visibleHero=`<section title=""><h1 class="daum-wm-title">${esc(copy.h1)}</h1><p class="hero-keyline">${esc(copy.key)}</p><p class="daum-wm-content hero-desc hero-intro-teaser">${esc(copy.lead)}</p><details class="hero-intro-details"><summary><span class="hero-intro-open">+ 더보기</span><span class="hero-intro-close">− 접기</span></summary><p class="daum-wm-content hero-desc hero-intro-rest">${esc(copy.why)}</p><p class="daum-wm-content hero-desc hero-intro-rest">${esc(copy.extra)}</p></details></section>`;
  s=block(s,'HERO',visibleHero);s=block(s,'VENUE_CARDS',cards(r,items));s=block(s,'REGION_GUIDE',guide(r));s=block(s,'BUSINESS_INFO',businessInfo(r,items));
- const searchMeta=old;
- s=head(s,{title:searchMeta.title,description:searchMeta.description,url:regionUrl(r.board),image:items[0]?.image,schema:schemaFor({...r,h1:old.h1,intro:searchMeta.description},items)});
+ const approved=approvedTitles[file];
+ if(!approved)throw Error('Missing approved regional title '+file);
+ s=head(s,{title:approved,description:copy.description,url:regionUrl(r.board),image:items[0]?.image,schema:schemaFor({...r,h1:copy.h1,intro:copy.description},items)});
  // Every regional page uses the shared V18 layout, including empty regions.
  // Keep this in the generator so a clean Netlify build cannot omit the stylesheet.
  if(!s.includes('ab09-v18-comprehensive.css'))s=s.replace('</head>','<link rel="stylesheet" href="../../css/ab09-v18-comprehensive.css?v=20261112"/>\n</head>');
@@ -384,9 +458,18 @@ const changedPaths=new Set(['/',...Object.keys(regions).map(b=>`/page/${b}/`),'/
 sitemap=sitemap.replace(/<url>[\s\S]*?<\/url>/g,entry=>{
  const loc=entry.match(/<loc>https:\/\/albam09\.com([^<]*)<\/loc>/)?.[1];
  if(!changedPaths.has(loc))return entry;
- const pageModified=loc==='/page/karaoke1/'?sangmuPageModified:updated;
- return /<lastmod>/.test(entry)?entry.replace(/<lastmod>([^<]*)<\/lastmod>/,(_tag,old)=>
+ const pageModified=/^\/page\/karaoke[1-8]\/$/.test(loc)?regionEditorialModified:updated;
+ entry=/<lastmod>/.test(entry)?entry.replace(/<lastmod>([^<]*)<\/lastmod>/,(_tag,old)=>
   `<lastmod>${Date.parse(old)>Date.parse(pageModified)?old:pageModified}</lastmod>`):entry.replace('</url>',`<lastmod>${pageModified}</lastmod></url>`);
+ const board=loc.match(/^\/page\/(karaoke[1-8])\/$/)?.[1];
+ if(board){
+  const first=forBoard(board)[0];
+  if(first){
+   entry=entry.replace(/<image:loc>[^<]*<\/image:loc>/,`<image:loc>https://albam09.com${esc(first.image)}</image:loc>`)
+    .replace(/<image:caption>[^<]*<\/image:caption>/,`<image:caption>${esc(regions[board].label)} 노래방·가라오케 대표 이미지</image:caption>`);
+  }else entry=entry.replace(/\s*<image:image>[\s\S]*?<\/image:image>/g,'');
+ }
+ return entry;
 });
 write('sitemap.xml',sitemap);
 write('data/release.json',JSON.stringify({release,updatedAt:updated,directorySha256:createHash('sha256').update(serial(venues)).digest('hex'),venueCount:venues.length,regions:Object.fromEntries(Object.keys(regions).map(b=>[b,forBoard(b).length]))},null,2)+'\n');
