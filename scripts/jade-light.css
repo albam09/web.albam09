@@ -12,8 +12,8 @@ html body header.site-menu-host {
 @keyframes jade-orbit {to{offset-distance:100%}}
 @keyframes jade-satin {
   0%     {background-position:130% 50%;opacity:0}
-  5%     {opacity:.78}
-  31%    {opacity:.84}
+  5%     {opacity:.66}
+  31%    {opacity:.72}
   39%,100% {background-position:-30% 50%;opacity:0}
 }
 @keyframes jade-current {
@@ -22,13 +22,13 @@ html body header.site-menu-host {
 }
 @keyframes jade-dawn {
   0%,100% {transform:translate3d(-7%,-6%,0) scale(.95);opacity:.56}
-  52% {transform:translate3d(4%,8%,0) scale(1.05);opacity:.86}
+  52% {transform:translate3d(4%,8%,0) scale(1.05);opacity:.74}
 }
 @keyframes jade-flare {
   0%,100% {opacity:.28}
-  48% {opacity:.78}
+  48% {opacity:.66}
   65% {opacity:.50}
-  76% {opacity:.70}
+  76% {opacity:.60}
 }
 @keyframes jade-pulse {
   0%,100% {box-shadow:0 0 3px 1px #a8ff3c78,0 0 0 2px #a8ff3c24}
@@ -36,11 +36,11 @@ html body header.site-menu-host {
 }
 @keyframes jade-signal {
   0%,100% {opacity:.38;transform:scale(.78) rotate(0deg)}
-  46% {opacity:.82;transform:scale(1.05) rotate(18deg)}
+  46% {opacity:.69;transform:scale(1.05) rotate(18deg)}
 }
 @media screen and (prefers-reduced-motion:no-preference) and (forced-colors:none) {
   :root {
-    --jade-stream:linear-gradient(90deg,transparent 27%,#0fd5aa00 31%,#19d5b366 43%,#6fffe1d9 49%,#ffffdbe0 50%,#3de9cfd9 51%,#23d4be38 56%,transparent 63%);
+    --jade-stream:linear-gradient(90deg,transparent 27%,#0fd5aa00 31%,#19d5b354 43%,#6fffe1b7 49%,#ffffdbbd 50%,#3de9cfb7 51%,#23d4be38 56%,transparent 63%);
     --jade-glass:linear-gradient(112deg,transparent 34%,#23e1c00d 40%,#7cffe827 46%,#e8fff84d 49%,#adfff732 50%,#4affd915 53%,transparent 60%);
     --jade-gold:linear-gradient(112deg,transparent 34%,#f9cd5412 42%,#fff5ba55 48%,#ffffed88 49.5%,#fff1b341 51%,transparent 59%);
   }
@@ -53,7 +53,7 @@ html body header.site-menu-host {
     animation:jade-current 6.4s linear -2.4s infinite;
   }
   html body header.site-menu-host [logo] :is([title],[data-title]) {
-    background-image:linear-gradient(109deg,#e6bf5a 32%,#f6dd89 44%,#fff4dc 49%,#ffedb5 51%,#ecc65f 58%,#f4d77b 72%)!important;
+    background-image:linear-gradient(109deg,#e6bf5a 32%,#f6dd89 44%,#f8e7bc 49%,#f7e2ac 51%,#ecc65f 58%,#f4d77b 72%)!important;
     background-size:230% 100%!important;
     background-position:var(--ab09-glow-position) 50%!important;
     animation:ab09-plum-flow 6.3s ease-in-out -1s infinite!important;
@@ -175,8 +175,8 @@ html body header.site-menu-host {
        .auth-tab.is-active,.site-member-login,.pop-actions .pop-link:first-child)::before {
       content:"";position:absolute;top:0;left:0;width:var(--jade-length,26px);height:2px;
       offset-path:inset(1px round var(--jade-radius,11px));offset-anchor:78% 50%;offset-rotate:auto;
-      pointer-events:none;border-radius:100%;box-shadow:0 0 6px 1px #29e8bf70;
-      background:linear-gradient(90deg,transparent 0%,#41eac7aa 33%,#b0fff4e0 63%,#fffeeeda 78%,#6fffe3d9 86%,transparent);
+      pointer-events:none;border-radius:100%;box-shadow:0 0 5px 1px #29e8bf56;
+      background:linear-gradient(90deg,transparent 0%,#41eac7aa 33%,#b0fff4be 63%,#fffeeeb9 78%,#6fffe3b8 86%,transparent);
       animation:jade-orbit var(--jade-period,5.4s) linear var(--jade-phase,-.65s) infinite;
     }
     html body :is(.ab09-ad-arrow,.detail-btn){--jade-radius:40px;--jade-period:4.8s}
@@ -188,8 +188,8 @@ html body header.site-menu-host {
     html body #nearest-open-button {--jade-radius:15px;--jade-period:5.6s}
     html body .balba-button--hero {--jade-length:35px}
     html body .ab09-flow-control.ab09-flow-live.balba-button--hero:not(#ab09-flow-skip)::before {
-      background:linear-gradient(90deg,transparent,#fffabd 50%,#fff 78%,transparent);
-      box-shadow:0 0 5px 2px #ffe09e80;
+      background:linear-gradient(90deg,transparent,#fffabdce 50%,#ffffffcf 78%,transparent);
+      box-shadow:0 0 4px 1px #ffe09e66;
     }
   }
 
@@ -207,7 +207,7 @@ html body header.site-menu-host {
       .map-personal-toolbar,.ab09-flow-card.ab09-flow-live:is(.info-fold-card,.explore-index-card,.business-desc-card),
       .place-thumb-link:is(:hover,:focus-visible))::after {
     content:"";position:absolute;top:0;left:6%;width:88%;height:2px;pointer-events:none;
-    border-radius:10px;opacity:.68;
+    border-radius:10px;opacity:.56;
     background:var(--jade-stream) 0 50% / 225% 100% no-repeat;
     animation:jade-current 6.8s ease-in-out var(--jade-phase,-2.8s) infinite;
   }
@@ -228,26 +228,66 @@ html body header.site-menu-host {
    and slow the sweep slightly, without changing labels or panel geometry. */
 @keyframes ab09-flow-gleam {
   0%,100% {outline-color:rgba(36,213,181,.18)}
-  50% {outline-color:rgba(36,213,181,.69)}
+  50% {outline-color:rgba(36,213,181,.54)}
 }
 @keyframes ab09-hero-beam {
   0% {transform:translateX(-105%) skewX(-18deg);opacity:.09}
-  30% {opacity:.68}
-  65% {transform:translateX(105%) skewX(-18deg);opacity:.53}
+  30% {opacity:.57}
+  65% {transform:translateX(105%) skewX(-18deg);opacity:.45}
   100% {transform:translateX(105%) skewX(-18deg);opacity:0}
 }
 @media(prefers-reduced-motion:no-preference) {
   html body.ui-unified-page::before,
-  html body #bubble-viewport-frame::after {opacity:.86!important}
+  html body #bubble-viewport-frame::after {opacity:.71!important}
   html body .ab09-flow-control.ab09-flow-live:not(#ab09-flow-skip) {
     animation-duration:5.4s!important;
   }
   html body .ab09-flow-card.ab09-flow-live:not(#ab09-flow-skip):not(.ab09-shared-hero):not(.balba-hero):not(.top-ad-slot) {
     background:linear-gradient(145deg,#0e2522,#060f0f) padding-box,
-      conic-gradient(from var(--ab09-orbit-angle),#245b56 0deg,#245b56 235deg,#27bb9e 282deg,#9ce66b 302deg,#27bb9e 325deg,#245b56 360deg) border-box!important;
+      conic-gradient(from var(--ab09-orbit-angle),#245b56 0deg,#245b56 235deg,#269f8c 282deg,#84c96f 302deg,#269f8c 325deg,#245b56 360deg) border-box!important;
     animation-duration:10s,5.6s!important;
   }
   html body .ab09-shared-hero.ab09-shared-hero.ab09-shared-hero::after,
   html body .balba-hero:not(.ab09-shared-hero)::after {animation-duration:8.1s!important}
   html body .top-ad-zone .ab09-ad-inquiry.ab09-ad-inquiry::after {animation-duration:7.5s!important}
+}
+
+/* Sculpted controls: a subtle raised rim, a shaded lower face and a
+   separate base edge give true depth even when motion is reduced.
+   Keep the original shape, foreground, dimensions and click targets. */
+html body :is(.ab09-flow-control,button,input[type=button],input[type=submit],a[role=button],
+ .site-member-login,.site-menu-trigger,.nearest-call,.top12-call,.map-preview-card__cta,
+ .map-list-toggle,.leaflet-control-zoom a,.footer-sns-icons a):not(#ab09-flow-skip):not(.leaflet-marker-icon,.leaflet-marker-pane *,.place-item):not(:disabled,[aria-disabled=true]) {
+  box-shadow:
+    inset 0 1px 1px rgba(231,255,248,.34),
+    inset 0 3px 7px rgba(157,231,215,.13),
+    inset 1px 0 1px rgba(181,239,225,.12),
+    inset -1px 0 2px rgba(0,0,0,.20),
+    inset 0 -3px 0 rgba(0,0,0,.26),
+    inset 0 -7px 12px rgba(0,0,0,.34),
+    0 3px 0 #071210,
+    0 4px 0 rgba(95,166,151,.25),
+    0 7px 11px rgba(0,0,0,.42)!important;
+}
+html body :is(.ab09-flow-control,button,input[type=button],input[type=submit],a[role=button],
+ .site-member-login,.site-menu-trigger,.nearest-call,.top12-call,.map-preview-card__cta,
+ .map-list-toggle,.leaflet-control-zoom a,.footer-sns-icons a):not(#ab09-flow-skip):not(.leaflet-marker-icon,.leaflet-marker-pane *,.place-item):not(:disabled,[aria-disabled=true]):active {
+  box-shadow:inset 0 2px 5px rgba(0,0,0,.42),
+    inset 0 1px 1px rgba(217,248,240,.17),
+    inset 0 -2px 4px rgba(0,0,0,.25),
+    0 1px 0 #071210,0 2px 3px rgba(0,0,0,.30)!important;
+}
+
+/* Softer travelling face reflection, with the original contrast intact. */
+@media(prefers-reduced-motion:no-preference) {
+  html body .ab09-flow-control.ab09-flow-live:not(#ab09-flow-skip) {
+    background-image:linear-gradient(116deg,#0b1b1a 0%,#0c2624 22%,#164741 39%,#174d46 48%,#19594f 52%,#164741 57%,#0c2624 75%,#0b1b1a 100%)!important;
+  }
+  html body .area-wrap .area-list li>a.ab09-flow-control.ab09-flow-live:not(#ab09-flow-skip) {
+    background-image:linear-gradient(116deg,#091918 0%,#0c2421 28%,#10302d 43%,#173f39 51%,#10302d 60%,#0c2421 73%,#091918 100%)!important;
+  }
+  html body .area-wrap .area-list li.current a.ab09-flow-control.ab09-flow-live:not(#ab09-flow-skip),
+  html body .area-wrap .area-list li[aria-current=page] a.ab09-flow-control.ab09-flow-live:not(#ab09-flow-skip) {
+    background-image:linear-gradient(116deg,#091918 0%,#102c29 25%,#17413b 40%,#1d4b42 50%,#17413b 60%,#102c29 75%,#091918 100%)!important;
+  }
 }
