@@ -1,0 +1,34 @@
+name: Jade lighting visual regression
+on:
+  push:
+    branches: [ui-checks/jade-light-20261223]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build public assets
+        run: |
+          mkdir -p art
+          COMMIT_REF="$GITHUB_SHA" node scripts/build-netlify-v19.mjs
+      - name: Desktop and mobile web checks
+        run: |
+          python3 -m venv "$RUNNER_TEMP/environment"
+          source "$RUNNER_TEMP/environment/bin/activate"
+          pip -q install playwright==1.51.0
+          python3 -m http.server 8035 -b 127.0.0.1 -d dist > /dev/null 2>&1 &
+          if test -f qa/lightcheck.py; then python3 qa/lightcheck.py; else python3 qa/controls.py; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: jade-inspection
+          retention-days: 1
+          path: art/
