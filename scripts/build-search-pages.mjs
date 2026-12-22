@@ -288,10 +288,14 @@ for(const [id,entry] of Object.entries(taxonomy.articles)){
  write(file,s);
 }
 
-// Keep article previews on their own primary regional archive.
+// Keep homepage previews unchanged. Regional previews should feature other
+// articles from that region, while the full archive retains every article.
+const homeBbsPreview=read('index.html').match(/<section\b(?=[^>]*data-bbs-region=["']all["'])[^>]*>[\s\S]*?<\/section>/)?.[0];
+if(!homeBbsPreview)throw Error('Homepage BBS preview missing');
+const homePreviewArticleIds=new Set([...homeBbsPreview.matchAll(/href=["']\/bbs\/(\d+)\//g)].map(m=>m[1]));
 for(const r of Object.values(regions)){
  const ids=(taxonomy.regions[r.board]?.article_ids||[]).filter(id=>fs.existsSync(path.join(root,`bbs/${id}/index.html`)));
- const featured=r.board==='karaoke1'?ids.filter(id=>!landingPromotionIds.has(id)):ids;
+ const featured=ids.filter(id=>!homePreviewArticleIds.has(id)&&(r.board!=='karaoke1'||!landingPromotionIds.has(id)));
  const previews=featured.slice(0,5).map(id=>{
   const page=read(`bbs/${id}/index.html`),title=page.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1]||taxonomy.articles[id]?.title||'';
   return `<a class="home-bbs-item" href="/bbs/${id}/"><span class="region">${esc(r.label)}</span><span class="title">${title}</span></a>`;
