@@ -12,8 +12,8 @@ html body header.site-menu-host {
 @keyframes jade-orbit {to{offset-distance:100%}}
 @keyframes jade-satin {
   0%     {background-position:130% 50%;opacity:0}
-  5%     {opacity:.66}
-  31%    {opacity:.72}
+  5%     {opacity:.58}
+  31%    {opacity:.64}
   39%,100% {background-position:-30% 50%;opacity:0}
 }
 @keyframes jade-current {
@@ -22,27 +22,27 @@ html body header.site-menu-host {
 }
 @keyframes jade-dawn {
   0%,100% {transform:translate3d(-7%,-6%,0) scale(.95);opacity:.56}
-  52% {transform:translate3d(4%,8%,0) scale(1.05);opacity:.74}
+  52% {transform:translate3d(4%,8%,0) scale(1.05);opacity:.66}
 }
 @keyframes jade-flare {
   0%,100% {opacity:.28}
-  48% {opacity:.66}
+  48% {opacity:.58}
   65% {opacity:.50}
-  76% {opacity:.60}
+  76% {opacity:.52}
 }
 @keyframes jade-pulse {
-  0%,100% {box-shadow:0 0 3px 1px #a8ff3c78,0 0 0 2px #a8ff3c24}
-  60% {box-shadow:0 0 9px 2px #a8ff3c88,0 0 0 8px #a8ff3c00}
+  0%,100% {box-shadow:0 0 3px 1px #63cbbb59,0 0 0 2px #63cbbb1c}
+  60% {box-shadow:0 0 9px 2px #63cbbb6d,0 0 0 8px #63cbbb00}
 }
 @keyframes jade-signal {
   0%,100% {opacity:.38;transform:scale(.78) rotate(0deg)}
-  46% {opacity:.69;transform:scale(1.05) rotate(18deg)}
+  46% {opacity:.61;transform:scale(1.05) rotate(18deg)}
 }
 @media screen and (prefers-reduced-motion:no-preference) and (forced-colors:none) {
   :root {
-    --jade-stream:linear-gradient(90deg,transparent 27%,#0fd5aa00 31%,#19d5b354 43%,#6fffe1b7 49%,#ffffdbbd 50%,#3de9cfb7 51%,#23d4be38 56%,transparent 63%);
+    --jade-stream:linear-gradient(90deg,transparent 27%,#0fd5aa00 31%,#19d5b354 43%,#76d9ce96 49%,#c1e4e0a3 50%,#4ebcb29c 51%,#23d4be38 56%,transparent 63%);
     --jade-glass:linear-gradient(112deg,transparent 34%,#23e1c00d 40%,#7cffe827 46%,#e8fff84d 49%,#adfff732 50%,#4affd915 53%,transparent 60%);
-    --jade-gold:linear-gradient(112deg,transparent 34%,#f9cd5412 42%,#fff5ba55 48%,#ffffed88 49.5%,#fff1b341 51%,transparent 59%);
+    --jade-gold:linear-gradient(112deg,transparent 34%,#69b7ae10 42%,#b9e0da42 48%,#e0f6f066 49.5%,#a1d4cc32 51%,transparent 59%);
   }
 
   :where(header.site-menu-host) {position:relative}
@@ -53,7 +53,7 @@ html body header.site-menu-host {
     animation:jade-current 6.4s linear -2.4s infinite;
   }
   html body header.site-menu-host [logo] :is([title],[data-title]) {
-    background-image:linear-gradient(109deg,#e6bf5a 32%,#f6dd89 44%,#f8e7bc 49%,#f7e2ac 51%,#ecc65f 58%,#f4d77b 72%)!important;
+    background-image:linear-gradient(109deg,#87c4bc 32%,#b0d8d2 44%,#daf0ec 49%,#c6e4e0 51%,#a2cec8 58%,#95c8c1 72%)!important;
     background-size:230% 100%!important;
     background-position:var(--ab09-glow-position) 50%!important;
     animation:ab09-plum-flow 6.3s ease-in-out -1s infinite!important;
@@ -81,7 +81,7 @@ html body header.site-menu-host {
   html body .balba-hero .balba-hero__shine::before {
     background:
       radial-gradient(ellipse 46% 47% at 74% 38%,#24ecc035,transparent),
-      radial-gradient(ellipse 36% 50% at 94% 82%,#f6cc6619,transparent),
+      radial-gradient(ellipse 36% 50% at 94% 82%,#5eaea818,transparent),
       radial-gradient(ellipse 49% 39% at 40% 85%,#0ebcb11a,transparent);
     animation:jade-dawn 9s ease-in-out -2s infinite;
   }
@@ -90,14 +90,14 @@ html body header.site-menu-host {
       radial-gradient(ellipse 1px 11px at 78% 34%,#eafff7,transparent),
       radial-gradient(ellipse 10px 1px at 78% 34%,#eafff7,transparent),
       radial-gradient(circle at 78% 34%,#f5fffd 1px,#56ffe580 2px,transparent 10px),
-      radial-gradient(ellipse 1px 7px at 58% 17%,#fff4bb,transparent),
-      radial-gradient(ellipse 7px 1px at 58% 17%,#fff4bb,transparent),
-      radial-gradient(circle at 58% 17%,#fffce4 1px,#fad8676b 2px,transparent 8px),
+      radial-gradient(ellipse 1px 7px at 58% 17%,#b5dcd8,transparent),
+      radial-gradient(ellipse 7px 1px at 58% 17%,#b5dcd8,transparent),
+      radial-gradient(circle at 58% 17%,#daeee9 1px,#6dbcb353 2px,transparent 8px),
       radial-gradient(circle at 88% 65%,#eafff8 1px,#53ffd466 2px,transparent 6px),
       radial-gradient(circle at 65% 71%,#6bffda 1px,transparent 2px),
       radial-gradient(circle at 94% 23%,#a8ffec 1px,transparent 2px),
       radial-gradient(circle at 47% 54%,#56ebd7ae 1px,transparent 2px),
-      radial-gradient(circle at 83% 84%,#f8dd8d 1px,transparent 2px);
+      radial-gradient(circle at 83% 84%,#95c9c3 1px,transparent 2px);
     animation:jade-flare 5.3s ease-in-out -1.6s infinite;
   }
   html body .balba-hero .balba-hero__foot {
@@ -112,7 +112,7 @@ html body header.site-menu-host {
   html body .ab09-ad-inquiry .ab09-ad-label::before {
     content:"";position:absolute;top:-7px;right:-6px;width:14px;height:14px;pointer-events:none;
     background:radial-gradient(ellipse 1px 7px,#fff,transparent),radial-gradient(ellipse 7px 1px,#fff,transparent),
-               radial-gradient(circle,#fffdec 1px,#ffe6a855 3px,transparent 7px);
+               radial-gradient(circle,#d9efea 1px,#88c6bd40 3px,transparent 7px);
     animation:jade-signal 3.8s ease-in-out infinite;
   }
   html body .top-ad-recruit--fruit .ab09-ad-label::before {animation-delay:-1.7s}
@@ -176,7 +176,7 @@ html body header.site-menu-host {
       content:"";position:absolute;top:0;left:0;width:var(--jade-length,26px);height:2px;
       offset-path:inset(1px round var(--jade-radius,11px));offset-anchor:78% 50%;offset-rotate:auto;
       pointer-events:none;border-radius:100%;box-shadow:0 0 5px 1px #29e8bf56;
-      background:linear-gradient(90deg,transparent 0%,#41eac7aa 33%,#b0fff4be 63%,#fffeeeb9 78%,#6fffe3b8 86%,transparent);
+      background:linear-gradient(90deg,transparent 0%,#41eac7aa 33%,#b0fff4be 63%,#d8eee8a6 78%,#6fffe3b8 86%,transparent);
       animation:jade-orbit var(--jade-period,5.4s) linear var(--jade-phase,-.65s) infinite;
     }
     html body :is(.ab09-ad-arrow,.detail-btn){--jade-radius:40px;--jade-period:4.8s}
@@ -188,8 +188,8 @@ html body header.site-menu-host {
     html body #nearest-open-button {--jade-radius:15px;--jade-period:5.6s}
     html body .balba-button--hero {--jade-length:35px}
     html body .ab09-flow-control.ab09-flow-live.balba-button--hero:not(#ab09-flow-skip)::before {
-      background:linear-gradient(90deg,transparent,#fffabdce 50%,#ffffffcf 78%,transparent);
-      box-shadow:0 0 4px 1px #ffe09e66;
+      background:linear-gradient(90deg,transparent,#afd6d1b5 50%,#dbefebbb 78%,transparent);
+      box-shadow:0 0 4px 1px #83bfb75a;
     }
   }
 
@@ -228,23 +228,23 @@ html body header.site-menu-host {
    and slow the sweep slightly, without changing labels or panel geometry. */
 @keyframes ab09-flow-gleam {
   0%,100% {outline-color:rgba(36,213,181,.18)}
-  50% {outline-color:rgba(36,213,181,.54)}
+  50% {outline-color:rgba(49,181,170,.45)}
 }
 @keyframes ab09-hero-beam {
   0% {transform:translateX(-105%) skewX(-18deg);opacity:.09}
-  30% {opacity:.57}
-  65% {transform:translateX(105%) skewX(-18deg);opacity:.45}
+  30% {opacity:.48}
+  65% {transform:translateX(105%) skewX(-18deg);opacity:.39}
   100% {transform:translateX(105%) skewX(-18deg);opacity:0}
 }
 @media(prefers-reduced-motion:no-preference) {
   html body.ui-unified-page::before,
-  html body #bubble-viewport-frame::after {opacity:.71!important}
+  html body #bubble-viewport-frame::after {opacity:.62!important}
   html body .ab09-flow-control.ab09-flow-live:not(#ab09-flow-skip) {
     animation-duration:5.4s!important;
   }
   html body .ab09-flow-card.ab09-flow-live:not(#ab09-flow-skip):not(.ab09-shared-hero):not(.balba-hero):not(.top-ad-slot) {
     background:linear-gradient(145deg,#0e2522,#060f0f) padding-box,
-      conic-gradient(from var(--ab09-orbit-angle),#245b56 0deg,#245b56 235deg,#269f8c 282deg,#84c96f 302deg,#269f8c 325deg,#245b56 360deg) border-box!important;
+      conic-gradient(from var(--ab09-orbit-angle),#245b56 0deg,#245b56 235deg,#269f8c 282deg,#5b9e94 302deg,#269f8c 325deg,#245b56 360deg) border-box!important;
     animation-duration:10s,5.6s!important;
   }
   html body .ab09-shared-hero.ab09-shared-hero.ab09-shared-hero::after,
@@ -290,4 +290,95 @@ html body :is(.ab09-flow-control,button,input[type=button],input[type=submit],a[
   html body .area-wrap .area-list li[aria-current=page] a.ab09-flow-control.ab09-flow-live:not(#ab09-flow-skip) {
     background-image:linear-gradient(116deg,#091918 0%,#102c29 25%,#17413b 40%,#1d4b42 50%,#17413b 60%,#102c29 75%,#091918 100%)!important;
   }
+}
+
+/* Deep, cool petrol-jade finish. Remove warm decorative yellow without
+   changing the brand layout, actual images, map tiles or warning semantics. */
+html {background:#040b0c!important}
+html body:not(.map-page):not(:has(#map-view)) {
+  background-color:#040b0c!important;
+  background-image:radial-gradient(circle at 13% 18%,rgba(13,57,58,.22),transparent 36%),
+    radial-gradient(circle at 86% 13%,rgba(9,39,46,.19),transparent 39%),
+    linear-gradient(rgba(166,229,220,.014) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(166,229,220,.014) 1px,transparent 1px)!important;
+  background-size:auto,auto,54px 54px,54px 54px!important;
+}
+html body header.site-menu-host [logo] [title],
+html body header.site-menu-host [logo] [data-title] {
+  color:#b8dbd5!important;
+  background-image:linear-gradient(109deg,#87c4bc 32%,#b0d8d2 44%,#daf0ec 49%,#c6e4e0 51%,#a2cec8 58%,#95c8c1 72%)!important;
+}
+html body header.site-menu-host [logo] svg path,
+html body .ab09-official-map-icon path,
+html body .site-drawer__brand-mark--official svg path {fill:#a0cfc8!important}
+html body .ab09-official-map-icon,html body .site-account-standalone__brand,
+html body .site-drawer__brand {color:#b4dcd6!important}
+html body .ab09-partner-card__media img {
+  filter:grayscale(1) sepia(1) hue-rotate(120deg) saturate(.65) brightness(1.2) drop-shadow(0 8px 12px rgba(49,181,170,.08))!important;
+}
+html body .ab09-shared-hero.ab09-shared-hero.ab09-shared-hero,
+html body .balba-hero:not(.ab09-shared-hero) {
+  background-color:#071616!important;border-color:#1b4543!important;
+  outline-color:#265653!important;
+}
+html body .ab09-shared-hero.ab09-shared-hero.ab09-shared-hero::before,
+html body .balba-hero:not(.ab09-shared-hero)::before {
+  background:linear-gradient(120deg,#040d0f 0%,#081a1c 55%,#0a2425 100%)!important;
+}
+html body .ab09-shared-hero .balba-hero__copy h1 em,
+html body .balba-hero h1 em {color:#3dbfb2!important}
+html body .ab09-shared-hero .balba-hero__copy :is(.hero-keyline,.bbs-kicker,.explorer-eyebrow,.place-profile-eyebrow,.detail-kicker),
+html body .balba-hero .balba-eyebrow {color:#8cd6c8!important}
+html body .balba-hero .balba-eyebrow__dot {background:#73c9bc!important;box-shadow:0 0 0 4px rgba(115,201,188,.10)!important}
+html body .area-wrap .area-list li.current a,
+html body .area-wrap .area-list li[aria-current=page] a,
+html body .area-wrap .area-list li.current a.ab09-flow-control.ab09-flow-live:not(#ab09-flow-skip),
+html body .area-wrap .area-list li[aria-current=page] a.ab09-flow-control.ab09-flow-live:not(#ab09-flow-skip) {
+  color:#9bddce!important;-webkit-text-fill-color:#9bddce!important;
+}
+html body .bbs-cat,html body .bbs-count,html body .bbs-row .bbs-cat {
+  color:#9bddce!important;-webkit-text-fill-color:#9bddce!important;
+}
+html body .ab09-region-intent .ab09-region-intent__links a.ab09-flow-control.ab09-flow-live:hover:not(#ab09-flow-skip) {
+  color:#9bddce!important;-webkit-text-fill-color:#9bddce!important;
+}
+html body .top-ad-zone .ab09-ad-inquiry .ab09-ad-label {
+  background:linear-gradient(#b6d8d2,#86b3ac)!important;color:#071b1b!important;
+  -webkit-text-fill-color:#071b1b!important;border-color:#82b4ac!important;
+}
+html body .ab09-flow-control.ab09-flow-live:is(.balba-button--hero,.top12-location-btn):not(#ab09-flow-skip):not(.danger,[disabled]):not([aria-disabled=true]) {
+  color:#edfff9!important;-webkit-text-fill-color:#edfff9!important;
+  background-image:linear-gradient(112deg,#0d4543 23%,#176d66 50%,#0d4543 74%)!important;
+}
+html body .ab09-flow-control.ab09-flow-live:is(.balba-button--hero,.top12-location-btn):not(#ab09-flow-skip) :is(span,strong,small,em,b) {
+  color:inherit!important;-webkit-text-fill-color:inherit!important;
+}
+@media(prefers-reduced-motion:no-preference) {
+  html body.ui-unified-page::before {
+   background:linear-gradient(180deg,#24504e 0%,#24504e 23%,#379b92 37%,#78bcb0 48%,#379b92 59%,#24504e 77%,#24504e 100%)!important;
+   background-size:100% 520px!important;background-repeat:repeat-y!important;background-position:0 var(--ab09-frame-step)!important;
+  }
+  html body #bubble-viewport-frame::after {
+   background:conic-gradient(from var(--ab09-frame-angle),#16302e 0deg,#24504e 215deg,#379b92 275deg,#78bcb0 300deg,#379b92 325deg,#16302e 360deg)!important;
+  }
+  html body .ab09-shared-hero.ab09-shared-hero.ab09-shared-hero::after,
+  html body .balba-hero:not(.ab09-shared-hero)::after {
+    background:linear-gradient(105deg,transparent 15%,rgba(49,181,170,.03) 30%,rgba(49,181,170,.07) 39%,rgba(49,181,170,.19) 48%,rgba(126,194,185,.11) 51%,rgba(49,181,170,.08) 57%,transparent 72%)!important;
+  }
+  html body .top-ad-zone .ab09-ad-inquiry.ab09-ad-inquiry::after {
+    background:linear-gradient(105deg,transparent 20%,rgba(49,181,170,.06) 37%,rgba(49,181,170,.19) 48%,rgba(126,194,185,.07) 51%,transparent 73%)!important;
+  }
+}
+/* Keep the cool palette consistent before an element enters the viewport
+   and for visitors who prefer reduced motion. */
+html body.ui-unified-page > .area-wrap nav.area-list > ul > li.current > a,
+html body.ui-unified-page > .area-wrap nav.area-list > ul > li[aria-current="page"] > a,
+html body:not(.detail-renew) > .area-wrap nav.area-list > ul > li.current > a,
+html body:not(.detail-renew) > .area-wrap nav.area-list > ul > li[aria-current="page"] > a {
+  color:#9bddce!important;-webkit-text-fill-color:#9bddce!important;
+}
+html body .balba-hero .balba-button--hero,
+html body .top12-location-btn {
+  color:#edfff9!important;-webkit-text-fill-color:#edfff9!important;
+  background-image:linear-gradient(112deg,#0d4543 23%,#176d66 50%,#0d4543 74%)!important;
 }
