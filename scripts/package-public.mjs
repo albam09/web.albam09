@@ -785,6 +785,23 @@ const flowJs=String.raw`(()=>{
  const cards=isMap?"":".ab09-shared-hero,.balba-hero,.rotating-list-container,section[list]>div[wrapper]>ul,.business-desc-card,.ab09-index-intro-card,.info-fold-card,.info-map-card,.ab09-partner-card,.partner-contact-card,.explore-index-card,.explorer-card,.explorer-panel,.bbs-table,.bbs-article-card,.balba-section,.balba-sidecard,.balba-item,.detail-info-card,.detail-section,.top12-item,.nearest-card";
  const candidates=controls+(cards?","+cards:"");
  const tracked=new WeakSet();
+ const passiveTracked=new WeakSet();
+ const passiveSelector="header.site-menu-host,.balba-hero,.ab09-ad-inquiry,.top-ad-zone,.global-place-search,.explorer-preview,.map-preview-card,.balba-home-promo,.map-personal-toolbar,.info-fold-card,.explore-index-card,.business-desc-card,.balba-hero__foot a,.footer-sns-icons a,.map-preview-card__cta,.nearest-call,.top12-call,.place-thumb-link";
+ const passiveObserver="IntersectionObserver" in window?new IntersectionObserver(entries=>{
+   for(const entry of entries)entry.target.classList.toggle("ab09-fx-visible",entry.isIntersecting&&!mq.matches);
+ },{rootMargin:"32px 0px",threshold:0}):null;
+ document.documentElement.classList.add("ab09-motion-pending");
+ function readyMotion(){
+   requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(()=>{
+     document.documentElement.classList.remove("ab09-motion-pending");
+   },180)));
+ }
+ function addPassive(node){
+   if(!(node instanceof Element)||passiveTracked.has(node)||!node.matches(passiveSelector))return;
+   passiveTracked.add(node);
+   if(passiveObserver)passiveObserver.observe(node);
+   else if(!mq.matches)node.classList.add("ab09-fx-visible");
+ }
  let offset=0;
  const observer="IntersectionObserver" in window?new IntersectionObserver(entries=>{
    for(const entry of entries)entry.target.classList.toggle("ab09-flow-live",entry.isIntersecting&&!mq.matches);
@@ -803,11 +820,19 @@ const flowJs=String.raw`(()=>{
  function scan(node){
    if(!(node instanceof Element))return;
    add(node);node.querySelectorAll(candidates).forEach(add);
+   addPassive(node);node.querySelectorAll(passiveSelector).forEach(addPassive);
  }
  function start(){
    scan(document.body);
+   readyMotion();
+   const pending=new Set();let frame=0;
    const changes=new MutationObserver(records=>{
-    for(const record of records)for(const node of record.addedNodes)scan(node);
+    for(const record of records)for(const node of record.addedNodes)if(node instanceof Element)pending.add(node);
+    if(!pending.size||frame)return;
+    frame=requestAnimationFrame(()=>{
+     frame=0;const roots=[...pending];pending.clear();
+     for(const node of roots)if(node.isConnected&&!roots.some(other=>other!==node&&other.contains(node)))scan(node);
+    });
    });
    changes.observe(document.body,{childList:true,subtree:true});
    mq.addEventListener?.("change",()=>document.querySelectorAll(".ab09-flow-control,.ab09-flow-card").forEach(e=>{
@@ -815,13 +840,58 @@ const flowJs=String.raw`(()=>{
      else if(observer){observer.unobserve(e);observer.observe(e)}
      else e.classList.add("ab09-flow-live");
    }));
+   mq.addEventListener?.("change",()=>document.querySelectorAll(passiveSelector).forEach(e=>{
+     if(mq.matches)e.classList.remove("ab09-fx-visible");
+     else if(passiveObserver){passiveObserver.unobserve(e);passiveObserver.observe(e)}
+     else e.classList.add("ab09-fx-visible");
+   }));
  }
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start,{once:true});else start();
 })();`;
 // Package the highlights with the existing observer's stylesheet. Keep one
 // request per asset and give changed CSS a fresh browser cache key.
 const {createHash}=await import('node:crypto');
-const lightSheet=flowCss+'\n'+await fs.readFile(path.join(root,'scripts/jade-light.css'),'utf8');
+const motionPerformanceCss=String.raw`
+/* Limit paint work to the current viewport. Keep the visible satin sweep
+   and perimeter reflection, but don't run two full-face washes together. */
+@media(prefers-reduced-motion:no-preference) {
+  html body .ab09-flow-control.ab09-flow-live:not(#ab09-flow-skip):not(summary,input,.site-menu-trigger) {
+    animation:none!important;background-position:50% 50%!important;
+  }
+  html body .ab09-flow-control.ab09-flow-live:is(summary,input,.site-menu-trigger):not(#ab09-flow-skip) {
+    animation-timing-function:steps(108,end)!important;
+  }
+  html body.ui-unified-page::before {animation-timing-function:steps(100,end)!important}
+  html body #bubble-viewport-frame {animation-timing-function:steps(160,end)!important}
+  html body .ab09-flow-card.ab09-flow-live:not(#ab09-flow-skip):not(.ab09-shared-hero):not(.balba-hero):not(.top-ad-slot) {
+    animation-timing-function:steps(200,end),ease-in-out!important;
+  }
+  /* Pause out-of-view decorations; observer resumes them on scrolling. */
+  html body header.site-menu-host:not(.ab09-fx-visible)::after,
+  html body header.site-menu-host:not(.ab09-fx-visible) [logo] :is([title],[data-title]),
+  html body .balba-hero:not(.ab09-fx-visible)::after,
+  html body .balba-hero:not(.ab09-fx-visible) .balba-hero__shine::before,
+  html body .balba-hero:not(.ab09-fx-visible) .balba-hero__shine::after,
+  html body .balba-hero:not(.ab09-fx-visible) .balba-eyebrow__dot::before,
+  html body .balba-hero:not(.ab09-fx-visible) .balba-hero__index strong,
+  html body .balba-hero:not(.ab09-fx-visible) .balba-hero__foot::before,
+  html body .ab09-ad-inquiry:not(.ab09-fx-visible)::after,
+  html body .ab09-ad-inquiry:not(.ab09-fx-visible) .ab09-ad-label::before,
+  html body :is(.global-place-search,.explorer-preview,.map-preview-card,.balba-home-promo,.map-personal-toolbar,.info-fold-card,.explore-index-card,.business-desc-card,.balba-hero__foot a,.footer-sns-icons a,.map-preview-card__cta,.nearest-call,.top12-call,.place-thumb-link):not(.ab09-fx-visible)::after {
+    animation-play-state:paused!important;
+  }
+  /* The first paint and input handlers settle before decorative motion
+     begins. The original button surfaces and labels are visible from frame one. */
+  html.ab09-motion-pending body.ui-unified-page::before,
+  html.ab09-motion-pending body #bubble-viewport-frame,
+  html.ab09-motion-pending body :is(.ab09-flow-control,.ab09-flow-card,.balba-hero__shine,.balba-hero__index strong,.site-menu-host [logo] [title],.site-menu-host [logo] [data-title]),
+  html.ab09-motion-pending body :is(.ab09-flow-control,.ab09-flow-card,.balba-hero__shine,.balba-eyebrow__dot,.balba-hero__foot,.ab09-ad-inquiry,.ab09-ad-label,.site-menu-host,.global-place-search,.explorer-preview,.map-preview-card,.balba-home-promo,.map-personal-toolbar)::before,
+  html.ab09-motion-pending body :is(.ab09-flow-control,.ab09-flow-card,.balba-hero__shine,.balba-eyebrow__dot,.balba-hero__foot,.ab09-ad-inquiry,.ab09-ad-label,.site-menu-host,.global-place-search,.explorer-preview,.map-preview-card,.balba-home-promo,.map-personal-toolbar)::after {
+    animation-play-state:paused!important;
+  }
+}
+`;
+const lightSheet=flowCss+'\n'+await fs.readFile(path.join(root,'scripts/jade-light.css'),'utf8')+'\n'+motionPerformanceCss;
 const lightKey=createHash('sha256').update(lightSheet).digest('hex').slice(0,12);
 await fs.writeFile(path.join(out,'css/ab09-cyber-flow-20261223.css'),lightSheet);
 await fs.writeFile(path.join(out,'js/ab09-cyber-flow-20261223.js'),flowJs);
@@ -832,7 +902,7 @@ async function flowHtml(dir){
   if(ent.isDirectory()){await flowHtml(f);continue;}
   if(ent.name!=='index.html')continue;
   const h=await fs.readFile(f,'utf8');if(!/<\/head>/i.test(h))continue;
-  const next=h.replace('</head>','<link rel="stylesheet" href="/css/ab09-cyber-flow-20261223.css?v='+lightKey+'"><script defer src="/js/ab09-cyber-flow-20261223.js?v=20261223-0811-contrast"></script>\n</head>');
+  const next=h.replace('</head>','<link rel="stylesheet" href="/css/ab09-cyber-flow-20261223.css?v='+lightKey+'"><script defer src="/js/ab09-cyber-flow-20261223.js?v=20261223-0834-motion-perf"></script>\n</head>');
   if(next!==h){await fs.writeFile(f,next);flowCount++;}
  }
 }
