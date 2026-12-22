@@ -1,6 +1,14 @@
 /* Albam09 | jade and champagne light. Decorations are non-interactive.
    Nothing animates a control's box or its label. Keep the page usable if
    motion paths, masks or any of the animation features are unavailable. */
+/* Seamless masthead: the page's own background continues behind the
+   brand and controls rather than drawing an opaque rectangular panel. */
+html body header.site-menu-host {
+  background:transparent!important;
+  border-color:transparent!important;
+  box-shadow:none!important;
+  outline:none!important;
+}
 @keyframes jade-orbit {to{offset-distance:100%}}
 @keyframes jade-satin {
   0%     {background-position:130% 50%;opacity:0}
