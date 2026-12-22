@@ -643,6 +643,151 @@ async function night08Html(dir){
 await night08Html(out);
 console.log('[night08] Preserved layouts and site content; reference dark jade/teal color theme applied');
 
+// Owner requested unmistakable flowing light on the whole UI, including
+// inactive buttons. The animation is paint-only, preserves the 08 palette,
+// only animates nearby visible components and never intercepts clicks.
+const flowCss=String.raw`
+@property --ab09-flow-pos {syntax:"<percentage>";inherits:false;initial-value:0%}
+@property --ab09-orbit-angle {syntax:"<angle>";inherits:false;initial-value:0deg}
+@property --ab09-frame-angle {syntax:"<angle>";inherits:true;initial-value:0deg}
+@property --ab09-frame-step {syntax:"<length>";inherits:true;initial-value:0px}
+@keyframes ab09-flow-slide{0%{--ab09-flow-pos:0%}100%{--ab09-flow-pos:100%}}
+@keyframes ab09-flow-orbit{to{--ab09-orbit-angle:360deg}}
+@keyframes ab09-frame-orbit{to{--ab09-frame-angle:360deg}}
+@keyframes ab09-shell-stream{to{--ab09-frame-step:520px}}
+@keyframes ab09-flow-gleam{0%,100%{outline-color:rgba(36,213,181,.18)}50%{outline-color:rgba(36,213,181,.83)}}
+@keyframes ab09-hero-beam{0%{transform:translateX(-105%) skewX(-18deg);opacity:.10}30%{opacity:.80}65%{transform:translateX(105%) skewX(-18deg);opacity:.62}100%{transform:translateX(105%) skewX(-18deg);opacity:0}}
+@media(prefers-reduced-motion:no-preference){
+ /* An actual bright moving reflection in every introduction/hero. */
+ html body .ab09-shared-hero.ab09-shared-hero.ab09-shared-hero::after,html body .balba-hero:not(.ab09-shared-hero)::after{
+  background:linear-gradient(105deg,transparent 15%,rgba(36,213,181,.035) 30%,rgba(36,213,181,.10) 39%,rgba(36,213,181,.28) 48%,rgba(183,255,72,.18) 51%,rgba(36,213,181,.12) 57%,transparent 72%)!important;
+  animation:ab09-hero-beam 7.2s linear infinite!important
+ }
+ html body .ab09-shared-hero.ab09-shared-hero.ab09-shared-hero.ab09-flow-live,html body .balba-hero.ab09-flow-live{
+  animation:ab09-flow-gleam 4.6s ease-in-out infinite!important
+ }
+ /* The outer chrome now has a thin rotating line, not a solid overlay. */
+ @supports ((mask-composite:exclude) or (-webkit-mask-composite:xor)){
+  /* Regular pages intentionally hide the fixed viewport frame; animate
+     their original full-document shell instead of creating a second border. */
+  html body.ui-unified-page{animation:ab09-shell-stream 5s linear infinite!important}
+  html body.ui-unified-page::before{
+   border-color:transparent!important;box-shadow:none!important;padding:2px!important;box-sizing:border-box!important;
+   background:linear-gradient(180deg,#245b56 0%,#245b56 23%,#24d5b5 37%,#b7ff48 48%,#24d5b5 59%,#245b56 77%,#245b56 100%)!important;
+   background-size:100% 520px!important;background-repeat:repeat-y!important;background-position:0 var(--ab09-frame-step)!important;
+   -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0)!important;-webkit-mask-composite:xor!important;
+   mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0)!important;mask-composite:exclude!important;pointer-events:none!important
+  }
+  html body #bubble-viewport-frame{animation:ab09-frame-orbit 8s linear infinite!important}
+  html body #bubble-viewport-frame::after{
+   border-color:transparent!important;padding:2px!important;box-sizing:border-box!important;
+   background:conic-gradient(from var(--ab09-frame-angle),#16302e 0deg,#245b56 215deg,#24d5b5 275deg,#b7ff48 300deg,#24d5b5 325deg,#16302e 360deg)!important;
+   -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0)!important;
+   -webkit-mask-composite:xor!important;mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0)!important;mask-composite:exclude!important;
+   animation:none!important;pointer-events:none!important
+  }
+ }
+ /* Light travels diagonally across each visible button and link. The
+    existing text, border thickness, shape and click targets do not move. */
+ html body .ab09-flow-control.ab09-flow-live:not(#ab09-flow-skip){
+  background-image:linear-gradient(116deg,#0b1b1a 0%,#0c2624 22%,#17514c 39%,#23766b 48%,#2b8b7b 52%,#17514c 57%,#0c2624 75%,#0b1b1a 100%)!important;
+  background-size:320% 100%!important;background-position:var(--ab09-flow-pos) 50%!important;background-repeat:no-repeat!important;
+  border-color:#2e8178!important;outline-color:rgba(36,213,181,.45)!important;
+  animation:ab09-flow-slide 4.8s linear infinite alternate!important;
+  animation-delay:var(--ab09-flow-delay,0s)!important
+ }
+ html body .ab09-flow-control.ab09-flow-live:is(.site-drawer__link,.directory-map-pin,.bbs-pagination a,.site-drawer__tab):not(#ab09-flow-skip){
+  background-image:linear-gradient(116deg,#060f0f,#0c2624 35%,#17514c 50%,#0c2624 65%,#060f0f)!important
+ }
+ html body .area-wrap .area-list li.current a.ab09-flow-control.ab09-flow-live:not(#ab09-flow-skip),
+ html body .area-wrap .area-list li[aria-current="page"] a.ab09-flow-control.ab09-flow-live:not(#ab09-flow-skip){
+  color:#b7ff48!important;background-image:linear-gradient(116deg,#0b1716 0%,#11302d 25%,#17514c 40%,#246d59 50%,#17514c 60%,#11302d 75%,#0b1716 100%)!important
+ }
+ /* Border light revolves around cards. Their existing dark fill is
+    preserved, and photos / slider rails are not modified. */
+ html body .ab09-flow-card.ab09-flow-live:not(#ab09-flow-skip):not(.ab09-shared-hero):not(.balba-hero):not(.top-ad-slot){
+  background:linear-gradient(145deg,#0e2522,#060f0f) padding-box,
+   conic-gradient(from var(--ab09-orbit-angle),#245b56 0deg,#245b56 235deg,#24d5b5 282deg,#b7ff48 302deg,#24d5b5 325deg,#245b56 360deg) border-box!important;
+  border-color:transparent!important;outline:1px solid rgba(36,213,181,.22)!important;
+  animation:ab09-flow-orbit 9s linear infinite,ab09-flow-gleam 5s ease-in-out infinite!important;
+  animation-delay:var(--ab09-flow-delay,0s)!important
+ }
+ /* Ad light moves through the entire panel rather than only its arrow. */
+ html body .top-ad-zone .ab09-ad-inquiry.ab09-ad-inquiry::after{
+  background:linear-gradient(105deg,transparent 20%,rgba(36,213,181,.10) 37%,rgba(36,213,181,.29) 48%,rgba(183,255,72,.11) 51%,transparent 73%)!important;
+  animation:ab09-hero-beam 6.7s linear infinite!important
+ }
+ html body .top-ad-zone .ab09-ad-inquiry.top-ad-recruit--fruit::after{animation-delay:-3.1s!important}
+ html body .top-ad-zone .ab09-ad-inquiry .ab09-ad-arrow.ab09-flow-control.ab09-flow-live:not(#ab09-flow-skip){
+  border-color:#24d5b5!important;color:#dffbf5!important
+ }
+ html body .ab09-flow-control.ab09-flow-live:hover:not(#ab09-flow-skip){filter:brightness(1.12)!important}
+}
+@media(prefers-reduced-motion:reduce){
+ html body.ui-unified-page,html body .ab09-flow-control,html body .ab09-flow-card,html body #bubble-viewport-frame,html body #bubble-viewport-frame::after{
+  animation:none!important
+ }
+}
+`;
+const flowJs=String.raw`(()=>{
+ "use strict";
+ const mq=matchMedia("(prefers-reduced-motion: reduce)");
+ const isMap=location.pathname.startsWith("/map/");
+ const controls=isMap
+  ? "#top button, #top a, #panel button:not(.place-item), #panel a[role=button], .map-personal-toolbar button, .map-list-toggle, #zoom button, .leaflet-control-zoom a, .pop-actions a, .pop-actions button"
+  : "button:not([disabled]):not(.danger):not([aria-disabled='true']), input[type=button]:not([disabled]), input[type=submit]:not([disabled]), a[role=button], a[class*=btn], a[class*=button], a[class*=__cta], a[class*=__action], .area-list li > a, .site-member-login, .site-drawer__link, .global-place-search__button, .balba-button, .business-desc-card__button, .directory-map-pin, .explorer-btn:not(.danger), .detail-btn, .bbs-pagination a, .bbs-intent-links a, .ab09-ad-arrow, .balba-home-promo__button, .ab09-partner-card__button, .index-partner-contact-card__button, summary";
+ const cards=isMap?"":".ab09-shared-hero,.balba-hero,.rotating-list-container,section[list]>div[wrapper]>ul,.business-desc-card,.ab09-index-intro-card,.info-fold-card,.info-map-card,.ab09-partner-card,.partner-contact-card,.explore-index-card,.explorer-card,.explorer-panel,.bbs-table,.bbs-article-card,.balba-section,.balba-sidecard,.balba-item,.detail-info-card,.detail-section,.top12-item,.nearest-card";
+ const candidates=controls+(cards?","+cards:"");
+ const tracked=new WeakSet();
+ let offset=0;
+ const observer="IntersectionObserver" in window?new IntersectionObserver(entries=>{
+   for(const entry of entries)entry.target.classList.toggle("ab09-flow-live",entry.isIntersecting&&!mq.matches);
+ },{rootMargin:"32px 0px",threshold:0}):null;
+ function add(node){
+   if(!(node instanceof Element)||tracked.has(node)||!node.matches(candidates))return;
+   if(node.closest(".leaflet-marker-pane,.leaflet-popup-pane")&&!node.matches(".pop-actions a,.pop-actions button"))return;
+   if(node.matches("[disabled],[aria-disabled='true'],.danger,.explorer-btn.danger"))return;
+   tracked.add(node);
+   const isCard=!!cards&&node.matches(cards);
+   node.classList.add(isCard?"ab09-flow-card":"ab09-flow-control");
+   node.style.setProperty("--ab09-flow-delay",(-((offset++%12)*.37)).toFixed(2)+"s");
+   if(observer)observer.observe(node);
+   else if(!mq.matches)node.classList.add("ab09-flow-live");
+ }
+ function scan(node){
+   if(!(node instanceof Element))return;
+   add(node);node.querySelectorAll(candidates).forEach(add);
+ }
+ function start(){
+   scan(document.body);
+   const changes=new MutationObserver(records=>{
+    for(const record of records)for(const node of record.addedNodes)scan(node);
+   });
+   changes.observe(document.body,{childList:true,subtree:true});
+   mq.addEventListener?.("change",()=>document.querySelectorAll(".ab09-flow-control,.ab09-flow-card").forEach(e=>{
+     if(mq.matches)e.classList.remove("ab09-flow-live");
+     else if(observer){observer.unobserve(e);observer.observe(e)}
+     else e.classList.add("ab09-flow-live");
+   }));
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start,{once:true});else start();
+})();`;
+await fs.writeFile(path.join(out,'css/ab09-cyber-flow-20261223.css'),flowCss);
+await fs.writeFile(path.join(out,'js/ab09-cyber-flow-20261223.js'),flowJs);
+let flowCount=0;
+async function flowHtml(dir){
+ for(const ent of await fs.readdir(dir,{withFileTypes:true})){
+  const f=path.join(dir,ent.name);
+  if(ent.isDirectory()){await flowHtml(f);continue;}
+  if(ent.name!=='index.html')continue;
+  const h=await fs.readFile(f,'utf8');if(!/<\/head>/i.test(h))continue;
+  const next=h.replace('</head>','<link rel="stylesheet" href="/css/ab09-cyber-flow-20261223.css"><script defer src="/js/ab09-cyber-flow-20261223.js"></script>\n</head>');
+  if(next!==h){await fs.writeFile(f,next);flowCount++;}
+ }
+}
+await flowHtml(out);
+console.log('[cyber-flow] Visible control and card light motion on '+flowCount+' pages with reduced-motion and viewport guards');
+
 const checks=['index.html','sitemap.xml','robots.txt','_redirects','css/master.css','js/home-region-preview.js','explore/post/index.html','data/public-venues.js'];
 for(const f of checks){const ok=await fs.stat(path.join(out,f)).catch(()=>null);if(!ok)throw new Error('Missing public file: '+f);}
 for(const f of ['SUPABASE09.sql','SUPABASE09_SAFE_FINAL.sql','netlify.toml','scripts/build-site.mjs','data/build/public-content-snapshot.json','data/venue-directory.json','data/region-guide-content.json']){
