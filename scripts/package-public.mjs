@@ -298,6 +298,163 @@ async function restyleAdSlots(dir){
 await restyleAdSlots(out);
 console.log('[ad-inquiry] Updated both advertisement inquiry panels on '+adPageCount+' pages');
 
+// Owner-approved palette-only update. Recolor legacy saturated violet/pink
+// theme values without changing CSS geometry, font metrics or functional
+// red/green/blue states. Preserve the new Bubble Alba hero and ad references.
+const themeKey='20261223-plum-champagne';
+const excludedCss=new Set(['ab09-shared-hero-20261223.css','ab09-ad-inquiry-20261223.css','bubble-alba.css','map-view.css','leaflet.css']);
+function rgbToHsl(r,g,b){
+ r/=255;g/=255;b/=255;
+ const max=Math.max(r,g,b),min=Math.min(r,g,b),d=max-min,l=(max+min)/2;
+ if(!d)return [0,0,l];
+ const s=d/(1-Math.abs(2*l-1));
+ let h=max===r?((g-b)/d)%6:max===g?(b-r)/d+2:(r-g)/d+4;
+ return [(h*60+360)%360,s,l];
+}
+function hslToRgb(h,s,l){
+ const c=(1-Math.abs(2*l-1))*s,x=c*(1-Math.abs((h/60)%2-1)),m=l-c/2;
+ const v=h<60?[c,x,0]:h<120?[x,c,0]:h<180?[0,c,x]:h<240?[0,x,c]:h<300?[x,0,c]:[c,0,x];
+ return v.map(a=>Math.round((a+m)*255));
+}
+function paletteRgb(r,g,b){
+ const [h,s,l]=rgbToHsl(r,g,b);
+ // No recoloring company photos, map pins, grayscale, semantic red or green.
+ if(h<254||h>348||s<.20||l<.13)return null;
+ if(l>=.84)return hslToRgb(39,.23,Math.min(.995,l+.005));
+ if(l>=.72)return hslToRgb(37,.30,.75+(l-.72)*.60);
+ const hue=h<290?309:318;
+ const light=l<.27?l:.255+(l-.27)*.40;
+ return hslToRgb(hue,Math.min(.37,.21+s*.15),Math.max(.13,light));
+}
+const hex2=x=>x.toString(16).padStart(2,'0');
+function mapColor(token){
+ if(token[0]==='#'){
+  const raw=token.slice(1),full=raw.length<=4?[...raw].map(x=>x+x).join(''):raw;
+  const rgb=paletteRgb(...[0,2,4].map(i=>parseInt(full.slice(i,i+2),16)));
+  return rgb?'#'+rgb.map(hex2).join('')+full.slice(6):token;
+ }
+ const m=token.match(/^rgba?\(\s*(\d+(?:\.\d+)?)\s*,\s*(\d+(?:\.\d+)?)\s*,\s*(\d+(?:\.\d+)?)(\s*,\s*(?:\d*\.?\d+))?\s*\)$/i);
+ if(!m)return token;
+ const rgb=paletteRgb(+m[1],+m[2],+m[3]);
+ return rgb?(m[4]?'rgba(':'rgb(')+rgb.join(',')+(m[4]||'')+')':token;
+}
+// Keep URLs, quoted strings, comments and non-color tokens intact.
+function recolorCss(css){
+ return css.replace(/\/\*[\s\S]*?\*\/|url\((?:[^)'"]|"[^"]*"|'[^']*')*\)|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|#[\da-f]{8}(?![\da-f\w-])|#[\da-f]{6}(?![\da-f\w-])|#[\da-f]{4}(?![\da-f\w-])|#[\da-f]{3}(?![\da-f\w-])|rgba?\(\s*\d+(?:\.\d+)?\s*,\s*\d+(?:\.\d+)?\s*,\s*\d+(?:\.\d+)?(?:\s*,\s*\d*\.?\d+)?\s*\)/gi,token=>/^#|^rgba?\(/i.test(token)?mapColor(token):token);
+}
+const paletteOverrides=String.raw`
+:root{--ab09-plum:#3c2342;--ab09-plum-light:#593152;--ab09-champagne:#e4cba0;--ab09-ivory:#fbfaf6;--ab09-warm-ink:#302733}
+html body header.site-menu-host [logo] [title],html body header.site-menu-host [logo] [data-title]{
+ color:#54344f!important;background-image:linear-gradient(105deg,#493047 0%,#754e68 63%,#9a743b 100%)!important;
+ background-clip:text!important;-webkit-background-clip:text!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important
+}
+html body header.site-menu-host [logo] svg path{fill:#75506d!important}
+html body .ab09-official-map-icon,html body .site-drawer__brand-mark--official{color:#75506d!important}
+html body .ab09-official-map-icon path,html body .site-drawer__brand-mark--official svg path{fill:#75506d!important}
+html body .site-account-standalone__brand,html body .site-drawer__brand{color:#51344d!important}
+html body.ui-unified-page > .area-wrap nav.area-list > ul > li > a,html body:not(.detail-renew) > .area-wrap nav.area-list > ul > li > a{
+ background:linear-gradient(160deg,#fff,#fbf9f4)!important;border-color:#ddd1bd!important;color:#302733!important
+}
+html body.ui-unified-page > .area-wrap nav.area-list > ul > li.current > a,html body.ui-unified-page > .area-wrap nav.area-list > ul > li[aria-current="page"] > a,
+html body:not(.detail-renew) > .area-wrap nav.area-list > ul > li.current > a,html body:not(.detail-renew) > .area-wrap nav.area-list > ul > li[aria-current="page"] > a{
+ background:linear-gradient(117deg,#3c2342,#593152)!important;border-color:#bfa471!important;color:#f7e7c8!important;text-shadow:none!important
+}
+html body .site-member-login,html body .site-menu-trigger{border-color:#ddd1bd!important;color:#51344d!important;background-color:#fffdfa!important}
+html body .site-menu-trigger span{background:#51344d!important}
+html body #ab09-memberbar .site-member-login,html body #ab09-memberbar a.site-member-login{color:#634764!important;border-color:#ddd1bd!important;background-color:#fffdfa!important}
+html body #floating-top12-btn{background:linear-gradient(120deg,#3c2342,#593152)!important;color:#f8ead0!important;border-color:#bfa471!important;box-shadow:0 10px 26px rgba(60,35,66,.32)!important}
+html body #top12-panel{background:#251c2a!important;color:#fff!important}
+html body #top12-header{background:linear-gradient(180deg,rgba(228,203,160,.14),rgba(37,28,42,0))!important}
+html body #top12-header .top12-title span,html body .top12-call{color:#e4cba0!important}
+html body .top12-rank,html body .top12-location-btn{background:#e4cba0!important;color:#302733!important}
+html body .top12-call{border-color:#c7ad7d!important}
+html body .nearest-action-btn:not(.secondary){background:linear-gradient(120deg,#3c2342,#593152)!important;color:#f8ead0!important;border-color:#bfa471!important}
+html body .site-drawer__link:hover,html body .site-drawer__link:focus-visible{background-color:#f4eee5!important;border-color:#cdb58b!important}
+html body .global-place-search__button,html body .business-desc-card__button,html body .balba-button:not(.balba-button--hero),html body .explorer-btn:not(.danger):not(.secondary),html body #nearest-open-button{
+ background:linear-gradient(125deg,#3c2342,#593152)!important;border-color:#bfa471!important;color:#f8ead0!important
+}
+html body .global-place-search__icon,html body .ab09-partner-card__brand{color:#75506d!important}
+html body #nearest-open-button:focus-visible,html body .global-place-search__button:focus-visible,html body .area-list a:focus-visible{outline-color:#bfa471!important}
+html body .balba-hero:not(.ab09-shared-hero){background-color:#291d2b!important}
+`;
+// A restrained cyber-luxury motion layer. Animate only decorative light and
+// backgrounds, never the content, layout, map pins or input controls.
+const paletteMotion=String.raw`
+@property --ab09-glow-position{syntax:"<percentage>";inherits:false;initial-value:0%}
+@keyframes ab09-plum-flow{0%{--ab09-glow-position:0%}50%{--ab09-glow-position:100%}100%{--ab09-glow-position:0%}}
+@keyframes ab09-champagne-sweep{0%,15%{transform:translateX(-120%) skewX(-15deg);opacity:0}28%{opacity:.65}65%{transform:translateX(120%) skewX(-15deg);opacity:0}100%{transform:translateX(120%) skewX(-15deg);opacity:0}}
+@keyframes ab09-edge-breathe{0%,100%{outline-color:rgba(191,164,113,.28)}50%{outline-color:rgba(229,202,153,.76)}}
+html body .ab09-shared-hero.ab09-shared-hero.ab09-shared-hero::after,
+html body .balba-hero:not(.ab09-shared-hero)::after{
+ content:""!important;display:block!important;position:absolute!important;inset:0!important;border:0!important;
+ border-radius:inherit!important;pointer-events:none!important;z-index:-1!important;box-shadow:none!important;
+ background:linear-gradient(103deg,transparent 24%,rgba(226,195,144,.05) 38%,rgba(238,204,153,.17) 49%,rgba(185,136,188,.10) 56%,transparent 72%)!important;
+ animation:ab09-champagne-sweep 12s ease-in-out infinite!important
+}
+html body header.site-menu-host [logo] [title],html body header.site-menu-host [logo] [data-title]{
+ background-size:220% 100%!important;background-position:var(--ab09-glow-position) 50%!important;animation:ab09-plum-flow 9s ease-in-out infinite!important
+}
+html body.ui-unified-page > .area-wrap nav.area-list > ul > li.current > a,
+html body.ui-unified-page > .area-wrap nav.area-list > ul > li[aria-current="page"] > a,
+html body:not(.detail-renew) > .area-wrap nav.area-list > ul > li.current > a,
+html body:not(.detail-renew) > .area-wrap nav.area-list > ul > li[aria-current="page"] > a{
+ background-image:linear-gradient(120deg,#342237 12%,#593152 40%,#815b62 50%,#593152 60%,#342237 90%)!important;
+ background-size:240% 100%!important;background-position:var(--ab09-glow-position) 50%!important;animation:ab09-plum-flow 8s ease-in-out infinite!important
+}
+html body .global-place-search__button,html body #nearest-open-button,html body .balba-button--hero{
+ background-size:220% 100%!important;transition:filter .25s ease!important
+}
+html body .balba-button--hero{background-image:linear-gradient(115deg,#e4cba0 15%,#f5e3ba 46%,#d3b17d 55%,#e4cba0 86%)!important;background-position:var(--ab09-glow-position) 50%!important;animation:ab09-plum-flow 8s ease-in-out infinite!important}
+html body #floating-top12-btn,html body #nearest-open-button{background-image:linear-gradient(115deg,#3c2342 10%,#593152 43%,#876364 52%,#593152 62%,#3c2342 90%)!important;background-size:230% 100%!important;background-position:var(--ab09-glow-position) 50%!important;animation:ab09-plum-flow 9s ease-in-out infinite!important}
+html body .global-place-search__button:hover,html body #nearest-open-button:hover,html body .business-desc-card__button:hover{filter:brightness(1.12)!important}
+html body .top-ad-zone .ab09-ad-inquiry.ab09-ad-inquiry::after{
+ content:""!important;display:block!important;position:absolute!important;inset:0!important;z-index:0!important;
+ background:linear-gradient(103deg,transparent 30%,rgba(214,180,100,.12) 48%,transparent 67%)!important;
+ pointer-events:none!important;animation:ab09-champagne-sweep 14s ease-in-out infinite!important
+}
+html body .top-ad-zone .ab09-ad-inquiry.top-ad-recruit--fruit::after{animation-delay:2s!important}
+html body .top-ad-zone .ab09-ad-inquiry .ab09-ad-label,html body .top-ad-zone .ab09-ad-inquiry .ab09-ad-arrow{position:relative!important;z-index:1!important}
+html body .info-fold-card:hover,html body .business-desc-card:hover,html body .explore-index-card:hover,
+html body .balba-section:hover,html body .bbs-article-card:hover{
+ outline:1px solid rgba(191,164,113,.55)!important;animation:ab09-edge-breathe 3.6s ease-in-out infinite!important
+}
+@media(prefers-reduced-motion:reduce){
+ html body .ab09-shared-hero.ab09-shared-hero.ab09-shared-hero::after,html body .balba-hero:not(.ab09-shared-hero)::after,html body .top-ad-zone .ab09-ad-inquiry.ab09-ad-inquiry::after{animation:none!important;opacity:0!important}
+ html body header.site-menu-host [logo] [title],html body header.site-menu-host [logo] [data-title],
+ html body.ui-unified-page > .area-wrap nav.area-list > ul > li.current > a,html body.ui-unified-page > .area-wrap nav.area-list > ul > li[aria-current="page"] > a,
+ html body:not(.detail-renew) > .area-wrap nav.area-list > ul > li.current > a,html body:not(.detail-renew) > .area-wrap nav.area-list > ul > li[aria-current="page"] > a,
+ html body #floating-top12-btn,html body #nearest-open-button,html body .balba-button--hero,html body .info-fold-card:hover,html body .business-desc-card:hover,html body .explore-index-card:hover,html body .balba-section:hover,html body .bbs-article-card:hover{animation:none!important}
+}
+`;
+await fs.writeFile(path.join(out,'css/ab09-plum-palette-20261223.css'),paletteOverrides+'\n'+paletteMotion);
+const modifiedCss=new Set();
+for(const entry of await fs.readdir(path.join(out,'css'),{withFileTypes:true})){
+ if(!entry.isFile()||!entry.name.endsWith('.css')||excludedCss.has(entry.name)||entry.name==='ab09-plum-palette-20261223.css')continue;
+ const file=path.join(out,'css',entry.name),css=await fs.readFile(file,'utf8'),next=recolorCss(css);
+ if(next!==css){await fs.writeFile(file,next);modifiedCss.add(entry.name);}
+}
+let palettePages=0;
+async function paletteHtml(dir){
+ for(const ent of await fs.readdir(dir,{withFileTypes:true})){
+  const file=path.join(dir,ent.name);
+  if(ent.isDirectory()){await paletteHtml(file);continue;}
+  if(ent.name!=='index.html')continue;
+  const rel=path.relative(out,file).split(path.sep).join('/');
+  const html=await fs.readFile(file,'utf8');
+  if(!/<\/head>/i.test(html))continue;
+  let next=html.replace(/<link\b[^>]*rel=["']stylesheet["'][^>]*>/gi,tag=>tag.replace(/href=(["'])([^"']+)\1/i,(_all,q,href)=>{
+   const name=href.split('?')[0].split('/').pop();
+   return 'href='+q+(modifiedCss.has(name)?href+(href.includes('?')?'&':'?')+'theme='+themeKey:href)+q;
+  }));
+  // Map-specific inline UI and map pin colours must retain their existing semantics.
+  if(!rel.startsWith('map/'))next=next.replace(/(<style\b[^>]*>)([\s\S]*?)(<\/style>)/gi,(_m,open,css,close)=>open+recolorCss(css)+close);
+  if(!rel.startsWith('map/'))next=next.replace('</head>','<link rel="stylesheet" href="/css/ab09-plum-palette-20261223.css">\n</head>');
+  if(next!==html){await fs.writeFile(file,next);palettePages++;}
+ }
+}
+await paletteHtml(out);
+console.log('[palette] Applied coordinated plum/champagne colour only: '+modifiedCss.size+' legacy stylesheets, '+palettePages+' pages');
+
 const checks=['index.html','sitemap.xml','robots.txt','_redirects','css/master.css','js/home-region-preview.js','explore/post/index.html','data/public-venues.js'];
 for(const f of checks){const ok=await fs.stat(path.join(out,f)).catch(()=>null);if(!ok)throw new Error('Missing public file: '+f);}
 for(const f of ['SUPABASE09.sql','SUPABASE09_SAFE_FINAL.sql','netlify.toml','scripts/build-site.mjs','data/build/public-content-snapshot.json','data/venue-directory.json','data/region-guide-content.json']){
