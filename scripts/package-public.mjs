@@ -246,6 +246,58 @@ await fs.writeFile(path.join(out,'js/ab09-post-hero-20261223.js'),`(()=>{const s
 await sharedHeroes(out);
 console.log('[shared-hero] Applied Bubble Alba layout to '+heroCount+' existing introduction headers');
 
+// Owner requested the simple ivory/gold ad-placement inquiry design.
+// Only the existing two recruitment placeholders are restyled; the inquiry
+// destination is the site's existing "광고 신청" Telegram link.
+const adStyle=String.raw`
+html body .top-ad-zone .top-ad-slot[data-ad-type$="-recruit"].top-ad-slot.top-ad-slot{
+ border:1px solid #cba853!important;border-radius:7px!important;background:#fbfaf6!important;
+ box-shadow:0 6px 15px rgba(57,45,25,.13)!important;overflow:hidden!important
+}
+html body .top-ad-zone .top-ad-slot[data-ad-type$="-recruit"]:before,html body .top-ad-zone .top-ad-slot[data-ad-type$="-recruit"]:after{content:none!important;display:none!important}
+html body .top-ad-zone .top-ad-slot .ab09-ad-inquiry.ab09-ad-inquiry{
+ display:grid!important;grid-template-columns:auto minmax(0,1fr) auto!important;
+ align-items:center!important;justify-content:initial!important;gap:clamp(10px,1.6vw,22px)!important;
+ box-sizing:border-box!important;width:100%!important;height:100%!important;
+ padding:12px clamp(14px,2vw,23px)!important;border:0!important;border-radius:6px!important;
+ background:linear-gradient(105deg,#fff 0%,#faf9f6 72%,#f9f6eb 100%)!important;
+ color:#151a20!important;text-decoration:none!important;box-shadow:none!important;isolation:isolate!important;
+ font-family:Arial,"Noto Sans KR","Malgun Gothic",sans-serif!important;cursor:pointer!important;
+}
+html body .top-ad-zone .ab09-ad-inquiry:before,html body .top-ad-zone .ab09-ad-inquiry:after{content:none!important;display:none!important}
+html body .top-ad-zone .ab09-ad-inquiry .ab09-ad-label{display:inline-flex!important;justify-content:center!important;align-items:center!important;min-width:35px!important;padding:5px 7px!important;border:1px solid #c4a14e!important;border-radius:4px!important;background:linear-gradient(#fff0be,#dbb65c)!important;color:#181a19!important;box-shadow:inset 0 1px 0 #fff!important;font-family:Arial,sans-serif!important;font-size:12px!important;letter-spacing:.06em!important;font-weight:800!important;line-height:1!important}
+html body .top-ad-zone .ab09-ad-inquiry .top-ad-recruit__left{min-width:0!important;display:block!important;text-align:left!important}
+html body .top-ad-zone .ab09-ad-inquiry .top-ad-recruit__title{font-family:Arial,"Noto Sans KR","Malgun Gothic",sans-serif!important;color:#151a20!important;font-size:clamp(17px,1.55vw,22px)!important;line-height:1.25!important;font-weight:800!important;letter-spacing:-.04em!important;margin:0!important;white-space:normal!important}
+html body .top-ad-zone .ab09-ad-inquiry .top-ad-recruit__sub{font-family:Arial,"Noto Sans KR","Malgun Gothic",sans-serif!important;color:#666b73!important;font-weight:500!important;font-size:clamp(10px,.95vw,13px)!important;line-height:1.4!important;margin:5px 0 0!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+html body .top-ad-zone .ab09-ad-inquiry .ab09-ad-arrow{display:grid!important;place-items:center!important;flex:none!important;width:36px!important;height:36px!important;border-radius:50%!important;border:1px solid #b99a54!important;background:#191c21!important;color:white!important;font-family:Arial,sans-serif!important;font-size:22px!important;line-height:1!important;box-shadow:0 2px 5px #0003!important}
+html body .top-ad-zone .ab09-ad-inquiry:focus-visible{outline:3px solid #aa8638!important;outline-offset:-3px!important}
+html body .top-ad-zone .ab09-ad-inquiry:hover .ab09-ad-arrow{background:#b18a3b!important}
+@media(max-width:760px){html body .top-ad-zone .top-ad-slot .ab09-ad-inquiry.ab09-ad-inquiry{padding:8px 12px!important;gap:10px!important}html body .top-ad-zone .ab09-ad-inquiry .top-ad-recruit__title{font-size:15px!important}html body .top-ad-zone .ab09-ad-inquiry .top-ad-recruit__sub{font-size:10px!important;margin-top:3px!important}html body .top-ad-zone .ab09-ad-inquiry .ab09-ad-arrow{width:30px!important;height:30px!important;font-size:18px!important}}
+`;
+await fs.writeFile(path.join(out,'css/ab09-ad-inquiry-20261223.css'),adStyle);
+const inquiryUrl='https://t.me/medic0111';
+let adPageCount=0;
+async function restyleAdSlots(dir){
+ for(const entry of await fs.readdir(dir,{withFileTypes:true})){
+  const file=path.join(dir,entry.name);
+  if(entry.isDirectory()){await restyleAdSlots(file);continue;}
+  if(!entry.name.endsWith('.html'))continue;
+  const html=await fs.readFile(file,'utf8');
+  let count=0;
+  const next=html.replace(/<div class="top-ad-recruit top-ad-recruit--(liquor|fruit)"><div class="top-ad-recruit__left"><div class="top-ad-recruit__eyebrow">[^<]*<\/div>(<div class="top-ad-recruit__title">[^<]*<\/div><div class="top-ad-recruit__sub">[^<]*<\/div>)<\/div><div aria-hidden="true" class="top-ad-recruit__icon">[^<]*<\/div><\/div>/g,(_all,kind,copy)=>{
+   count++;
+   return `<a class="top-ad-recruit top-ad-recruit--${kind} ab09-ad-inquiry" href="${inquiryUrl}" target="_blank" rel="noopener noreferrer" aria-label="${kind==='liquor'?'주류회사':'과일 제휴'} 광고 문의"><span class="ab09-ad-label" aria-hidden="true">AD</span><div class="top-ad-recruit__left">${copy}</div><span class="ab09-ad-arrow" aria-hidden="true">→</span></a>`;
+  });
+  if(count){
+   if(count!==2)throw Error('Unexpected recruitment placeholder count '+file);
+   await fs.writeFile(file,next.replace('</head>','<link rel="stylesheet" href="/css/ab09-ad-inquiry-20261223.css">\n</head>'));
+   adPageCount++;
+  }
+ }
+}
+await restyleAdSlots(out);
+console.log('[ad-inquiry] Updated both advertisement inquiry panels on '+adPageCount+' pages');
+
 const checks=['index.html','sitemap.xml','robots.txt','_redirects','css/master.css','js/home-region-preview.js','explore/post/index.html','data/public-venues.js'];
 for(const f of checks){const ok=await fs.stat(path.join(out,f)).catch(()=>null);if(!ok)throw new Error('Missing public file: '+f);}
 for(const f of ['SUPABASE09.sql','SUPABASE09_SAFE_FINAL.sql','netlify.toml','scripts/build-site.mjs','data/build/public-content-snapshot.json','data/venue-directory.json','data/region-guide-content.json']){
