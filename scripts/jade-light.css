@@ -80,9 +80,9 @@ html body header.site-menu-host {
   }
   html body .balba-hero .balba-hero__shine::before {
     background:
-      radial-gradient(ellipse 46% 47% at 74% 38%,#24ecc035,transparent),
-      radial-gradient(ellipse 36% 50% at 94% 82%,#5eaea818,transparent),
-      radial-gradient(ellipse 49% 39% at 40% 85%,#0ebcb11a,transparent);
+      radial-gradient(ellipse 46% 47% at 74% 38%,#1fb8b52b,transparent),
+      radial-gradient(ellipse 36% 50% at 94% 82%,#42858716,transparent),
+      radial-gradient(ellipse 49% 39% at 40% 85%,#127d8115,transparent);
     animation:jade-dawn 9s ease-in-out -2s infinite;
   }
   html body .balba-hero .balba-hero__shine::after {
@@ -197,7 +197,7 @@ html body header.site-menu-host {
     color:#d4e8e2!important;
   }
   html body .area-list li.current>a.ab09-flow-live:not(#ab09-flow-skip) {
-    border-color:#35bba2!important;
+    border-color:#428986!important;
   }
 
   /* Sweep only the top of search, gallery, article and detail panels.
@@ -243,7 +243,7 @@ html body header.site-menu-host {
     animation-duration:5.4s!important;
   }
   html body .ab09-flow-card.ab09-flow-live:not(#ab09-flow-skip):not(.ab09-shared-hero):not(.balba-hero):not(.top-ad-slot) {
-    background:linear-gradient(145deg,#0e2522,#060f0f) padding-box,
+    background:linear-gradient(145deg,#0c2022 0%,#060c0e 62%,#030708 100%) padding-box,
       conic-gradient(from var(--ab09-orbit-angle),#245b56 0deg,#245b56 235deg,#269f8c 282deg,#5b9e94 302deg,#269f8c 325deg,#245b56 360deg) border-box!important;
     animation-duration:10s,5.6s!important;
   }
@@ -260,12 +260,12 @@ html body :is(.ab09-flow-control,button,input[type=button],input[type=submit],a[
  .map-list-toggle,.leaflet-control-zoom a,.footer-sns-icons a):not(#ab09-flow-skip):not(.leaflet-marker-icon,.leaflet-marker-pane *,.place-item):not(:disabled,[aria-disabled=true]) {
   box-shadow:
     inset 0 1px 1px rgba(231,255,248,.34),
-    inset 0 3px 7px rgba(157,231,215,.13),
-    inset 1px 0 1px rgba(181,239,225,.12),
+    inset 0 3px 7px rgba(157,231,215,.10),
+    inset 1px 0 1px rgba(181,239,225,.10),
     inset -1px 0 2px rgba(0,0,0,.20),
     inset 0 -3px 0 rgba(0,0,0,.26),
     inset 0 -7px 12px rgba(0,0,0,.34),
-    0 3px 0 #071210,
+    0 3px 0 #020708,
     0 4px 0 rgba(95,166,151,.25),
     0 7px 11px rgba(0,0,0,.42)!important;
 }
@@ -275,32 +275,32 @@ html body :is(.ab09-flow-control,button,input[type=button],input[type=submit],a[
   box-shadow:inset 0 2px 5px rgba(0,0,0,.42),
     inset 0 1px 1px rgba(217,248,240,.17),
     inset 0 -2px 4px rgba(0,0,0,.25),
-    0 1px 0 #071210,0 2px 3px rgba(0,0,0,.30)!important;
+    0 1px 0 #020708,0 2px 3px rgba(0,0,0,.30)!important;
 }
 
 /* Softer travelling face reflection, with the original contrast intact. */
 @media(prefers-reduced-motion:no-preference) {
   html body .ab09-flow-control.ab09-flow-live:not(#ab09-flow-skip) {
-    background-image:linear-gradient(116deg,#0b1b1a 0%,#0c2624 22%,#164741 39%,#174d46 48%,#19594f 52%,#164741 57%,#0c2624 75%,#0b1b1a 100%)!important;
+    background-image:linear-gradient(116deg,#040809 0%,#09181a 22%,#102e30 39%,#143b3b 48%,#184644 52%,#102e30 57%,#09181a 75%,#040809 100%)!important;
   }
   html body .area-wrap .area-list li>a.ab09-flow-control.ab09-flow-live:not(#ab09-flow-skip) {
-    background-image:linear-gradient(116deg,#091918 0%,#0c2421 28%,#10302d 43%,#173f39 51%,#10302d 60%,#0c2421 73%,#091918 100%)!important;
+    background-image:linear-gradient(116deg,#04090a 0%,#0a1a1c 28%,#0f282b 43%,#15403f 51%,#0f282b 60%,#0a1a1c 73%,#04090a 100%)!important;
   }
   html body .area-wrap .area-list li.current a.ab09-flow-control.ab09-flow-live:not(#ab09-flow-skip),
   html body .area-wrap .area-list li[aria-current=page] a.ab09-flow-control.ab09-flow-live:not(#ab09-flow-skip) {
-    background-image:linear-gradient(116deg,#091918 0%,#102c29 25%,#17413b 40%,#1d4b42 50%,#17413b 60%,#102c29 75%,#091918 100%)!important;
+    background-image:linear-gradient(116deg,#060c0d 0%,#0b2022 25%,#144244 40%,#1b5050 50%,#144244 60%,#0b2022 75%,#060c0d 100%)!important;
   }
 }
 
 /* Deep, cool petrol-jade finish. Remove warm decorative yellow without
    changing the brand layout, actual images, map tiles or warning semantics. */
-html {background:#040b0c!important}
+html {background:#020506!important}
 html body:not(.map-page):not(:has(#map-view)) {
-  background-color:#040b0c!important;
-  background-image:radial-gradient(circle at 13% 18%,rgba(13,57,58,.22),transparent 36%),
-    radial-gradient(circle at 86% 13%,rgba(9,39,46,.19),transparent 39%),
-    linear-gradient(rgba(166,229,220,.014) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(166,229,220,.014) 1px,transparent 1px)!important;
+  background-color:#020506!important;
+  background-image:radial-gradient(circle at 13% 18%,rgba(9,37,40,.21),transparent 36%),
+    radial-gradient(circle at 86% 13%,rgba(7,29,33,.18),transparent 39%),
+    linear-gradient(rgba(154,218,215,.010) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(154,218,215,.010) 1px,transparent 1px)!important;
   background-size:auto,auto,54px 54px,54px 54px!important;
 }
 html body header.site-menu-host [logo] [title],
@@ -318,15 +318,15 @@ html body .ab09-partner-card__media img {
 }
 html body .ab09-shared-hero.ab09-shared-hero.ab09-shared-hero,
 html body .balba-hero:not(.ab09-shared-hero) {
-  background-color:#071616!important;border-color:#1b4543!important;
-  outline-color:#265653!important;
+  background-color:#040d0f!important;border-color:#173e40!important;
+  outline-color:#204447!important;
 }
 html body .ab09-shared-hero.ab09-shared-hero.ab09-shared-hero::before,
 html body .balba-hero:not(.ab09-shared-hero)::before {
-  background:linear-gradient(120deg,#040d0f 0%,#081a1c 55%,#0a2425 100%)!important;
+  background:linear-gradient(120deg,#020607 0%,#050c0e 42%,#0b2023 77%,#0c292a 100%)!important;
 }
 html body .ab09-shared-hero .balba-hero__copy h1 em,
-html body .balba-hero h1 em {color:#3dbfb2!important}
+html body .balba-hero h1 em {color:#45b8ad!important}
 html body .ab09-shared-hero .balba-hero__copy :is(.hero-keyline,.bbs-kicker,.explorer-eyebrow,.place-profile-eyebrow,.detail-kicker),
 html body .balba-hero .balba-eyebrow {color:#8cd6c8!important}
 html body .balba-hero .balba-eyebrow__dot {background:#73c9bc!important;box-shadow:0 0 0 4px rgba(115,201,188,.10)!important}
@@ -348,25 +348,25 @@ html body .top-ad-zone .ab09-ad-inquiry .ab09-ad-label {
 }
 html body .ab09-flow-control.ab09-flow-live:is(.balba-button--hero,.top12-location-btn):not(#ab09-flow-skip):not(.danger,[disabled]):not([aria-disabled=true]) {
   color:#edfff9!important;-webkit-text-fill-color:#edfff9!important;
-  background-image:linear-gradient(112deg,#0d4543 23%,#176d66 50%,#0d4543 74%)!important;
+  background-image:linear-gradient(112deg,#081d20 12%,#104348 50%,#081d20 88%)!important;
 }
 html body .ab09-flow-control.ab09-flow-live:is(.balba-button--hero,.top12-location-btn):not(#ab09-flow-skip) :is(span,strong,small,em,b) {
   color:inherit!important;-webkit-text-fill-color:inherit!important;
 }
 @media(prefers-reduced-motion:no-preference) {
   html body.ui-unified-page::before {
-   background:linear-gradient(180deg,#24504e 0%,#24504e 23%,#379b92 37%,#78bcb0 48%,#379b92 59%,#24504e 77%,#24504e 100%)!important;
+   background:linear-gradient(180deg,#204143 0%,#204143 23%,#2c746f 37%,#659e99 48%,#2c746f 59%,#204143 77%,#204143 100%)!important;
    background-size:100% 520px!important;background-repeat:repeat-y!important;background-position:0 var(--ab09-frame-step)!important;
   }
   html body #bubble-viewport-frame::after {
-   background:conic-gradient(from var(--ab09-frame-angle),#16302e 0deg,#24504e 215deg,#379b92 275deg,#78bcb0 300deg,#379b92 325deg,#16302e 360deg)!important;
+   background:conic-gradient(from var(--ab09-frame-angle),#16302e 0deg,#204143 215deg,#2c746f 275deg,#659e99 300deg,#2c746f 325deg,#16302e 360deg)!important;
   }
   html body .ab09-shared-hero.ab09-shared-hero.ab09-shared-hero::after,
   html body .balba-hero:not(.ab09-shared-hero)::after {
-    background:linear-gradient(105deg,transparent 15%,rgba(49,181,170,.03) 30%,rgba(49,181,170,.07) 39%,rgba(49,181,170,.19) 48%,rgba(126,194,185,.11) 51%,rgba(49,181,170,.08) 57%,transparent 72%)!important;
+    background:linear-gradient(105deg,transparent 15%,rgba(49,181,170,.03) 30%,rgba(49,181,170,.07) 39%,rgba(49,181,170,.14) 48%,rgba(126,194,185,.09) 51%,rgba(49,181,170,.08) 57%,transparent 72%)!important;
   }
   html body .top-ad-zone .ab09-ad-inquiry.ab09-ad-inquiry::after {
-    background:linear-gradient(105deg,transparent 20%,rgba(49,181,170,.06) 37%,rgba(49,181,170,.19) 48%,rgba(126,194,185,.07) 51%,transparent 73%)!important;
+    background:linear-gradient(105deg,transparent 20%,rgba(49,181,170,.06) 37%,rgba(49,181,170,.14) 48%,rgba(126,194,185,.05) 51%,transparent 73%)!important;
   }
 }
 /* Keep the cool palette consistent before an element enters the viewport
@@ -380,5 +380,55 @@ html body:not(.detail-renew) > .area-wrap nav.area-list > ul > li[aria-current="
 html body .balba-hero .balba-button--hero,
 html body .top12-location-btn {
   color:#edfff9!important;-webkit-text-fill-color:#edfff9!important;
-  background-image:linear-gradient(112deg,#0d4543 23%,#176d66 50%,#0d4543 74%)!important;
+  background-image:linear-gradient(112deg,#081d20 12%,#104348 50%,#081d20 88%)!important;
+}
+
+/* Obsidian and petroleum teal: black is the main surface; deep teal is
+   reserved for edges, facing light and selected controls. Static/offscreen
+   and reduced-motion surfaces mirror the animated faces. */
+html body .area-wrap,
+html body .site-account-standalone {background-color:rgba(2,5,6,.95)!important;border-color:#153032!important}
+html body .top-ad-zone .top-ad-slot[data-ad-type$="-recruit"].top-ad-slot.top-ad-slot {
+  background:#030809!important;border-color:#234b4d!important;
+}
+html body .top-ad-zone .top-ad-slot .ab09-ad-inquiry.ab09-ad-inquiry {
+  background:linear-gradient(118deg,#0c2426 0%,#081315 40%,#030708 100%)!important;
+}
+html body .top-ad-zone .ab09-ad-inquiry .ab09-ad-label {
+  background:linear-gradient(#a5c9c6,#769c9b)!important;border-color:#749d9b!important;
+}
+html body :is(.info-fold-card,.global-place-search,.business-desc-card,.ab09-index-intro-card,.ab09-partner-card,.partner-contact-card,.info-map-card,.balba-section,.balba-sidecard,.balba-item,.balba-home-promo,.explore-index-card,.explorer-card,.explorer-panel,.bbs-article-card,.bbs-intent-hub,.bbs-table,.detail-info-card,.detail-section,.detail-titlebar) {
+  background-color:#050b0d!important;border-color:#204043!important;
+  background-image:linear-gradient(145deg,#0c2022 0%,#060c0e 60%,#030708 100%)!important;
+}
+html body .ab09-flow-card.ab09-flow-live:not(#ab09-flow-skip):not(.ab09-shared-hero):not(.balba-hero):not(.top-ad-slot) {
+  background:linear-gradient(145deg,#0c2022 0%,#060c0e 62%,#030708 100%) padding-box,
+    conic-gradient(from var(--ab09-orbit-angle),#204143 0deg,#204143 235deg,#327d79 282deg,#659e99 302deg,#327d79 325deg,#204143 360deg) border-box!important;
+  border-color:transparent!important;
+}
+html body.ui-unified-page .ab09-region-intent {
+  background:linear-gradient(145deg,#0c2022,#030708)!important;border-color:#204043!important;
+}
+html body :is(.global-place-search__input,.bbs-search,.explorer-input,.balba-input,.balba-textarea,.balba-select) {
+  background:#050b0d!important;border-color:#204043!important;
+}
+html body section[list] ul:not(.rotating-list-container),
+html body section[list] ul.rotating-list-container {
+  background-color:#050b0d!important;border-color:#204043!important;
+}
+html body #top12-panel {background:#04090b!important}
+html body #top12-header {background:linear-gradient(180deg,rgba(20,75,78,.24),rgba(4,9,11,0))!important}
+html body.ui-unified-page>.area-wrap nav.area-list>ul>li:not(.current):not([aria-current="page"])>a,
+html body:not(.detail-renew)>.area-wrap nav.area-list>ul>li:not(.current):not([aria-current="page"])>a {
+  background-color:#071315!important;border-color:#244648!important;
+}
+html body.ui-unified-page>.area-wrap nav.area-list>ul>li.current>a,
+html body.ui-unified-page>.area-wrap nav.area-list>ul>li[aria-current="page"]>a,
+html body:not(.detail-renew)>.area-wrap nav.area-list>ul>li.current>a,
+html body:not(.detail-renew)>.area-wrap nav.area-list>ul>li[aria-current="page"]>a {
+  background-color:#0c292b!important;border-color:#428986!important;
+}
+html body.ui-unified-page .ab09-region-intent .ab09-region-intent__links a,
+html body :is(.bbs-related-links a,.site-member-login,.site-menu-trigger,.nearest-action-btn:not(.secondary),.top-ad-zone .ab09-ad-inquiry .ab09-ad-arrow) {
+  background-color:#0b2225!important;border-color:#335e60!important;
 }
