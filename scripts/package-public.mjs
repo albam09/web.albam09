@@ -921,6 +921,87 @@ async function flowHtml(dir){
 await flowHtml(out);
 console.log('[cyber-flow] Visible control and card light motion on '+flowCount+' pages with reduced-motion and viewport guards');
 
+// Owner-approved concise visitor-oriented browser/search titles, 23 December.
+// Keep page headings, bodies, structured entities, links and index policy intact.
+// Existing generated article titles remain tied to their actual content.
+const siteBrand='광주버블여지도';
+const titleDate='2026-12-23';
+const visitorRegionNames=['상무지구','광천동','신안동','용봉동','첨단지구','목포','광주 동구','광주 남구'];
+const titleOverrides={
+ 'index.html':'광주 노래방·가라오케 지역별 안내 지도',
+ 'page/room/index.html':'광주 룸소주방·파티룸 지역별 안내 지도',
+ 'map/index.html':'광주 노래방·가라오케 업소 위치 지도',
+ 'map/room/index.html':'광주 룸소주방·파티룸 위치 지도',
+ 'explore/index.html':'광주·목포 노래방·가라오케 방문 탐험기',
+ 'explore/archive/index.html':'광주·목포 노래방·가라오케 전체 탐험기',
+ 'bbs/index.html':'광주 노래방·가라오케 소식과 이용 안내',
+ 'bbs/region/room/index.html':'광주 룸소주방·파티룸 이용 안내 기사',
+ 'bubble-alba/index.html':'광주 버블알바·노래방알바 모집 및 근무 안내',
+ 'page/terms/index.html':'이용약관',
+ 'page/privacy/index.html':'개인정보처리방침',
+ 'page/operator/index.html':'사이트 운영정보',
+ 'bbs/001/index.html':'광주 노래방 지역별 가격·후기·예약 안내',
+ 'bbs/002/index.html':'상무지구 노래방 치평동 이동·예약 안내',
+ 'bbs/004/index.html':'광주 노래방 위치·인원·이용시간 확인 안내',
+ 'bbs/006/index.html':'상무지구 노래방 위치·인원·예상비용 안내',
+ 'bbs/008/index.html':'광주 가라오케 위치·인원·이용시간 안내',
+ 'bbs/010/index.html':'상무지구 노래방 방문 전 확인할 정보',
+ 'bbs/013/index.html':'광주 가라오케 예상비용·예약 확인 안내',
+ 'bbs/020/index.html':'신안동 노래방 위치·이용조건 안내',
+ 'bbs/023/index.html':'상무지구 룸카페 위치·이용조건 안내',
+ 'bbs/027/index.html':'상무지구 가라오케 위치·이용조건 안내',
+};
+visitorRegionNames.forEach((region,i)=>{
+ const key='karaoke'+(i+1);
+ titleOverrides['page/'+key+'/index.html']=region+' 노래방·가라오케 지역 안내 지도';
+ titleOverrides['map/'+key+'/index.html']=region+' 노래방·가라오케 업소 위치 찾기';
+ titleOverrides['explore/'+key+'/index.html']=region+' 노래방·가라오케 방문 탐험기';
+ titleOverrides['bbs/region/'+key+'/index.html']=region+' 노래방·가라오케 이용 안내 기사';
+});
+for(let i=2;i<=7;i++)titleOverrides['bbs/page'+i+'/index.html']='광주 노래방·가라오케 이용 안내 기사 '+i+'페이지';
+const changedSearchTitles=new Set();
+async function applyVisitorTitles(dir){
+ for(const ent of await fs.readdir(dir,{withFileTypes:true})){
+  const file=path.join(dir,ent.name);
+  if(ent.isDirectory()){await applyVisitorTitles(file);continue;}
+  if(ent.name!=='index.html')continue;
+  const relative=path.relative(out,file).split(path.sep).join('/');
+  const content=await fs.readFile(file,'utf8');
+  const match=content.match(/<title\b[^>]*>([\s\S]*?)<\/title\s*>/i);
+  if(!match)continue;
+  let nextTitle=titleOverrides[relative];
+  if(nextTitle===undefined && /^place\//.test(relative)){
+   // Preserve the venue's actual name and location label; avoid multiple bars.
+   nextTitle=match[1].replace(/\s*\|\s*광주버블여지도\s*$/,'').replace(/\s*\|\s*/g,' · ');
+  }else if(nextTitle===undefined && /^bbs\/\d+\/index\.html$/.test(relative)){
+   // A single brand separator. Keep the article's specific topic and subtitle.
+   nextTitle=match[1].replace(/\s*\|\s*광주버블여지도\s*$/,'').replace(/\s*｜\s*/g,' — ');
+  }
+  if(nextTitle===undefined)continue; // Account/redirect and user-authored titles are not rewritten.
+  const title=nextTitle+' | '+siteBrand;
+  if(title===match[1])continue;
+  let next=content.replace(match[0],()=>'<title>'+title+'</title>');
+  const counts={'og:title':0,'twitter:title':0};
+  next=next.replace(/<meta\b[^>]*>/gi,tag=>{
+   const kind=tag.match(/\b(?:property|name)\s*=\s*["'](og:title|twitter:title)["']/i)?.[1]?.toLowerCase();
+   if(!kind)return tag;
+   counts[kind]++;
+   return tag.replace(/\bcontent\s*=\s*(["'])[\s\S]*?\1/i,(_all,q)=>'content='+q+title.replace(/"/g,'&quot;').replace(/'/g,'&#39;')+q);
+  });
+  if(counts['og:title']!==1||counts['twitter:title']!==1)throw new Error('[visitor-titles] Missing social title: '+relative);
+  await fs.writeFile(file,next);
+  changedSearchTitles.add('https://albam09.com/'+relative.replace(/index\.html$/,''));
+ }
+}
+await applyVisitorTitles(out);
+const titleSitemap=await fs.readFile(sitemapPath,'utf8');
+await fs.writeFile(sitemapPath,titleSitemap.replace(/<url>[\s\S]*?<\/url>/g,entry=>{
+ const url=entry.match(/<loc>([^<]+)<\/loc>/)?.[1];
+ if(!changedSearchTitles.has(url))return entry;
+ return entry.replace(/<lastmod>([^<]+)<\/lastmod>/,(_tag,old)=>'<lastmod>'+(Date.parse(old)>Date.parse(titleDate)?old:titleDate)+'</lastmod>');
+}));
+console.log('[visitor-titles] updated '+changedSearchTitles.size+' browser/search/social titles; unchanged routes and index policy');
+
 const checks=['index.html','sitemap.xml','robots.txt','_redirects','css/master.css','js/home-region-preview.js','explore/post/index.html','data/public-venues.js'];
 for(const f of checks){const ok=await fs.stat(path.join(out,f)).catch(()=>null);if(!ok)throw new Error('Missing public file: '+f);}
 for(const f of ['SUPABASE09.sql','SUPABASE09_SAFE_FINAL.sql','netlify.toml','scripts/build-site.mjs','data/build/public-content-snapshot.json','data/venue-directory.json','data/region-guide-content.json']){
