@@ -132,12 +132,14 @@
     "area": "상무지구",
     "lat": 35.149597,
     "lng": 126.847918,
-    "address": "광주광역시 서구 치평동 1178-6",
+    "address": "광주광역시 서구 치평동 1178-6 지하 1층",
     "image": "/thumbs/venues/coin-singer-sangmu-20261208.webp",
     "phone": "050371528028",
     "url": "/place/coin-singer-sangmu/",
-    "addressSearchText": "광주광역시 서구 치평동 1178-6",
-    "addressStatus": "이전 등록 위치"
+    "addressSearchText": "광주광역시 서구 치평동 1178-6 지하 1층",
+    "addressStatus": "Google 지도 등록 주소",
+    "googleAddressSource": "https://www.google.com/maps/search/코인싱어노래방%20광주%20치평동",
+    "googleAddressReviewedAt": "2026-12-25"
   },
   {
     "slug": "rockhue-theme-cheomdan",
@@ -518,13 +520,15 @@
     "area": "비아동",
     "lat": 35.2211902,
     "lng": 126.8229516,
-    "address": "광주광역시 광산구 비아안길 120-7",
+    "address": "광주광역시 광산구 비아동 708-12",
     "image": "/thumbs/venues/naver-party-1252687955.jpg",
     "phone": "050371528028",
     "url": "/place/party-naver-1252687955/",
-    "addressSearchText": "광주광역시 광산구 비아안길 120-7",
-    "addressStatus": "네이버 플레이스 등록 주소",
-    "category": "장소대여"
+    "addressSearchText": "광주광역시 광산구 비아동 708-12",
+    "addressStatus": "Google 지도 등록 주소",
+    "category": "장소대여",
+    "googleAddressSource": "https://www.google.com/maps/search/모모코지%20광주%20비아동",
+    "googleAddressReviewedAt": "2026-12-25"
   },
   {
     "slug": "party-naver-1776853932",
@@ -533,13 +537,15 @@
     "area": "용봉동",
     "lat": 35.1787355,
     "lng": 126.9124167,
-    "address": "광주광역시 북구 우치로126번길 3 2층",
+    "address": "광주광역시 북구 용봉동 141-7 2층",
     "image": "/thumbs/venues/naver-party-1776853932.jpg",
     "phone": "050371528028",
     "url": "/place/party-naver-1776853932/",
-    "addressSearchText": "광주광역시 북구 우치로126번길 3 2층",
-    "addressStatus": "네이버 플레이스 등록 주소",
-    "category": "장소대여"
+    "addressSearchText": "광주광역시 북구 용봉동 141-7 2층",
+    "addressStatus": "Google 지도 등록 주소",
+    "category": "장소대여",
+    "googleAddressSource": "https://www.google.com/maps/place/앤스/data=!4m5!3m4!1s0x35718cff0ace446b:0x64dbc8dafdc69fce!16s%2Fg%2F11scqfnprk!19sChIJa0TOCv-McTURzp_G_drI22Q!20s8Q785WH6%2BFXQ",
+    "googleAddressReviewedAt": "2026-12-25"
   },
   {
     "slug": "party-naver-1622151650",

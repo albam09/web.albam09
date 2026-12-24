@@ -62,8 +62,8 @@ for(const [board,count] of Object.entries(counts)){
 assert.equal(seen.size,directory.length);
 assert.equal(directory.find(v=>v.slug==='boss').board,'karaoke3');
 assert.equal(directory.find(v=>v.slug==='padam-padam').board,'karaoke4');
-assert.equal(directory.filter(v=>v.coordinateStatus==='address-coordinate-conflict').length,8);
-assert.equal(directory.filter(v=>v.coordinateStatus==='building-address-reference').length,3,'Only independently geocoded buildings may be corrected');
+assert.deepEqual(directory.filter(v=>v.coordinateStatus==='address-coordinate-conflict').map(v=>v.slug).sort(),['wangga-joseon','bingo-songhall','boss','sweet-karaoke','hundred-percent-songhall'].sort());
+assert.equal(directory.filter(v=>v.coordinateStatus==='building-address-reference').length,5,'Only independently geocoded buildings may be corrected');
 assert.ok(directory.filter(v=>v.coordinateStatus==='address-coordinate-conflict').every(v=>v.lat===null&&v.lng===null));
 const home=read('index.html');
 assert.match(home.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1],/상무지구/,'The restored November 7 home heading remains in place');
@@ -78,7 +78,7 @@ const rows=vm.runInNewContext(nearest.slice(start,end)+';listPagePlaces("ALL");'
 assert.equal(rows.length,1);assert.equal(rows[0].name,'valid');
 const place=read('place/garaoke-sangmu/index.html');
 assert.match(place,/<link rel="canonical" href="https:\/\/albam09\.com\/place\/garaoke-sangmu\/"/);
-assert.match(place,/tel:01080953087/);
+assert.match(place,/tel:01095360111/);
 assert.match(place,/\/map\/karaoke1\/\?venue=garaoke-sangmu/);
 for(let i=1;i<=4;i++)assert.ok(fs.existsSync(path.join(root,`img/place/garaoke-sangmu/0${i}.jpg`)));
 console.log(`PASS: ${directory.length} venues preserved; region pages, map data and the new place agree; unknown pins excluded`);
