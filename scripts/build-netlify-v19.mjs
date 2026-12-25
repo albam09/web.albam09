@@ -10,6 +10,7 @@ const steps = [
   ['build-search-pages'],
   ['check-release'],
   ['build-site'],
+  ['apply-local-editorial'],
   ['apply-v18-metadata'],
   ['verify-v18'],
   ['verify-v19-venue-copy'],

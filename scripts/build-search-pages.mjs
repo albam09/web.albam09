@@ -39,6 +39,7 @@ const pinAddressStatus=v=>v.addressPrecision==='street' && /\d/.test(v.address||
 const operatingLabel=v=>{const h=String(v.hours||'').trim();return h && !/(문의|확인|미정|없음)/.test(h) ? h : '';};
 const venueIntros=json('data/venue-original-intros-11-20261030.json').introductions;
 const uniqueVenueIntros=json('data/venue-unique-intros-09.json').introductions;
+const homeVenueCopy=json('data/home-local-venue-copy.json');
 if(Object.keys(uniqueVenueIntros).length!==venues.length||venues.some(v=>!uniqueVenueIntros[v.slug]||uniqueVenueIntros[v.slug].length<70))throw Error('Every registered venue must have a distinct, complete editorial introduction');
 if(new Set(Object.values(uniqueVenueIntros)).size!==venues.length)throw Error('Venue editorial copy must not be duplicated');
 // Keep the current Kakao map presentation, including the venue's name on its pin.
@@ -161,7 +162,7 @@ for(const board of ['index',...Object.keys(regions),'room']){
 // Owner-requested search intent separation: keep the homepage and all existing
 // region URLs/titles, but give each regional intro its own practical focus.
 // Facts and place names come from the existing directory and regional guides.
-const regionEditorialModified='2026-12-22T22:38:30Z';
+const regionEditorialModified='2026-12-25T12:20:00Z';
 const approvedTitles=json('data/title-restore-20261107.json').titles;
 function regionalEditorial(r,items){
  const count=items.length;
@@ -169,66 +170,66 @@ function regionalEditorial(r,items){
   karaoke1:{
    h1:'상무지구노래방 · 상무지구가라오케',
    key:'치평동 · 상무역 · 상무연하로',
-   lead:`치평동 상무지구에 등록된 ${count}곳의 노래방·가라오케 등 업소를 위치와 개별 예약 문의 기준으로 비교합니다. 상무역, 광주시청, 라마다호텔 중 일행이 모일 기준점을 먼저 정해 보세요.`,
-   why:'상무중앙로와 상무연하로 일대에서는 가까운 상호라도 실제 출입 건물이 다를 수 있습니다. 업소 카드의 등록 주소와 지도 참고 위치를 구분해서 확인하고, 인원에 맞는 룸이나 주차 가능 여부는 해당 업소에 문의하세요.',
+   lead:`광주 상무지구 노래방과 치평동 가라오케를 찾는다면 라마다호텔 부근, 광명메이루즈 주변, 센트럴 사거리의 등록 업소를 지도에서 확인하세요. 상무연하로와 상무중앙로 방향을 포함해 현재 ${count}곳을 안내합니다.`,
+   why:'치평동 1250-3번지의 가라오케상무지구노래방과 1250-4번지 2층의 유튜브가라오케처럼 인접한 건물도 상호와 주소가 다릅니다. 라마다호텔 부근이라는 위치 단서가 등록된 달리는토끼·로얄 등은 정확한 주소를 문의하세요.',
    extra:sangmuBookingNote,
-   description:'상무지구 노래방·가라오케의 치평동 등록 업소 위치와 예약 문의를 한곳에서 확인하세요. 상무역·광주시청·라마다호텔 주변 이동 기준과 업소별 주소·이용 안내를 제공합니다.'
+   description:'상무역 근처 노래방, 라마다호텔 부근 가라오케, 광주시청 출발 치평동 업소의 등록 위치와 방문 문의 정보를 확인하세요.'
   },
   karaoke2:{
    h1:'광천동노래방 · 광천동가라오케',
    key:'유스퀘어 · 광주신세계 · 화정동',
-   lead:`광주종합버스터미널(유스퀘어)에서 출발하는 일행을 위한 광천동·서구권 노래방과 가라오케 안내입니다. 현재 서구권 등록 업소는 ${count}곳이며 실제 위치가 화정동으로 기재된 곳도 있습니다.`,
-   why:'왕가구조선은 화정동으로 등록되어 있고, 썸데이와 엘리트는 서구권의 위치 자료로 안내됩니다. 터미널과 백화점에서 만나는 장소와 업소가 있는 건물은 따로 확인하세요.',
+   lead:`광주 유스퀘어 터미널 근처 노래방이나 광천동 가라오케를 찾는 분을 위한 서구권 안내입니다. 광주신세계·금호월드에서 출발할 때 화정동을 포함한 등록 업소 ${count}곳의 실제 위치를 비교할 수 있습니다.`,
+   why:'화정동의 왕가구조선과 서구권으로 등록된 썸데이·엘리트는 각각 위치 정보의 범위가 다릅니다. 터미널에서 바로 걸어갈 수 있다고 단정하지 말고 정확한 출입 건물을 확인하세요.',
    extra:'유스퀘어·광주신세계·금호월드는 출발 위치를 정하는 기준점입니다. 도보 또는 차량 이동을 계획할 때는 업소의 주소나 지도 참고 위치가 확인되는지 먼저 살피고, 터미널 주차장과 목적지 주차 조건을 구분하세요.',
-   description:'광천동 노래방·가라오케를 찾는 분을 위한 유스퀘어·광주신세계·금호월드 출발 및 화정동·서구권 업소 위치 안내입니다. 등록 주소와 이동 경로를 비교할 수 있습니다.'
+   description:'광주 유스퀘어·광주신세계·금호월드 출발, 광천동과 화정동 노래방·가라오케 등록 위치 안내.'
   },
   karaoke3:{
    h1:'신안동노래방 · 신안동가라오케',
    key:'광주역 · 중흥로 · 유동',
-   lead:`광주역을 출발점으로 신안동과 유동에서 노래방·가라오케 등 등록 업소 ${count}곳을 살펴보는 페이지입니다. 중흥로와 경양로 방향은 실제 방문 주소를 기준으로 나누어 안내합니다.`,
-   why:'광주역 주변에서 일행과 만난다면 업소가 있는 도로명이나 지번까지 확인한 뒤 이동하세요. 심쿵노래홀처럼 등록 주소가 있는 곳과 지도 핀 기준 위치만 있는 곳을 구분해 표시합니다.',
+   lead:`광주역 인근 노래방, 신안동 노래홀, 유동 가라오케를 찾는다면 중흥로와 경양로의 등록 업소 ${count}곳을 확인하세요. 심쿵노래홀·태후노래홀·달콤노래방의 도로명 주소를 비교할 수 있습니다.`,
+   why:'중흥로 83 태후노래홀, 86 심쿵노래홀, 99 고양이노래홀, 107 달콤노래방과 유동 경양로 138 여우노래홀은 건물 번호가 다릅니다. 광주역에서 출발하기 전 실제 입구를 확인하세요.',
    extra:'유동 방향과 신안동 안쪽은 같은 북구 안에서도 목적지가 다를 수 있습니다. 차량으로 오는 경우 광주역 부근 공영 주차장 운영 공지와 실제 업소 자체 주차 여부를 따로 확인하는 것이 좋습니다.',
-   description:'신안동 노래방·가라오케를 광주역, 중흥로, 경양로, 유동의 등록 업소 위치를 기준으로 찾아보세요. 주소 확인, 방문 동선, 지역 기사와 탐험기를 안내합니다.'
+   description:'광주역 인근 신안동 노래방·유동 노래홀, 중흥로·경양로 등록 주소와 방문 위치 지도.'
   },
   karaoke4:{
    h1:'용봉동노래방 · 용봉동가라오케',
    key:'전남대 후문 · 저불로 · 전철우사거리',
-   lead:`용봉동에서 전남대 후문이나 전철우사거리 주변 모임 장소를 찾는 분들을 위한 ${count}곳의 등록 업소 안내입니다. 노래방·가라오케 위치를 저불로와 용봉동 주소 자료에 따라 비교합니다.`,
-   why:'빠담빠담은 용봉동 1365-4, top탑은 저불로 55로 등록되어 있으며 오렌지는 용봉동으로 안내됩니다. 전남대 정문과 후문 중 어느 쪽에서 모일지 결정한 뒤 실제 목적지를 확인하세요.',
+   lead:`전대후문 근처 노래방이나 전철우사거리 주변 가라오케를 찾는 분은 용봉동 저불로와 등록 지번을 확인하세요. 빠담빠담·top탑·오렌지 등 ${count}곳의 위치 자료를 안내합니다.`,
+   why:'빠담빠담은 용봉동 1365-4, top탑은 저불로 55로 등록되어 있습니다. 용봉동 오렌지는 상세 건물이 미확인이므로 저불로 60의 오렌지룸소주방과 같은 업소라고 단정하지 않습니다.',
    extra:'광주비엔날레 주변에서 출발하는 일정과 전대후문 상권에서 출발하는 일정은 이동 경로가 다릅니다. 골목 진입과 주차 조건은 방문 전에 각 업소에 문의하세요.',
-   description:'전남대 후문·전철우사거리·저불로를 기준으로 용봉동 노래방·가라오케의 등록 위치를 비교하세요. 용봉동 업소 목록, 대학가 이동 및 관련 기사 안내입니다.'
+   description:'전대후문·전철우사거리 출발, 용봉동 저불로 노래방·가라오케 등록 위치와 업소별 문의 안내.'
   },
   karaoke5:{
    h1:'첨단지구노래방 · 첨단지구가라오케',
    key:'쌍암동 · 첨단중앙로 · 쌍암공원',
-   lead:`광산구 첨단지구 쌍암동의 노래방·가라오케 등 등록 업소 ${count}곳을 비교합니다. 첨단중앙로에서 출발하는지, 쌍암공원 주변에서 모이는지 먼저 정하면 목적지 찾기가 쉽습니다.`,
-   why:'업무 모임 후 이동하는 일행은 상호뿐 아니라 건물 번지와 지도 위치를 공유하세요. 등록 주소가 있는 곳과 지도 핀 참고 위치를 각각 표시하므로 실제 방문할 건물을 확인할 수 있습니다.',
+   lead:`첨단지구 노래방과 쌍암동 가라오케를 알아본다면 첨단중앙로152번길이나 엠파이어호텔 부근에 등록된 업소 ${count}곳의 위치를 비교하세요. 첨단아이·백악관·그래음악홀 등의 등록 자료를 확인할 수 있습니다.`,
+   why:'첨단아이는 첨단중앙로152번길 81-4, 1층, 백악관은 쌍암동 668-1로 등록되어 있습니다. 그래음악홀의 엠파이어호텔 부근 안내는 위치 단서이며 실제 방문 주소를 따로 확인하세요.',
    extra:'쌍암공원 주차시설을 이용하는 일정과 업소 자체 주차는 별개입니다. 이용 인원과 예약 가능 시간, 주차 여부는 해당 장소에서 직접 확인하세요.',
-   description:'첨단지구 노래방·가라오케를 쌍암동, 첨단중앙로와 쌍암공원 기준으로 찾아보세요. 광산구 첨단권 등록 업소의 주소·지도와 방문 전 주차 확인 정보를 제공합니다.'
+   description:'첨단지구 쌍암동 노래방·가라오케, 첨단중앙로152번길과 엠파이어호텔 부근 등록 정보.'
   },
   karaoke6:{
    h1:'목포노래방 · 목포가라오케',
    key:'하당 · 평화광장 · 남악',
-   lead:`목포와 남악 생활권에서 노래방·가라오케 등 등록 업소 ${count}곳을 찾아볼 수 있습니다. 목포역 원도심에서 출발하는 일정과 하당·평화광장 주변에서 모이는 일정의 위치 기준을 나누었습니다.`,
-   why:'목포시 하당·상동과 무안군 남악읍은 별도 행정구역이므로 실제 주소를 확인한 뒤 이동하세요. 이 페이지의 업소와 기사는 목포·남악권을 중심으로 안내합니다.',
+   lead:`목포 하당 노래방과 남악 가라오케를 찾는다면 평화광장·상동에서 출발할지, 무안군 남악까지 이동할지 먼저 정하세요. 목포·남악 생활권에는 현재 등록 업소 ${count}곳이 있습니다.`,
+   why:'파트너는 방일해장국 부근, 오라클가요주점은 남악이라는 위치 단서로 안내됩니다. 목포역이나 하당 숙소 인근에서 이동할 경우 실제 목적지 주소부터 확인하세요.',
    extra:'평화광장 주변에서 모이는 경우 공영 주차시설 안내와 업소의 주차 가능 여부를 구분하고, 여행·출장 일행의 복귀 교통편도 미리 확인하세요.',
-   description:'목포 노래방·가라오케를 하당, 평화광장, 목포역 원도심과 남악의 위치 기준으로 비교합니다. 전남 목포·남악권 등록 업소 및 이동·주차 안내입니다.'
+   description:'목포 하당 노래방·남악 가라오케 검색 시 등록 업소와 평화광장·목포역 출발 동선 안내.'
   },
   karaoke7:{
    h1:'광주동구노래방 · 광주동구가라오케',
    key:'충장로 · 금남로 · 문화전당역',
-   lead:'광주 동구 충장로·금남로·문화전당역 주변에서 노래방이나 가라오케를 찾기 전 동선을 확인하는 지역 안내입니다. 현재 이 페이지에 공개 등록된 업소는 없습니다.',
-   why:'충장로의 보행 구간에서 모이는 경우와 금남로에서 차량으로 이동하는 경우는 접근 방식이 다릅니다. 국립아시아문화전당을 기준으로 일행이 합류할 장소와 목적지를 나누어 확인하세요.',
+   lead:'충장로 노래방이나 금남로 가라오케, 문화전당역 근처 모임 장소를 찾는 분을 위한 광주 동구 생활권 안내입니다. 현재 이 업종의 공개 등록 업소는 없으며 실제 주소가 확인되는 곳만 목록에 추가합니다.',
+   why:'국립아시아문화전당 주변 보행 구간과 금남로 차량 이동 구간을 구분하세요. 충장로 일대 파티룸 정보는 별도 룸소주방·파티룸 목록에서 확인할 수 있습니다.',
    extra:'문화전당 주차장과 충장로 주변 주차시설은 방문할 업소의 전용 주차 공간과 구분됩니다. 실제 영업장 자료가 확인된 경우에만 동구 업소 목록에 추가합니다.',
-   description:'광주 동구의 충장로·금남로·문화전당역 주변 노래방·가라오케 방문 전 도보·차량 이동 정보를 안내합니다. 현재 공개 등록된 업소가 없어 지역 가이드 중심으로 제공합니다.'
+   description:'광주 동구 충장로·금남로·문화전당역 노래방과 가라오케 방문 전 이동 안내, 현재 등록 업소 없음.'
   },
   karaoke8:{
    h1:'광주남구노래방 · 광주남구가라오케',
    key:'봉선동 · 진월동 · 백운광장',
-   lead:'광주 남구에서 노래방이나 가라오케 모임을 계획할 때 봉선동, 진월동, 백운광장을 구분해 이동 위치를 살펴보는 페이지입니다. 현재 공개 등록된 업소는 없습니다.',
-   why:'봉선동 상권에서 출발하는 모임과 백운광장을 거쳐 진월동으로 이동하는 모임은 서로 다른 동선입니다. 출발지와 실제 도착 주소를 먼저 정해 두는 편이 편리합니다.',
+   lead:'봉선동 노래방이나 진월동 가라오케, 백운광장 주변 모임 장소를 알아보는 분을 위한 광주 남구 안내입니다. 현재 이 업종의 공개 등록 업소는 없어 출발 지역과 교통 정보를 중심으로 제공합니다.',
+   why:'봉선시장·진월동 상권과 백운광장 일대는 실제 이동 경로가 다릅니다. 남구 파티룸처럼 다른 공간 유형의 등록 정보는 별도 지역 목록에서 확인하세요.',
    extra:'봉선시장 공영주차장과 지역 도로 접근 안내는 아래 지역 정보를 참고하세요. 업소별 주소와 영업 정보는 실제 자료가 확인된 뒤 별도로 등록합니다.',
-   description:'광주 남구의 봉선동·진월동·백운광장 노래방과 가라오케 방문 전 생활권별 위치와 교통을 안내합니다. 현재 공개 등록 업소가 없는 지역 정보 페이지입니다.'
+   description:'광주 남구 봉선동·진월동·백운광장 노래방·가라오케 방문 전 이동 정보, 현재 등록 업소 없음.'
   }
  }[r.board];
  if(!copy)throw Error('Missing unique editorial '+r.board);
@@ -300,8 +301,8 @@ function homepageIntro(slug, text) {
  return text;
 }
 const copiedIntros=venues.filter(v=>venueIntros[v.slug]);
-const introCards=copiedIntros.map(v=>`<article class="ab09-index-intro-card"><h3>${esc(v.name)} · ${esc(regions[v.board].label)}</h3><p>${esc(homepageIntro(v.slug, venueIntros[v.slug]))}</p><a href="/page/${v.board}/#venue-${esc(v.slug)}">${esc(regions[v.board].label)} 위치 정보 확인</a></article>`).join('');
-home=block(home,'HOME_DIRECTORY',`<section id="index-original-intros" class="business-description-section business-description-showcase info-fold-card info-guide-card"><details class="business-description-fold"><summary><span>등록 업소 소개 더보기 (${copiedIntros.length}건)</span><span class="business-description-fold__action" aria-hidden="true">보기</span></summary><div class="business-description-fold__content"><h2>광주·목포 등록 업소 기존 소개</h2><p class="directory-note">업소 상세 페이지의 소개 문구 중 일부 표현을 다듬었습니다. 이 내용은 업소 측의 소개 자료이며 사실 검증된 운영·가격 보증이 아닙니다.</p><div class="ab09-index-intro-grid">${introCards}</div></div></details></section>`);
+const introCards=copiedIntros.map(v=>`<article class="ab09-index-intro-card"><h3>${esc(v.name)} · ${esc(regions[v.board].label)}</h3><p>${esc(homeVenueCopy[v.slug])}</p><a href="/page/${v.board}/#venue-${esc(v.slug)}">${esc(regions[v.board].label)} 위치 정보 확인</a></article>`).join('');
+home=block(home,'HOME_DIRECTORY',`<section id="index-original-intros" class="business-description-section business-description-showcase info-fold-card info-guide-card"><details class="business-description-fold"><summary><span>등록 업소 소개 더보기 (${copiedIntros.length}건)</span><span class="business-description-fold__action" aria-hidden="true">보기</span></summary><div class="business-description-fold__content"><h2>광주·목포 등록 업소 위치 안내</h2><p class="directory-note">등록 상호와 위치 단서를 지역별로 살펴볼 수 있습니다. 정확한 입구와 영업 조건은 방문 전에 확인하세요.</p><div class="ab09-index-intro-grid">${introCards}</div></div></details></section>`);
 const homeSecondary=nov7.home.secondary_guide
  .replace('광주유흥, 광주 유흥업소, 광주 유흥 사이트처럼 넓은 검색어가 한꺼번에 나옵니다.','지역과 업종이 다른 장소가 함께 나올 수 있습니다.')
  .replace(', <a href="/bbs/023/">룸카페 검색 안내</a>, <a href="/bbs/360/">상무지구 셔츠룸 기사</a>','와 <a href="/bbs/023/">룸카페 검색 안내</a>')
