@@ -60,6 +60,7 @@
       "source_page": "/page/karaoke4/",
       "archive": "/bbs/region/karaoke4/",
       "article_ids": [
+        "371",
         "358",
         "060",
         "151"
@@ -691,6 +692,14 @@
       "category": "신안동·유동",
       "region": "karaoke3",
       "url": "/bbs/370/"
+    },
+    "371": {
+      "id": "371",
+      "title": "용봉동 전철우사거리 노래방 주차 | 저불로 공영주차장과 업소 위치 안내",
+      "date": "2026-12-27",
+      "category": "용봉동",
+      "region": "karaoke4",
+      "url": "/bbs/371/"
     }
   }
 }
