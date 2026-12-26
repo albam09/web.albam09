@@ -39,6 +39,7 @@
       "source_page": "/page/karaoke2/",
       "archive": "/bbs/region/karaoke2/",
       "article_ids": [
+        "369",
         "135"
       ]
     },
@@ -673,6 +674,14 @@
       "category": "상무지구",
       "region": "karaoke1",
       "url": "/bbs/368/"
+    },
+    "369": {
+      "id": "369",
+      "title": "광주 유스퀘어 근처 노래방 찾기 | 광천동 터미널에서 모임·귀가 동선 정리",
+      "date": "2026-12-26",
+      "category": "광천동·서구권",
+      "region": "karaoke2",
+      "url": "/bbs/369/"
     }
   }
 }
