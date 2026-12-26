@@ -43,7 +43,7 @@
   </url>
   <url>
     <loc>https://albam09.com/page/karaoke1/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26T12:05:00Z</lastmod>
     <image:image>
       <image:loc>https://albam09.com/thumbs/venues/room-my-my.webp</image:loc>
       <image:caption>상무지구 노래방·가라오케 대표 이미지</image:caption>
@@ -159,7 +159,7 @@
   </url>
   <url>
     <loc>https://albam09.com/bbs/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-26T12:05:00Z</lastmod>
   </url>
   <url>
     <loc>https://albam09.com/bbs/001/</loc>
@@ -320,20 +320,20 @@
 
   <url>
     <loc>https://albam09.com/bbs/page2/</loc>
-    <lastmod>2026-10-25</lastmod>
+    <lastmod>2026-12-26T12:05:00Z</lastmod>
   </url>
   <url>
     <loc>https://albam09.com/bbs/page3/</loc>
-    <lastmod>2026-10-25</lastmod>
+    <lastmod>2026-12-26T12:05:00Z</lastmod>
   </url>
   <url>
     <loc>https://albam09.com/bbs/page4/</loc>
-    <lastmod>2026-10-25</lastmod>
+    <lastmod>2026-12-26T12:05:00Z</lastmod>
   </url>
 
   <url>
     <loc>https://albam09.com/bbs/region/karaoke1/</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-12-26T12:05:00Z</lastmod>
   </url>
   <url>
     <loc>https://albam09.com/bbs/region/karaoke2/</loc>
@@ -459,13 +459,13 @@
     <loc>https://albam09.com/bbs/182/</loc>
   </url>
   <url>
-    <loc>https://albam09.com/bbs/page5/</loc>
+    <loc>https://albam09.com/bbs/page5/</loc><lastmod>2026-12-26T12:05:00Z</lastmod>
   </url>
   <url>
-    <loc>https://albam09.com/bbs/page6/</loc>
+    <loc>https://albam09.com/bbs/page6/</loc><lastmod>2026-12-26T12:05:00Z</lastmod>
   </url>
   <url>
-    <loc>https://albam09.com/bbs/page7/</loc>
+    <loc>https://albam09.com/bbs/page7/</loc><lastmod>2026-12-26T12:05:00Z</lastmod>
   </url>
   <url>
     <loc>https://albam09.com/place/garaoke-sangmu/</loc>
@@ -515,4 +515,5 @@
   <url><loc>https://albam09.com/place/party-naver-1053123090/</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://albam09.com/place/party-naver-1073989190/</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://albam09.com/place/party-naver-1093856987/</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://albam09.com/bbs/368/</loc><lastmod>2026-12-26T12:05:00Z</lastmod></url>
 </urlset>

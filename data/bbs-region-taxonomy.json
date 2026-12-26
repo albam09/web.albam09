@@ -7,6 +7,7 @@
       "source_page": "/page/karaoke1/",
       "archive": "/bbs/region/karaoke1/",
       "article_ids": [
+        "368",
         "362",
         "361",
         "360",
@@ -664,6 +665,14 @@
       "category": "룸소주방",
       "region": "room",
       "url": "/bbs/367/"
+    },
+    "368": {
+      "id": "368",
+      "title": "광주 상무지구 라마다호텔 근처 노래방 — 브리브 광주와 상무연하로 위치 안내",
+      "date": "2026-12-26",
+      "category": "상무지구",
+      "region": "karaoke1",
+      "url": "/bbs/368/"
     }
   }
 }
