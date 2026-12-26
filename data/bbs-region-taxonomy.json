@@ -82,6 +82,7 @@
       "source_page": "/page/karaoke6/",
       "archive": "/bbs/region/karaoke6/",
       "article_ids": [
+        "373",
         "359",
         "039",
         "031",
@@ -709,6 +710,14 @@
       "category": "첨단지구",
       "region": "karaoke5",
       "url": "/bbs/372/"
+    },
+    "373": {
+      "id": "373",
+      "title": "목포 평화광장 근처 노래방 주차 | 원형2 주차타워와 하당 주소 확인",
+      "date": "2026-12-27",
+      "category": "목포",
+      "region": "karaoke6",
+      "url": "/bbs/373/"
     }
   }
 }
