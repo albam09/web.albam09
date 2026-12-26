@@ -48,6 +48,7 @@
       "source_page": "/page/karaoke3/",
       "archive": "/bbs/region/karaoke3/",
       "article_ids": [
+        "370",
         "357",
         "020",
         "011",
@@ -682,6 +683,14 @@
       "category": "광천동·서구권",
       "region": "karaoke2",
       "url": "/bbs/369/"
+    },
+    "370": {
+      "id": "370",
+      "title": "광주역 근처 신안동 노래방·노래홀 | 중흥로 주소와 광주송정역 구분 안내",
+      "date": "2026-12-27",
+      "category": "신안동·유동",
+      "region": "karaoke3",
+      "url": "/bbs/370/"
     }
   }
 }
