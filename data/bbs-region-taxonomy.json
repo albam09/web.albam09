@@ -105,6 +105,7 @@
       "source_page": "/page/karaoke8/",
       "archive": "/bbs/region/karaoke8/",
       "article_ids": [
+        "375",
         "182"
       ]
     },
@@ -727,6 +728,14 @@
       "category": "광주 동구",
       "region": "karaoke7",
       "url": "/bbs/374/"
+    },
+    "375": {
+      "id": "375",
+      "title": "광주 봉선동 노래방 주차 어디에? | 봉선시장·봉선1동 공영주차장 주소 안내",
+      "date": "2026-12-27",
+      "category": "광주 남구",
+      "region": "karaoke8",
+      "url": "/bbs/375/"
     }
   }
 }
