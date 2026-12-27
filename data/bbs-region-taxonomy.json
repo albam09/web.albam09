@@ -53,6 +53,7 @@
       "source_page": "/page/karaoke3/",
       "archive": "/bbs/region/karaoke3/",
       "article_ids": [
+        "383",
         "370",
         "357",
         "020",
@@ -799,6 +800,14 @@
       "category": "광천동·서구권",
       "region": "karaoke2",
       "url": "/bbs/382/"
+    },
+    "383": {
+      "id": "383",
+      "title": "광주 신안동 노래방 주차 어디에? 무료 쌈지주차장 2곳과 공영주차 2시간 요금",
+      "date": "2026-12-28",
+      "category": "신안동·유동",
+      "region": "karaoke3",
+      "url": "/bbs/383/"
     }
   }
 }
