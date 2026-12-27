@@ -114,6 +114,7 @@
       "source_page": "/page/room/",
       "archive": "/bbs/region/room/",
       "article_ids": [
+        "376",
         "367",
         "366",
         "365",
@@ -736,6 +737,14 @@
       "category": "광주 남구",
       "region": "karaoke8",
       "url": "/bbs/375/"
+    },
+    "376": {
+      "id": "376",
+      "title": "광주 첨단 파티룸 음식 반입·취사 가능 여부 | 월계동과 쌍암동 대관 비교",
+      "date": "2026-12-27",
+      "category": "룸소주방",
+      "region": "room",
+      "url": "/bbs/376/"
     }
   }
 }
