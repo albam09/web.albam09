@@ -7,6 +7,7 @@
       "source_page": "/page/karaoke1/",
       "archive": "/bbs/region/karaoke1/",
       "article_ids": [
+        "381",
         "380",
         "377",
         "368",
@@ -781,6 +782,14 @@
       "category": "상무지구",
       "region": "karaoke1",
       "url": "/bbs/380/"
+    },
+    "381": {
+      "id": "381",
+      "title": "상무지구 노래방 연말 모임 귀가 | 2026년 12월 31일 상무역 지하철 연장 시간",
+      "date": "2026-12-28",
+      "category": "상무지구",
+      "region": "karaoke1",
+      "url": "/bbs/381/"
     }
   }
 }
