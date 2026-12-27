@@ -96,6 +96,7 @@
       "source_page": "/page/karaoke7/",
       "archive": "/bbs/region/karaoke7/",
       "article_ids": [
+        "374",
         "174"
       ]
     },
@@ -718,6 +719,14 @@
       "category": "목포",
       "region": "karaoke6",
       "url": "/bbs/373/"
+    },
+    "374": {
+      "id": "374",
+      "title": "광주 충장로 노래방 가는 길 | 금남로4가역·문화전당역 막차 안내",
+      "date": "2026-12-27",
+      "category": "광주 동구",
+      "region": "karaoke7",
+      "url": "/bbs/374/"
     }
   }
 }
