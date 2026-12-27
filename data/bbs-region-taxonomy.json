@@ -7,6 +7,7 @@
       "source_page": "/page/karaoke1/",
       "archive": "/bbs/region/karaoke1/",
       "article_ids": [
+        "377",
         "368",
         "362",
         "361",
@@ -745,6 +746,14 @@
       "category": "룸소주방",
       "region": "room",
       "url": "/bbs/376/"
+    },
+    "377": {
+      "id": "377",
+      "title": "상무지구 가라오케 김대중컨벤션센터 근처 | 행사 후 치평동 이동·주차 안내",
+      "date": "2026-12-27",
+      "category": "상무지구",
+      "region": "karaoke1",
+      "url": "/bbs/377/"
     }
   }
 }
