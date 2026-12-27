@@ -78,6 +78,7 @@
       "source_page": "/page/karaoke5/",
       "archive": "/bbs/region/karaoke5/",
       "article_ids": [
+        "385",
         "372",
         "356",
         "355",
@@ -817,6 +818,14 @@
       "category": "용봉동",
       "region": "karaoke4",
       "url": "/bbs/384/"
+    },
+    "385": {
+      "id": "385",
+      "title": "광주 첨단 노래방 온누리상품권 결제될까? 쌍암동 가맹점 확인법",
+      "date": "2026-12-28",
+      "category": "첨단지구",
+      "region": "karaoke5",
+      "url": "/bbs/385/"
     }
   }
 }
