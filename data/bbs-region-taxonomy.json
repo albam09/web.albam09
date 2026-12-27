@@ -40,6 +40,7 @@
       "source_page": "/page/karaoke2/",
       "archive": "/bbs/region/karaoke2/",
       "article_ids": [
+        "378",
         "369",
         "135"
       ]
@@ -754,6 +755,14 @@
       "category": "상무지구",
       "region": "karaoke1",
       "url": "/bbs/377/"
+    },
+    "378": {
+      "id": "378",
+      "title": "광주 화정역 근처 노래방 찾기 | 화정동서부시장과 광천터미널 위치 구분",
+      "date": "2026-12-27",
+      "category": "광천동·서구권",
+      "region": "karaoke2",
+      "url": "/bbs/378/"
     }
   }
 }
