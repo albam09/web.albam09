@@ -7,6 +7,7 @@
       "source_page": "/page/karaoke1/",
       "archive": "/bbs/region/karaoke1/",
       "article_ids": [
+        "380",
         "377",
         "368",
         "362",
@@ -772,6 +773,14 @@
       "category": "광주",
       "region": "index",
       "url": "/bbs/379/"
+    },
+    "380": {
+      "id": "380",
+      "title": "광주시청 근처 상무지구 노래방 | 치평동 시청서편로와 공영주차장 위치 안내",
+      "date": "2026-12-27",
+      "category": "상무지구",
+      "region": "karaoke1",
+      "url": "/bbs/380/"
     }
   }
 }
