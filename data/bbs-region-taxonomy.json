@@ -42,6 +42,7 @@
       "source_page": "/page/karaoke2/",
       "archive": "/bbs/region/karaoke2/",
       "article_ids": [
+        "382",
         "378",
         "369",
         "135"
@@ -790,6 +791,14 @@
       "category": "상무지구",
       "region": "karaoke1",
       "url": "/bbs/381/"
+    },
+    "382": {
+      "id": "382",
+      "title": "광주 양동시장 근처 노래방 찾기 | 양동시장역·구성로 주소와 주차장 안내",
+      "date": "2026-12-28",
+      "category": "광천동·서구권",
+      "region": "karaoke2",
+      "url": "/bbs/382/"
     }
   }
 }
