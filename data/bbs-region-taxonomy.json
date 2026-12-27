@@ -66,6 +66,7 @@
       "source_page": "/page/karaoke4/",
       "archive": "/bbs/region/karaoke4/",
       "article_ids": [
+        "384",
         "371",
         "358",
         "060",
@@ -808,6 +809,14 @@
       "category": "신안동·유동",
       "region": "karaoke3",
       "url": "/bbs/383/"
+    },
+    "384": {
+      "id": "384",
+      "title": "전대후문 근처 노래방 가는 길 | 전남대동문 4408·4409 버스 정류장 확인",
+      "date": "2026-12-28",
+      "category": "용봉동",
+      "region": "karaoke4",
+      "url": "/bbs/384/"
     }
   }
 }
