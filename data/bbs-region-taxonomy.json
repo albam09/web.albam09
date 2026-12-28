@@ -70,6 +70,7 @@
       "source_page": "/page/karaoke4/",
       "archive": "/bbs/region/karaoke4/",
       "article_ids": [
+        "394",
         "384",
         "371",
         "358",
@@ -898,6 +899,14 @@
       "category": "신안동·유동",
       "region": "karaoke3",
       "url": "/bbs/393/"
+    },
+    "394": {
+      "id": "394",
+      "title": "광주 용봉동 노래방 찾기 | 비엔날레 전시관과 용봉택지로 주소 구분",
+      "date": "2026-12-29",
+      "category": "용봉동",
+      "region": "karaoke4",
+      "url": "/bbs/394/"
     }
   }
 }
