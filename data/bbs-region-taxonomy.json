@@ -115,6 +115,7 @@
       "source_page": "/page/karaoke8/",
       "archive": "/bbs/region/karaoke8/",
       "article_ids": [
+        "388",
         "375",
         "182"
       ]
@@ -844,6 +845,14 @@
       "category": "광주 동구",
       "region": "karaoke7",
       "url": "/bbs/387/"
+    },
+    "388": {
+      "id": "388",
+      "title": "광주 백운광장 근처 노래방 찾기 | 푸른길 브릿지와 백운로·군분로 주소",
+      "date": "2026-12-28",
+      "category": "광주 남구",
+      "region": "karaoke8",
+      "url": "/bbs/388/"
     }
   }
 }
