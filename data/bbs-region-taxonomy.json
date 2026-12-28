@@ -56,6 +56,7 @@
       "source_page": "/page/karaoke3/",
       "archive": "/bbs/region/karaoke3/",
       "article_ids": [
+        "393",
         "383",
         "370",
         "357",
@@ -889,6 +890,14 @@
       "category": "광천동·서구권",
       "region": "karaoke2",
       "url": "/bbs/392/"
+    },
+    "393": {
+      "id": "393",
+      "title": "광주 유동 노래방 가는 길 | 오리탕거리 식사 후 유동사거리 버스 정류장 확인",
+      "date": "2026-12-29",
+      "category": "신안동·유동",
+      "region": "karaoke3",
+      "url": "/bbs/393/"
     }
   }
 }
