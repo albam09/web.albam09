@@ -7,6 +7,7 @@
       "source_page": "/page/karaoke1/",
       "archive": "/bbs/region/karaoke1/",
       "article_ids": [
+        "390",
         "381",
         "380",
         "377",
@@ -862,6 +863,14 @@
       "category": "룸소주방",
       "region": "room",
       "url": "/bbs/389/"
+    },
+    "390": {
+      "id": "390",
+      "title": "상무지구 가라오케 가는 길 | 광주송정역·광주공항 지하철 1,250원",
+      "date": "2026-12-28",
+      "category": "상무지구",
+      "region": "karaoke1",
+      "url": "/bbs/390/"
     }
   }
 }
