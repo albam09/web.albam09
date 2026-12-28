@@ -7,6 +7,7 @@
       "source_page": "/page/karaoke1/",
       "archive": "/bbs/region/karaoke1/",
       "article_ids": [
+        "391",
         "390",
         "381",
         "380",
@@ -871,6 +872,14 @@
       "category": "상무지구",
       "region": "karaoke1",
       "url": "/bbs/390/"
+    },
+    "391": {
+      "id": "391",
+      "title": "상무지구 노래방 귀가 택시 | 23시·자정 심야할증 요금 확인",
+      "date": "2026-12-29",
+      "category": "상무지구",
+      "region": "karaoke1",
+      "url": "/bbs/391/"
     }
   }
 }
