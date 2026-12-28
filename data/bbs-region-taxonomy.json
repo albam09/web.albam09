@@ -90,6 +90,7 @@
       "source_page": "/page/karaoke6/",
       "archive": "/bbs/region/karaoke6/",
       "article_ids": [
+        "386",
         "373",
         "359",
         "039",
@@ -826,6 +827,14 @@
       "category": "첨단지구",
       "region": "karaoke5",
       "url": "/bbs/385/"
+    },
+    "386": {
+      "id": "386",
+      "title": "목포 하당 노래방 가는 길 | 목포역·남악 올타2001번 버스와 연말 이동",
+      "date": "2026-12-28",
+      "category": "목포",
+      "region": "karaoke6",
+      "url": "/bbs/386/"
     }
   }
 }
