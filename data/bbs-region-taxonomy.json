@@ -125,6 +125,7 @@
       "source_page": "/page/room/",
       "archive": "/bbs/region/room/",
       "article_ids": [
+        "389",
         "376",
         "367",
         "366",
@@ -853,6 +854,14 @@
       "category": "광주 남구",
       "region": "karaoke8",
       "url": "/bbs/388/"
+    },
+    "389": {
+      "id": "389",
+      "title": "광주 전대후문 파티룸 대관 | 8인·25인 빔프로젝터 공간 예약 비교",
+      "date": "2026-12-28",
+      "category": "룸소주방",
+      "region": "room",
+      "url": "/bbs/389/"
     }
   }
 }
