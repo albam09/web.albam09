@@ -105,6 +105,7 @@
       "source_page": "/page/karaoke7/",
       "archive": "/bbs/region/karaoke7/",
       "article_ids": [
+        "387",
         "374",
         "174"
       ]
@@ -835,6 +836,14 @@
       "category": "목포",
       "region": "karaoke6",
       "url": "/bbs/386/"
+    },
+    "387": {
+      "id": "387",
+      "title": "광주 동명동 노래방 주차 | 문화전당 22시 출차와 2시간 요금 비교",
+      "date": "2026-12-28",
+      "category": "광주 동구",
+      "region": "karaoke7",
+      "url": "/bbs/387/"
     }
   }
 }
