@@ -44,6 +44,7 @@
       "source_page": "/page/karaoke2/",
       "archive": "/bbs/region/karaoke2/",
       "article_ids": [
+        "392",
         "382",
         "378",
         "369",
@@ -880,6 +881,14 @@
       "category": "상무지구",
       "region": "karaoke1",
       "url": "/bbs/391/"
+    },
+    "392": {
+      "id": "392",
+      "title": "광주 금호동 노래방 주차 | 풍금사거리 공영주차장 1시간 무료 안내",
+      "date": "2026-12-29",
+      "category": "광천동·서구권",
+      "region": "karaoke2",
+      "url": "/bbs/392/"
     }
   }
 }
