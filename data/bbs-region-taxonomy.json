@@ -7,6 +7,7 @@
       "source_page": "/page/karaoke1/",
       "archive": "/bbs/region/karaoke1/",
       "article_ids": [
+        "400",
         "391",
         "390",
         "381",
@@ -952,6 +953,14 @@
       "category": "룸소주방",
       "region": "room",
       "url": "/bbs/399/"
+    },
+    "400": {
+      "id": "400",
+      "title": "상무지구 노래방 휴대폰 분실 | 상무역·택시·경찰 습득물 확인 순서",
+      "date": "2026-12-30",
+      "category": "상무지구",
+      "region": "karaoke1",
+      "url": "/bbs/400/"
     }
   }
 }
