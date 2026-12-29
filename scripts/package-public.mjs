@@ -71,7 +71,8 @@ async function cleanHtml(dir){
   if(next!==html)editorialChanges.add('https://albam09.com/'+relative.replace(/index\.html$/,''));
   let hasHelper=false;
   next=next.replace(readerTag,(tag,src)=>{
-   const stamped=tag.replace(/src=(["'])[^"']+\1/i,(_match,q)=>'src='+q+src+'?v='+publicWordingVersion+q);
+   const readerVersion=src.endsWith('/explorer-post.js')?'20261230-comment-menu1':publicWordingVersion;
+   const stamped=tag.replace(/src=(["'])[^"']+\1/i,(_match,q)=>'src='+q+src+'?v='+readerVersion+q);
    if(hasHelper)return stamped;
    hasHelper=true;
    return '<script src="/js/public-editorial.js?v='+publicWordingVersion+'"></script>'+stamped;
