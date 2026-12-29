@@ -1,8 +1,8 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 const root = new URL('../../', import.meta.url);
-const pages = ['map/',...Array.from({length:6},(_,i)=>`map/karaoke${i+1}/`)];
-const empty = ['map/karaoke7/','map/karaoke8/','map/room/'];
+const pages = ['map/',...Array.from({length:6},(_,i)=>`map/karaoke${i+1}/`),'map/room/'];
+const empty = ['map/karaoke7/','map/karaoke8/'];
 const txt = p => fs.readFileSync(new URL(p,root),'utf8');
 const headers=txt('_headers');
 assert.doesNotMatch(headers,/\/map\/\*\s*\n\s*X-Robots-Tag:\s*noindex/i);
@@ -19,4 +19,4 @@ for(const p of empty){
  assert.match(html,/<meta\s+content="noindex, follow"\s+name="robots"/);
  assert.ok(!sitemap.includes(`<loc>https://albam09.com/${p}</loc>`));
 }
-console.log('Map indexability: 7 populated maps indexable; 3 empty maps noindex; sitemap, canonicals, headers OK');
+console.log('Map indexability: 8 populated maps indexable; 2 empty maps noindex; sitemap, canonicals, headers OK');

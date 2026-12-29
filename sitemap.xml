@@ -585,4 +585,8 @@
       <image:loc>https://albam09.com/img/bbs/article-401.jpg</image:loc>
     </image:image>
   </url>
+  <url>
+    <loc>https://albam09.com/map/room/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
 </urlset>
