@@ -96,6 +96,7 @@
       "source_page": "/page/karaoke6/",
       "archive": "/bbs/region/karaoke6/",
       "article_ids": [
+        "396",
         "386",
         "373",
         "359",
@@ -916,6 +917,14 @@
       "category": "첨단지구",
       "region": "karaoke5",
       "url": "/bbs/395/"
+    },
+    "396": {
+      "id": "396",
+      "title": "목포 하당 노래방 귀가 | 남악·오룡 택시 시계외 할증 적용 여부",
+      "date": "2026-12-29",
+      "category": "목포",
+      "region": "karaoke6",
+      "url": "/bbs/396/"
     }
   }
 }
