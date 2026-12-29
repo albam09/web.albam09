@@ -90,7 +90,80 @@ async function load(){
  if(data.status==='published')await injectSchema(data,[]);else clearSchema();
  syncManageTools(A);await loadComments();document.getElementById('explorerCommentForm')?.addEventListener('submit',submitComment);
 }
-async function loadComments(){const A=window.ALBAM09;if(!loaded)return;const {data,error}=await A.sb.from('albam09_explorer_comments').select('id,content,status,author_id,created_at,updated_at,profiles!albam09_explorer_comments_author_fkey(nickname)').eq('post_id',loaded.id).eq('is_deleted',false).order('created_at');if(error){const area=document.getElementById('explorerComments');if(area)area.innerHTML='<div class="explorer-empty">댓글을 불러올 수 없습니다. 잠시 후 다시 시도해 주세요.</div>';console.warn('[explorer-comments] 조회 오류:',error.message);return}const rows=(data||[]).filter(c=>A.isAdmin||c.status==='published'||(A.session&&c.author_id===A.session.user.id));commentRows=rows;const list=document.getElementById('explorerComments');if(list){list.innerHTML=rows.length?rows.map(c=>`<div class="explorer-comment" id="comment-${A.esc(c.id)}"><div class="explorer-comment__head"><div><strong>${A.esc(c.profiles?.nickname||'회원')}</strong><span class="explorer-meta"> · ${A.fmt(c.created_at)}${c.status!=='published'?' · 검토중':''}</span></div>${A.isSuper?`<div class="explorer-comment-tools"><button class="explorer-comment-tool" type="button" data-comment-edit="${c.id}">수정</button><button class="explorer-comment-tool danger" type="button" data-comment-delete="${c.id}">삭제</button></div>`:''}</div><p>${A.esc((c.status==='published'?window.ALBAM09_PUBLIC_EDITORIAL.row(c):c).content)}</p></div>`).join(''):'<div class="explorer-empty">아직 공개된 댓글이 없습니다.</div>';if(A.isSuper){list.querySelectorAll('[data-comment-edit]').forEach(b=>b.onclick=()=>editComment(b.dataset.commentEdit));list.querySelectorAll('[data-comment-delete]').forEach(b=>b.onclick=()=>deleteComment(b.dataset.commentDelete))}}if(loaded.status==='published')injectSchema(window.ALBAM09_PUBLIC_EDITORIAL.row(loaded),rows.filter(c=>c.status==='published').map(window.ALBAM09_PUBLIC_EDITORIAL.row))}
+async function loadComments(){const A=window.ALBAM09;if(!loaded)return;const {data,error}=await A.sb.from('albam09_explorer_comments').select('id,content,status,author_id,created_at,updated_at,profiles!albam09_explorer_comments_author_fkey(nickname)').eq('post_id',loaded.id).eq('is_deleted',false).order('created_at');if(error){const area=document.getElementById('explorerComments');if(area)area.innerHTML='<div class="explorer-empty">댓글을 불러올 수 없습니다. 잠시 후 다시 시도해 주세요.</div>';console.warn('[explorer-comments] 조회 오류:',error.message);return}const rows=(data||[]).filter(c=>A.isAdmin||c.status==='published'||(A.session&&c.author_id===A.session.user.id));commentRows=rows;const list=document.getElementById('explorerComments');if(list){list.innerHTML=rows.length?rows.map(c=>`<div class="explorer-comment" id="comment-${A.esc(c.id)}"><div class="explorer-comment__head"><div>${commentAuthor(c,A)}<span class="explorer-meta"> · ${A.fmt(c.created_at)}${c.status!=='published'?' · 검토중':''}</span></div>${A.isSuper?`<div class="explorer-comment-tools"><button class="explorer-comment-tool" type="button" data-comment-edit="${c.id}">수정</button><button class="explorer-comment-tool danger" type="button" data-comment-delete="${c.id}">삭제</button></div>`:''}</div><p>${A.esc((c.status==='published'?window.ALBAM09_PUBLIC_EDITORIAL.row(c):c).content)}</p></div>`).join(''):'<div class="explorer-empty">아직 공개된 댓글이 없습니다.</div>';closeAuthorMenu();list.querySelectorAll('[data-comment-author]').forEach(b=>b.addEventListener('click',()=>openAuthorMenu(b,A)));if(A.isSuper){list.querySelectorAll('[data-comment-edit]').forEach(b=>b.onclick=()=>editComment(b.dataset.commentEdit));list.querySelectorAll('[data-comment-delete]').forEach(b=>b.onclick=()=>deleteComment(b.dataset.commentDelete))}}if(loaded.status==='published')injectSchema(window.ALBAM09_PUBLIC_EDITORIAL.row(loaded),rows.filter(c=>c.status==='published').map(window.ALBAM09_PUBLIC_EDITORIAL.row))}
+
+
+const memberId=id=>/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(id||'');
+let authorMenu=null,authorTrigger=null,activityDialog=null,activityGeneration=0;
+function commentAuthor(c,A){
+ const name=A.esc(c.profiles?.nickname||'회원');
+ return memberId(c.author_id)?`<button type="button" class="explorer-comment-author" data-comment-author="${A.esc(c.author_id)}" aria-expanded="false" aria-haspopup="true" aria-label="${name} 님 메뉴">${name}</button>`:`<strong>${name}</strong>`;
+}
+function closeAuthorMenu(restore=false){
+ const trigger=authorTrigger;
+ authorMenu?.remove();authorMenu=null;authorTrigger=null;
+ if(trigger){trigger.setAttribute('aria-expanded','false');if(restore&&trigger.isConnected)trigger.focus();}
+}
+function positionAuthorMenu(){
+ if(!authorMenu||!authorTrigger?.isConnected)return closeAuthorMenu();
+ const t=authorTrigger.getBoundingClientRect(),m=authorMenu.getBoundingClientRect();
+ authorMenu.style.left=Math.max(8,Math.min(t.left,innerWidth-m.width-8))+'px';
+ authorMenu.style.top=Math.max(8,Math.min(t.bottom+5,innerHeight-m.height-8))+'px';
+}
+function openAuthorMenu(trigger,A){
+ if(authorTrigger===trigger){closeAuthorMenu(true);return}
+ closeAuthorMenu();const id=trigger.dataset.commentAuthor;
+ const row=commentRows.find(c=>c.author_id===id);if(!row||!memberId(id))return;
+ const name=row.profiles?.nickname||'회원';
+ const menu=document.createElement('div');menu.className='explorer-author-menu';menu.setAttribute('role','group');menu.setAttribute('aria-label',name+' 님 메뉴');
+ const add=(label,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.addEventListener('click',fn);menu.append(b)};
+ add('작성 글 보기',()=>{closeAuthorMenu();showAuthorActivity(A,id,name,'posts',trigger)});
+ add('작성 댓글 보기',()=>{closeAuthorMenu();showAuthorActivity(A,id,name,'comments',trigger)});
+ if(A.session?.user.id!==id)add('1:1 채팅',()=>{closeAuthorMenu();const url='/messages/?peer='+encodeURIComponent(id);if(A.session)location.href=url;else A.goLogin(url)});
+ document.body.append(menu);authorMenu=menu;authorTrigger=trigger;trigger.setAttribute('aria-expanded','true');positionAuthorMenu();menu.querySelector('button').focus();
+}
+document.addEventListener('pointerdown',e=>{if(authorMenu&&!authorMenu.contains(e.target)&&!authorTrigger?.contains(e.target))closeAuthorMenu()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&authorMenu){e.preventDefault();closeAuthorMenu(true)}});
+window.addEventListener('resize',positionAuthorMenu);window.addEventListener('scroll',positionAuthorMenu,{capture:true,passive:true});
+async function showAuthorActivity(A,id,name,kind,trigger){
+ if(!memberId(id)||!A.sb)return;activityDialog?.close();const generation=++activityGeneration;
+ const dialog=document.createElement('dialog');dialog.className='explorer-author-activity';dialog.setAttribute('aria-label',name+' 님 공개 활동');
+ const heading=document.createElement('h2');heading.textContent=name+' 님의 '+(kind==='posts'?'작성 글':'작성 댓글');
+ const close=document.createElement('button');close.type='button';close.className='explorer-author-close';close.textContent='닫기';close.onclick=()=>dialog.close();
+ const head=document.createElement('div');head.className='explorer-author-activity-head';head.append(heading,close);
+ const host=document.createElement('div');host.className='explorer-author-results';host.setAttribute('aria-live','polite');
+ const more=document.createElement('button');more.type='button';more.className='explorer-author-more';more.textContent='더 보기';more.hidden=true;
+ dialog.append(head,host,more);document.body.append(dialog);activityDialog=dialog;
+ dialog.addEventListener('close',()=>{dialog.remove();if(activityDialog===dialog){activityDialog=null;activityGeneration++;if(trigger?.isConnected)trigger.focus()}},{once:true});
+ dialog.showModal();close.focus();let offset=0,busy=false;
+ const pageSize=20;const note=text=>{const p=document.createElement('p');p.className='explorer-empty';p.textContent=text;return p};
+ function safePost(p){return p&&/^[a-z0-9_-]+$/i.test(p.slug||'')}
+ async function next(){
+  if(busy||activityGeneration!==generation)return;busy=true;more.hidden=true;
+  const loading=note('공개 활동을 불러오는 중입니다.');host.append(loading);
+  try{
+   let q=kind==='posts'?A.sb.from('albam09_explorer_posts').select('id,slug,title,summary,created_at,status,is_deleted'):A.sb.from('albam09_explorer_comments').select('id,content,created_at,status,is_deleted,post:albam09_explorer_posts!albam09_explorer_comments_post_fkey!inner(slug,title,status,is_deleted)');
+   q=q.eq('author_id',id).eq('status','published').eq('is_deleted',false);
+   if(kind==='comments')q=q.eq('post.status','published').eq('post.is_deleted',false);
+   const {data,error}=await q.order('created_at',{ascending:false}).order('id',{ascending:false}).range(offset,offset+pageSize-1);
+   if(activityGeneration!==generation)return;if(error)throw error;loading.remove();
+   let count=0;
+   for(const raw of data||[]){
+    if(raw.status!=='published'||raw.is_deleted!==false)continue;
+    const post=kind==='posts'?raw:(Array.isArray(raw.post)?raw.post[0]:raw.post);
+    if(!safePost(post)||post.status!=='published'||post.is_deleted!==false||(kind==='comments'&&!memberId(raw.id)))continue;
+    const edit=window.ALBAM09_PUBLIC_EDITORIAL?.row||((x)=>x);
+    const p=edit(post),item=kind==='posts'?p:edit(raw);
+    const a=document.createElement('a');a.className='explorer-author-result';a.href='/explore/post/'+encodeURIComponent(post.slug)+'/'+(kind==='comments'?'#comment-'+encodeURIComponent(raw.id):'');
+    const strong=document.createElement('strong');strong.textContent=p.title||'공개 글';const preview=document.createElement('span');preview.textContent=String(kind==='posts'?p.summary||'':item.content||'').slice(0,180);const time=document.createElement('small');time.textContent=A.fmt(raw.created_at);a.append(strong,preview,time);host.append(a);count++;
+   }
+   if(offset===0&&!count)host.append(note('공개된 활동이 없습니다.'));
+   offset+=(data||[]).length;more.hidden=(data||[]).length<pageSize;
+  }catch(error){if(activityGeneration!==generation)return;loading.textContent='공개 활동을 불러오지 못했습니다. 다시 시도해 주세요.';more.hidden=false;more.textContent='다시 시도'}
+  finally{busy=false}
+ }
+ more.addEventListener('click',()=>{more.textContent='더 보기';next()});next();
+}
 
 async function editComment(id){const A=window.ALBAM09;if(!A?.isSuper)return A?.toast('최고관리자만 댓글을 수정할 수 있습니다.');const row=commentRows.find(x=>x.id===id);if(!row)return;const value=prompt('댓글 수정',row.content||'');if(value===null)return;const content=value.trim();if(!content)return A.toast('댓글 내용을 입력하세요.');const {error}=await A.sb.rpc('albam09_update_explorer_comment',{p_comment_id:id,p_content:content});if(error)return A.toast('댓글 수정 실패: '+(error.message||''));A.toast('댓글을 수정했습니다.');loadComments()}
 async function deleteComment(id){const A=window.ALBAM09;if(!A?.isSuper)return A?.toast('최고관리자만 댓글을 삭제할 수 있습니다.');if(!confirm('이 댓글을 삭제할까요?'))return;const {error}=await A.sb.rpc('albam09_delete_explorer_comment',{p_comment_id:id});if(error)return A.toast('댓글 삭제 실패: '+(error.message||''));A.toast('댓글을 삭제했습니다.');loadComments()}
