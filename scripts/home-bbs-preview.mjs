@@ -58,17 +58,24 @@ export function synchronizeHomeBbs({homeHtml, archivePages, hasArticle, excluded
   section = section.replace(listRe, (_all, start, end) => start+items+end)
     .replace(countRe, (_all, start, end) => start+articles.length+end);
   const nextHome = homeHtml.replace(sectionRe, () => section);
+  const regionCounts = articles.reduce((counts, article) => {
+    counts[article.region] = (counts[article.region] || 0) + 1;
+    return counts;
+  }, Object.create(null));
   const nextArchives = archivePages.map(page => {
     const filterRe = /<nav\b(?=[^>]*\bclass=["'][^"']*\bbbs-region-filter\b)[^>]*>[\s\S]*?<\/nav>/gi;
     let matched = 0;
     const html = page.html.replace(filterRe, filter => filter.replace(
       /(<a\b[^>]*\bhref=["']\/bbs\/["'][^>]*>\s*전체\s*\()\d+(\)\s*<\/a>)/i,
       (_all, start, end) => { matched++; return start+articles.length+end; }
+    ).replace(
+      /(<a\b[^>]*\bhref=["']\/bbs\/region\/([a-z0-9-]+)\/["'][^>]*>[^<]*?\()\d+(\)\s*<\/a>)/gi,
+      (_all, start, region, end) => start+(regionCounts[region] || 0)+end
     ));
     if (matched !== 1) throw new Error('[home-bbs] Archive total marker missing or duplicated: '+page.path);
     return {...page, html};
   });
-  return {homeHtml: nextHome, archivePages: nextArchives, total: articles.length, latest};
+  return {homeHtml: nextHome, archivePages: nextArchives, total: articles.length, regionCounts, latest};
 }
 
 // Use an actual listed article's lastmod rather than the build time.
@@ -90,3 +97,4 @@ export function updateHomeSitemapLastmod(sitemap, latest) {
   if (count !== 1) throw new Error('[home-bbs] Homepage sitemap entry missing or duplicated');
   return next;
 }
+

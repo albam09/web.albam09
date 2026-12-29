@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {synchronizeHomeBbs, updateHomeSitemapLastmod} from '../home-bbs-preview.mjs';
 
 const row=(id,date='2026-12-28',title=`기사 ${id}`)=>`<a class="bbs-row" data-bbs-row="" data-article-region="karaoke1" href="/bbs/${id}/"><span class="bbs-no">${id}</span><span class="bbs-cat">상무지구</span><span class="bbs-title">${title}</span><time class="bbs-date" datetime="${date}">${date.slice(5).replace('-', '.')}</time></a>`;
-const archive=(path,rows)=>({path,html:`<nav class="bbs-intent-hub bbs-region-filter"><a href="/bbs/">전체 (6)</a></nav><div>${rows.join('')}</div>`});
+const archive=(path,rows)=>({path,html:`<nav class="bbs-intent-hub bbs-region-filter"><a href="/bbs/">전체 (6)</a><a href="/bbs/region/karaoke1/">상무지구 (6)</a><a href="/bbs/region/karaoke2/">광천동 (6)</a></nav><div>${rows.join('')}</div>`});
 const pages=[archive('bbs/index.html',['120','119','118','117','116','115'].map(x=>row(x))),archive('bbs/page2/index.html',['114','113','112'].map(x=>row(x)))];
 const previewItem=id=>`<a class="home-bbs-item" data-article-region="karaoke1" href="/bbs/${id}/"><span class="cat">상무지구</span><span class="title">기사 ${id}</span><time datetime="2026-12-28">12.28</time></a>`;
 const home=`<main><p>다른 영역</p><section class="home-bbs-preview" data-bbs-region="all"><details><summary>최신 기사</summary><div><div class="home-bbs-list">${['105','104','103','102','101','100'].map(previewItem).join('')}</div><nav><a href="/bbs/">전체 기사 6개 보기 ›</a></nav></div></details></section><p>지도</p></main>`;
@@ -17,7 +17,11 @@ test('archive rows drive six latest eligible items and consistent totals',()=>{
   assert.equal(out.total,9);
   assert.deepEqual(out.latest.map(a=>a.id),['120','119','117','116','115','114']);
   assert.match(out.homeHtml,/전체 기사 9개 보기/);
-  for(const p of out.archivePages)assert.match(p.html,/전체 \(9\)/);
+  for(const p of out.archivePages){
+    assert.match(p.html,/전체 \(9\)/);
+    assert.match(p.html,/상무지구 \(9\)/);
+    assert.match(p.html,/광천동 \(0\)/);
+  }
   assert.equal(out.homeHtml.replace(section(out.homeHtml),''),home.replace(section(home),''));
   assert.deepEqual(tags(section(out.homeHtml)),tags(section(home)));
 });
@@ -45,3 +49,4 @@ test('homepage lastmod advances only to an actual selected article modification'
   assert.equal(updateHomeSitemapLastmod(map,[{id:'999'}]),map);
   assert.equal(updateHomeSitemapLastmod(out,[{id:'120'}]),out);
 });
+
