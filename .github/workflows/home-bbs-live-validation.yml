@@ -1,0 +1,46 @@
+name: Verify public article preview
+on:
+  push:
+    branches: [qa/home-bbs-live-20261230]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify deployed commit and article preview
+        run: |
+          node --input-type=module <<'NODE'
+          const expected='cdabe5b8091685cf2548dc12ba1cb643c1d6eddf';
+          const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+          async function get(path) {
+            const url='https://albam09.com'+path+(path.includes('?')?'&':'?')+'verify='+Date.now();
+            const response=await fetch(url,{headers:{'cache-control':'no-cache'},signal:AbortSignal.timeout(12000)});
+            if(!response.ok)throw Error(path+' HTTP '+response.status);
+            return response.text();
+          }
+          for(let attempt=0;attempt<40;attempt++){
+            try {
+              const version=JSON.parse(await get('/site-version.json'));
+              if(version.commitRef!==expected)throw Error('Waiting for expected deploy: '+version.commitRef);
+              const [home,board,sitemap]=await Promise.all([get('/'),get('/bbs/'),get('/sitemap.xml')]);
+              const section=home.match(/<section\b(?=[^>]*data-bbs-region=["']all["'])[^>]*>[\s\S]*?<\/section>/i)?.[0];
+              if(!section)throw Error('Homepage preview missing');
+              const cards=[...section.matchAll(/<a\b(?=[^>]*class=["']home-bbs-item["'])[^>]*href=["']\/bbs\/(\d+)\/["']/gi)].map(x=>x[1]);
+              const boardRows=[...board.matchAll(/<a\b(?=[^>]*data-bbs-row(?:\s*=|\s|>))[^>]*>[\s\S]*?<\/a>/gi)];
+              const expectedCards=boardRows.map(x=>x[0].match(/href=["']\/bbs\/(\d+)\/["']/i)?.[1]).filter(x=>x&&!['036','344','360','362'].includes(x)).slice(0,6);
+              if(cards.length!==6||JSON.stringify(cards)!==JSON.stringify(expectedCards))throw Error('Homepage does not match latest board articles');
+              const homeCount=section.match(/전체 기사\s*(\d+)개 보기/)?.[1];
+              const boardCount=board.match(/>전체\s*\((\d+)\)<\/a>/)?.[1];
+              if(!homeCount||homeCount!==boardCount)throw Error('Homepage and board article totals differ');
+              if(!cards.every(id=>sitemap.includes('https://albam09.com/bbs/'+id+'/')))throw Error('Latest article missing from sitemap');
+              console.log(JSON.stringify({ok:true,commitRef:version.commitRef,builtAt:version.builtAt,homeArticles:cards,articleTotal:Number(homeCount),sitemap:'latest links present'}));
+              process.exit(0);
+            } catch(error) {
+              console.log('Attempt '+(attempt+1)+': '+error.message);
+              if(attempt===39)process.exit(1);
+              await sleep(4000);
+            }
+          }
+          NODE
