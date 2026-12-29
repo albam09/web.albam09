@@ -35,8 +35,17 @@ jobs:
               const boardCount=board.match(/>전체\s*\((\d+)\)<\/a>/)?.[1];
               if(!homeCount||homeCount!==boardCount)throw Error('Homepage and board article totals differ');
               if(!cards.every(id=>sitemap.includes('https://albam09.com/bbs/'+id+'/')))throw Error('Latest article missing from sitemap');
-              const pageNumbers=[...new Set([...board.matchAll(/href=["']\/bbs\/page(\d+)\/["']/g)].map(m=>m[1]))];
-              const extraPages=await Promise.all(pageNumbers.map(n=>get('/bbs/page'+n+'/')));
+              const links=page=>[...page.matchAll(/href=["']\/bbs\/page(\d+)\/["']/g)].map(m=>m[1]);
+              const pending=links(board),fetched=new Set(),extraPages=[];
+              while(pending.length){
+                const n=pending.shift();
+                if(fetched.has(n))continue;
+                fetched.add(n);
+                if(fetched.size>100)throw Error('Unexpected archive pagination');
+                const page=await get('/bbs/page'+n+'/');
+                extraPages.push(page);
+                pending.push(...links(page).filter(x=>!fetched.has(x)));
+              }
               const regions={},seen=new Set();
               for(const page of [board,...extraPages]){
                 for(const row of page.matchAll(/<a\b(?=[^>]*data-bbs-row(?:\s*=|\s|>))[^>]*>[\s\S]*?<\/a>/gi)){
