@@ -83,6 +83,7 @@
       "source_page": "/page/karaoke5/",
       "archive": "/bbs/region/karaoke5/",
       "article_ids": [
+        "395",
         "385",
         "372",
         "356",
@@ -907,6 +908,14 @@
       "category": "용봉동",
       "region": "karaoke4",
       "url": "/bbs/394/"
+    },
+    "395": {
+      "id": "395",
+      "title": "광주 첨단 노래방 가는 길 | 광주송정역 33번·광주교통방송 하차 안내",
+      "date": "2026-12-29",
+      "category": "첨단지구",
+      "region": "karaoke5",
+      "url": "/bbs/395/"
     }
   }
 }
