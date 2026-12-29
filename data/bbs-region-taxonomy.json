@@ -73,6 +73,7 @@
       "source_page": "/page/karaoke4/",
       "archive": "/bbs/region/karaoke4/",
       "article_ids": [
+        "403",
         "394",
         "384",
         "371",
@@ -979,6 +980,14 @@
       "category": "신안동·유동",
       "region": "karaoke3",
       "url": "/bbs/402/"
+    },
+    "403": {
+      "id": "403",
+      "title": "전대후문 노래방 주차 | 전남대 교내 요금과 용봉천 복개지 운영시간",
+      "date": "2026-12-30",
+      "category": "용봉동",
+      "region": "karaoke4",
+      "url": "/bbs/403/"
     }
   }
 }
