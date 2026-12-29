@@ -134,6 +134,7 @@
       "source_page": "/page/room/",
       "archive": "/bbs/region/room/",
       "article_ids": [
+        "399",
         "389",
         "376",
         "367",
@@ -943,6 +944,14 @@
       "category": "광주 남구",
       "region": "karaoke8",
       "url": "/bbs/398/"
+    },
+    "399": {
+      "id": "399",
+      "title": "상무지구 파티룸 예약 취소 | 이용 3일 전 환불 조건과 2·3시간 대관 비교",
+      "date": "2026-12-29",
+      "category": "룸소주방",
+      "region": "room",
+      "url": "/bbs/399/"
     }
   }
 }
