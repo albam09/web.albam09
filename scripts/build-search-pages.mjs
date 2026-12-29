@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
+import {synchronizeHomeBbs, updateHomeSitemapLastmod} from './home-bbs-preview.mjs';
 
 // The directory is the one source for visible regional lists, map payloads and
 // browser search. Never infer a business address from an old map coordinate.
@@ -375,8 +376,8 @@ for(const [id,entry] of Object.entries(taxonomy.articles)){
  write(file,s);
 }
 
-// Keep homepage previews unchanged. Regional previews should feature other
-// articles from that region, while the full archive retains every article.
+// Keep the regional preview selection independent from the homepage refresh.
+// That preserves the existing regional links and layout during this update.
 const homeBbsPreview=read('index.html').match(/<section\b(?=[^>]*data-bbs-region=["']all["'])[^>]*>[\s\S]*?<\/section>/)?.[0];
 if(!homeBbsPreview)throw Error('Homepage BBS preview missing');
 const homePreviewArticleIds=new Set([...homeBbsPreview.matchAll(/href=["']\/bbs\/(\d+)\//g)].map(m=>m[1]));
@@ -391,6 +392,23 @@ for(const r of Object.values(regions)){
  s=s.replace(new RegExp(`<section\\b(?=[^>]*data-bbs-region=["']${r.board}["'])[^>]*>[\\s\\S]*?<\\/section>`),`<section aria-label="${esc(r.label)} 기사게시판" class="home-bbs-preview regional-bbs-preview info-fold-card info-bbs-card" data-bbs-region="${r.board}"><details class="bbs-preview-fold"><summary><span class="bbs-preview-fold__title">${esc(r.label)} 기사게시판 (${ids.length}개)</span><span class="bbs-preview-fold__action" aria-hidden="true">보기</span></summary><div class="bbs-preview-fold__content">${previews}<p><a href="/bbs/region/${r.board}/">지역 기사 전체 보기 ›</a></p></div></details></section>`);
  write(file,s);
 }
+
+// The homepage's existing folded article cards follow the published archive.
+// Only their text, links and the existing total labels are refreshed; no CSS,
+// client-side code, location data or other homepage sections are changed.
+const bbsArchivePaths=['bbs/index.html',...fs.readdirSync(path.join(root,'bbs'),{withFileTypes:true})
+ .filter(e=>e.isDirectory()&&/^page(?:[2-9]|[1-9]\d+)$/.test(e.name))
+ .map(e=>e.name).sort((a,b)=>Number(a.slice(4))-Number(b.slice(4)))
+ .map(name=>`bbs/${name}/index.html`)];
+const homeBbsUpdate=synchronizeHomeBbs({
+ homeHtml:read('index.html'),
+ archivePages:bbsArchivePaths.map(file=>({path:file,html:read(file)})),
+ hasArticle:id=>fs.existsSync(path.join(root,`bbs/${id}/index.html`)),
+ excludedIds:landingPromotionIds,
+});
+write('index.html',homeBbsUpdate.homeHtml);
+for(const page of homeBbsUpdate.archivePages)write(page.path,page.html);
+console.log(`[home-bbs] ${homeBbsUpdate.total} listed articles; latest: ${homeBbsUpdate.latest.map(a=>a.id).join(', ')}`);
 
 
 // Synchronize only the room article preview and room archive with their taxonomy.
@@ -484,6 +502,8 @@ sitemap=sitemap.replace(/<url>[\s\S]*?<\/url>/g,entry=>{
  }
  return entry;
 });
-write('sitemap.xml',sitemap);
+ sitemap=updateHomeSitemapLastmod(sitemap,homeBbsUpdate.latest);
+ write('sitemap.xml',sitemap);
 write('data/release.json',JSON.stringify({release,updatedAt:updated,directorySha256:createHash('sha256').update(serial(venues)).digest('hex'),venueCount:venues.length,regions:Object.fromEntries(Object.keys(regions).map(b=>[b,forBoard(b).length]))},null,2)+'\n');
 console.log(`[search-build] ${release}: ${venues.length} venues; `+Object.keys(regions).map(b=>`${b}=${forBoard(b).length}`).join(', '));
+
