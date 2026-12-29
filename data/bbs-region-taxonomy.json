@@ -112,6 +112,7 @@
       "source_page": "/page/karaoke7/",
       "archive": "/bbs/region/karaoke7/",
       "article_ids": [
+        "397",
         "387",
         "374",
         "174"
@@ -925,6 +926,14 @@
       "category": "목포",
       "region": "karaoke6",
       "url": "/bbs/396/"
+    },
+    "397": {
+      "id": "397",
+      "title": "광주 지산동 노래방 찾기 | 필문대로205번길·287번길과 지산유원지 구분",
+      "date": "2026-12-29",
+      "category": "광주 동구",
+      "region": "karaoke7",
+      "url": "/bbs/397/"
     }
   }
 }
