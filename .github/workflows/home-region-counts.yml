@@ -1,0 +1,51 @@
+name: Home regional article count regression
+on:
+  push:
+    branches: [qa/home-region-counts-20261230]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: cdabe5b8091685cf2548dc12ba1cb643c1d6eddf
+          path: baseline
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: candidate
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Unit tests
+        working-directory: candidate
+        run: node --test scripts/tests/test-home-bbs-preview.mjs
+      - name: Build the current release
+        working-directory: baseline
+        run: COMMIT_REF=cdabe5b8091685cf2548dc12ba1cb643c1d6eddf node scripts/build-netlify-v19.mjs
+      - name: Build the candidate release
+        working-directory: candidate
+        run: COMMIT_REF=8e0021c2cbb3545612bd6e7e99336c9de2245e07 node scripts/build-netlify-v19.mjs
+      - name: Install browser test dependency
+        run: python3 -m pip install --user playwright==1.51.0
+      - name: Compare protected pages and test desktop and mobile
+        run: |
+          python3 -m http.server 8035 -b 127.0.0.1 -d baseline/dist >/tmp/qa-home-before.log 2>&1 &
+          python3 -m http.server 8036 -b 127.0.0.1 -d candidate/dist >/tmp/qa-home-after.log 2>&1 &
+          python3 candidate/qa/home-bbs-regression.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: home-bbs-visual-checks
+          retention-days: 2
+          path: qa-artifacts/
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: home-bbs-validated-public
+          retention-days: 2
+          path: candidate/dist/
