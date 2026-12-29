@@ -123,6 +123,7 @@
       "source_page": "/page/karaoke8/",
       "archive": "/bbs/region/karaoke8/",
       "article_ids": [
+        "398",
         "388",
         "375",
         "182"
@@ -934,6 +935,14 @@
       "category": "광주 동구",
       "region": "karaoke7",
       "url": "/bbs/397/"
+    },
+    "398": {
+      "id": "398",
+      "title": "광주 진월동 노래방 주차 | 공영주차장 24시간 운영과 요금 확인",
+      "date": "2026-12-29",
+      "category": "광주 남구",
+      "region": "karaoke8",
+      "url": "/bbs/398/"
     }
   }
 }
