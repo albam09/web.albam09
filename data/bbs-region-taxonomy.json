@@ -58,6 +58,7 @@
       "source_page": "/page/karaoke3/",
       "archive": "/bbs/region/karaoke3/",
       "article_ids": [
+        "402",
         "393",
         "383",
         "370",
@@ -970,6 +971,14 @@
       "category": "광천동·서구권",
       "region": "karaoke2",
       "url": "/bbs/401/"
+    },
+    "402": {
+      "id": "402",
+      "title": "광주 신안동 노래방 버스 이용 | 신안사거리 4342·4343과 30번 방향",
+      "date": "2026-12-30",
+      "category": "신안동·유동",
+      "region": "karaoke3",
+      "url": "/bbs/402/"
     }
   }
 }

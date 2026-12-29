@@ -59,7 +59,7 @@
   </url>
   <url>
     <loc>https://albam09.com/page/karaoke3/</loc>
-    <lastmod>2026-12-28T20:04:55Z</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://albam09.com/thumbs/venues/hong-songhall.webp</image:loc>
       <image:caption>신안동 노래방·가라오케 대표 이미지</image:caption>
@@ -341,7 +341,7 @@
   </url>
   <url>
     <loc>https://albam09.com/bbs/region/karaoke3/</loc>
-    <lastmod>2026-12-28T20:04:55Z</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://albam09.com/bbs/region/karaoke4/</loc>
@@ -588,5 +588,12 @@
   <url>
     <loc>https://albam09.com/map/room/</loc>
     <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://albam09.com/bbs/402/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <image:image>
+      <image:loc>https://albam09.com/img/bbs/gwangju-station-sinan-bus-2015.jpg</image:loc>
+    </image:image>
   </url>
 </urlset>
