@@ -76,6 +76,7 @@
       "source_page": "/page/karaoke4/",
       "archive": "/bbs/region/karaoke4/",
       "article_ids": [
+        "412",
         "403",
         "394",
         "384",
@@ -1060,6 +1061,14 @@
       "category": "신안동·유동",
       "region": "karaoke3",
       "url": "/bbs/411/"
+    },
+    "412": {
+      "id": "412",
+      "title": "전대후문 노래방 온누리상품권 | 광주상생카드 가맹점 확인법",
+      "date": "2026-12-31",
+      "category": "용봉동",
+      "region": "karaoke4",
+      "url": "/bbs/412/"
     }
   }
 }
