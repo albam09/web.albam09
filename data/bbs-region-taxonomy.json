@@ -46,6 +46,7 @@
       "source_page": "/page/karaoke2/",
       "archive": "/bbs/region/karaoke2/",
       "article_ids": [
+        "410",
         "401",
         "392",
         "382",
@@ -1042,6 +1043,14 @@
       "category": "상무지구",
       "region": "karaoke1",
       "url": "/bbs/409/"
+    },
+    "410": {
+      "id": "410",
+      "title": "광주 풍암동 노래방 주차 | 서빛마루 임시주차장 폐쇄 안내",
+      "date": "2026-12-31",
+      "category": "광천동·서구권",
+      "region": "karaoke2",
+      "url": "/bbs/410/"
     }
   }
 }
