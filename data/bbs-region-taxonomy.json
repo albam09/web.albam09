@@ -130,6 +130,7 @@
       "source_page": "/page/karaoke8/",
       "archive": "/bbs/region/karaoke8/",
       "article_ids": [
+        "407",
         "398",
         "388",
         "375",
@@ -1015,6 +1016,14 @@
       "category": "광주 동구",
       "region": "karaoke7",
       "url": "/bbs/406/"
+    },
+    "407": {
+      "id": "407",
+      "title": "광주 월산동 노래방 찾기 | 돌고개역과 월산로·군분로 주소 확인",
+      "date": "2026-12-30",
+      "category": "광주 남구",
+      "region": "karaoke8",
+      "url": "/bbs/407/"
     }
   }
 }
