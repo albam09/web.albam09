@@ -83,7 +83,7 @@
   </url>
   <url>
     <loc>https://albam09.com/page/karaoke6/</loc>
-    <lastmod>2026-12-29T02:05:47Z</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://albam09.com/thumbs/venues/partner.webp</image:loc>
       <image:caption>목포 노래방·가라오케 대표 이미지</image:caption>
@@ -353,7 +353,7 @@
   </url>
   <url>
     <loc>https://albam09.com/bbs/region/karaoke6/</loc>
-    <lastmod>2026-12-29T02:05:47Z</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://albam09.com/bbs/region/karaoke7/</loc>
@@ -608,6 +608,13 @@
     <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://albam09.com/img/bbs/cheomdan-ssangam-parking-guide.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://albam09.com/bbs/405/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <image:image>
+      <image:loc>https://albam09.com/img/bbs/mokpo-yudalsan-nojeokbong-2015.jpg</image:loc>
     </image:image>
   </url>
 </urlset>

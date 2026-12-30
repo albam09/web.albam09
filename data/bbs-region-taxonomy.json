@@ -101,6 +101,7 @@
       "source_page": "/page/karaoke6/",
       "archive": "/bbs/region/karaoke6/",
       "article_ids": [
+        "405",
         "396",
         "386",
         "373",
@@ -997,6 +998,14 @@
       "category": "첨단지구",
       "region": "karaoke5",
       "url": "/bbs/404/"
+    },
+    "405": {
+      "id": "405",
+      "title": "목포 노래방 연말 모임 | 유달산 타종식과 12월 31일 차량 통제",
+      "date": "2026-12-30",
+      "category": "목포",
+      "region": "karaoke6",
+      "url": "/bbs/405/"
     }
   }
 }
