@@ -118,6 +118,7 @@
       "source_page": "/page/karaoke7/",
       "archive": "/bbs/region/karaoke7/",
       "article_ids": [
+        "406",
         "397",
         "387",
         "374",
@@ -1006,6 +1007,14 @@
       "category": "목포",
       "region": "karaoke6",
       "url": "/bbs/405/"
+    },
+    "406": {
+      "id": "406",
+      "title": "광주 남광주역 근처 노래방 | 남광주시장 3번·전남대병원 4번 출구",
+      "date": "2026-12-30",
+      "category": "광주 동구",
+      "region": "karaoke7",
+      "url": "/bbs/406/"
     }
   }
 }
