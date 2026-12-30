@@ -32,7 +32,7 @@ for(const folder of ['', 'karaoke1','karaoke2','karaoke3','karaoke4','karaoke5',
 // Rewrite only the deployed public HTML, not routes or original member data.
 const publicReaders='index-explorer-latest|explorer-archive|explorer-author|explorer-board|explorer-post|bubble-alba';
 const readerTag=new RegExp(`<script\\b[^>]*src=["']((?:\\.\\.\\/|\\/)*js\\/(?:${publicReaders})\\.js)(?:\\?[^"']*)?["'][^>]*>`,'gi');
-const publicWordingVersion='20261217-public-wording2';
+const publicWordingVersion='20261230-venue-name1';
 const publicWordingModified='2026-12-17T08:23:39Z';
 const editorialChanges=new Set();
 // Restore titles from the verified 7 November snapshot after public wording
@@ -77,6 +77,7 @@ async function cleanHtml(dir){
    hasHelper=true;
    return '<script src="/js/public-editorial.js?v='+publicWordingVersion+'"></script>'+stamped;
   });
+  next=next.replace(/(js\/explorer-preview\.js)(?:\?v=[^\"']*)?(?=[\"'])/g,'$1?v=20261230-venue-name1');
   if(next!==html)await fs.writeFile(file,next);
  }
 }

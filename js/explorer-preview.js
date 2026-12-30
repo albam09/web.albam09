@@ -12,7 +12,8 @@ function makeCard(x,A,board){
  const href=`/explore/post/${encodeURIComponent(slug)}/`;
  const img=Array.isArray(x.images)&&x.images[0]?.url?x.images[0]:null;
  const media=img?`<div class="explorer-card-media"><img src="${esc(img.url)}" alt="${esc(img.alt||x.title+' 탐험기 사진')}" loading="lazy" decoding="async"></div>`:'<div class="explorer-card-media is-empty"><span aria-hidden="true">✦</span></div>';
- const venue=String(x.venue_name||'').trim()||'지역 탐험기';
+ const recordedVenue=String(x.venue_name||'').trim();
+ const venue=(recordedVenue==='유튜브가라오케'?'상무지구 노래방 유튜브':recordedVenue)||'지역 탐험기';
  let date='';try{date=new Date(x.published_at||x.created_at).toLocaleDateString('ko-KR')}catch(_){}
  return `<a class="explorer-card explorer-preview-card" href="${href}" aria-label="${esc(venue)} - ${esc(x.title)} 탐험기 상세보기">${media}<div class="explorer-card-body"><span class="tag explorer-venue-badge">${esc(venue)}</span><h3>${esc(x.title)}</h3><p>${esc(x.summary||'')}</p><span class="explorer-meta">${date} · 상세보기 →</span></div></a>`;
 }

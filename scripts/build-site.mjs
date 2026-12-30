@@ -4,6 +4,7 @@ import {resolvePublicContent} from './public-content.mjs';
 import {createRequire} from 'node:module';
 const bubbleInlineMedia=createRequire(import.meta.url)('../js/inline-media.js');
 const forum=createRequire(import.meta.url)('../js/forum-schema.js');
+const {venueName}=createRequire(import.meta.url)('../js/public-editorial.js');
 
 const root=process.cwd();
 const SUPABASE_URL=process.env.ALBAM09_SUPABASE_URL || 'https://ldyysvafgegsgmvpslui.supabase.co';
@@ -233,6 +234,6 @@ const content=await resolvePublicContent({
  refresh:async()=>{const [posts,albaPosts,albaComments]=await Promise.all([fetchPosts(),fetchPublicJson(ALBA_POSTS_API),fetchPublicJson(ALBA_COMMENTS_API)]);return {posts,albaPosts,albaComments};}
 });
 // All three reads and schema checks finish before any static post is replaced.
-await main(content.payload.posts);
+await main(content.payload.posts.map(d=>({...d,venue_name:venueName(d.venue_name)})));
 await buildBubbleAlba(content.payload.albaPosts,content.payload.albaComments);
 console.log(`[build-site] content=${content.mode}; verified=${content.fetchedAt}`);

@@ -17,14 +17,16 @@
   if(typeof value!=='string')return value;
   return rules.reduce((s,[pattern,replacement])=>s.replace(pattern,member?'[표현 생략]':replacement),value);
  }
+ function venueName(value){return typeof value==='string'&&value.trim()==='유튜브가라오케'?'상무지구 노래방 유튜브':value;}
  function row(source){
   if(!source||typeof source!=='object')return source;
   const copy={...source};
   for(const key of ['title','summary','content','venue_name','location_text','guest_name']){
    if(typeof copy[key]==='string')copy[key]=text(copy[key],true);
   }
+  if(typeof copy.venue_name==='string')copy.venue_name=venueName(copy.venue_name);
   if(Array.isArray(copy.images))copy.images=copy.images.map(im=>im&&typeof im==='object'?{...im,alt:text(im.alt,true),caption:text(im.caption,true)}:im);
   return copy;
  }
- return {text,row};
+ return {text,row,venueName};
 });

@@ -18,6 +18,8 @@ const points=rows.filter(D.hasPoint);
 assert.equal(points.length,58);
 assert.equal(Object.keys(saved).length,53,'Only three Google-confirmed address records are added or corrected');
 const youtube=rows.find(p=>p.slug==='youtube');
+assert.equal(youtube.name,'상무지구 노래방 유튜브');
+assert.equal(youtube.title,'상무지구 노래방 유튜브');
 assert.equal(youtube.phone,'01080953087');
 assert.equal(youtube.visitFloor,'2층');
 assert.equal(youtube.address,'광주광역시 서구 치평동 1250-4 2층');
