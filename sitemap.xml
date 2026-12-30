@@ -43,7 +43,7 @@
   </url>
   <url>
     <loc>https://albam09.com/page/karaoke1/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <image:image>
       <image:loc>https://albam09.com/thumbs/venues/room-my-my.webp</image:loc>
       <image:caption>상무지구 노래방·가라오케 대표 이미지</image:caption>
@@ -159,7 +159,7 @@
   </url>
   <url>
     <loc>https://albam09.com/bbs/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://albam09.com/bbs/001/</loc>
@@ -320,20 +320,20 @@
 
   <url>
     <loc>https://albam09.com/bbs/page2/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://albam09.com/bbs/page3/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://albam09.com/bbs/page4/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
 
   <url>
     <loc>https://albam09.com/bbs/region/karaoke1/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://albam09.com/bbs/region/karaoke2/</loc>
@@ -459,13 +459,13 @@
     <loc>https://albam09.com/bbs/182/</loc>
   </url>
   <url>
-    <loc>https://albam09.com/bbs/page5/</loc><lastmod>2026-12-30</lastmod>
+    <loc>https://albam09.com/bbs/page5/</loc><lastmod>2026-12-31</lastmod>
   </url>
   <url>
-    <loc>https://albam09.com/bbs/page6/</loc><lastmod>2026-12-30</lastmod>
+    <loc>https://albam09.com/bbs/page6/</loc><lastmod>2026-12-31</lastmod>
   </url>
   <url>
-    <loc>https://albam09.com/bbs/page7/</loc><lastmod>2026-12-30</lastmod>
+    <loc>https://albam09.com/bbs/page7/</loc><lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://albam09.com/place/garaoke-sangmu/</loc>
@@ -524,7 +524,7 @@
   <url><loc>https://albam09.com/bbs/374/</loc><lastmod>2026-12-28T11:56:33Z</lastmod></url>
   <url><loc>https://albam09.com/bbs/375/</loc><lastmod>2026-12-27T02:02:40Z</lastmod></url>
   <url><loc>https://albam09.com/bbs/376/</loc><lastmod>2026-12-27T04:02:02Z</lastmod></url>
-  <url><loc>https://albam09.com/bbs/page8/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://albam09.com/bbs/page8/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://albam09.com/bbs/377/</loc><lastmod>2026-12-27T06:02:48Z</lastmod></url>
   <url><loc>https://albam09.com/bbs/378/</loc><lastmod>2026-12-27T08:06:04Z</lastmod></url>
   <url><loc>https://albam09.com/bbs/379/</loc><lastmod>2026-12-27T09:57:59Z</lastmod></url>
@@ -536,7 +536,7 @@
   <url><loc>https://albam09.com/bbs/385/</loc><lastmod>2026-12-27T23:57:21Z</lastmod></url>
   <url><loc>https://albam09.com/bbs/386/</loc><lastmod>2026-12-28T02:02:07Z</lastmod></url>
   <url><loc>https://albam09.com/bbs/387/</loc><lastmod>2026-12-28T04:06:15Z</lastmod></url>
-  <url><loc>https://albam09.com/bbs/page9/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://albam09.com/bbs/page9/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://albam09.com/bbs/388/</loc><lastmod>2026-12-28T06:00:17Z</lastmod></url>
   <url><loc>https://albam09.com/bbs/389/</loc><lastmod>2026-12-28T08:02:59Z</lastmod></url>
   <url><loc>https://albam09.com/bbs/390/</loc><lastmod>2026-12-28T09:58:03Z</lastmod></url>
@@ -555,7 +555,7 @@
   </url>
   <url>
     <loc>https://albam09.com/bbs/page10/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://albam09.com/bbs/398/</loc>
@@ -626,7 +626,7 @@
   </url>
   <url>
     <loc>https://albam09.com/bbs/page11/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://albam09.com/bbs/407/</loc>
@@ -640,6 +640,13 @@
     <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://albam09.com/img/bbs/article-408.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://albam09.com/bbs/409/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <image:image>
+      <image:loc>https://albam09.com/img/bbs/gwangju-sangmu-station-sign-2019.jpg</image:loc>
     </image:image>
   </url>
 </urlset>

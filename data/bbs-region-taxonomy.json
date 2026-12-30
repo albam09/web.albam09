@@ -7,6 +7,7 @@
       "source_page": "/page/karaoke1/",
       "archive": "/bbs/region/karaoke1/",
       "article_ids": [
+        "409",
         "400",
         "391",
         "390",
@@ -1033,6 +1034,14 @@
       "category": "룸소주방",
       "region": "room",
       "url": "/bbs/408/"
+    },
+    "409": {
+      "id": "409",
+      "title": "상무지구 노래방 주차 | 상무역 환승주차장 평일 2시간 요금",
+      "date": "2026-12-31",
+      "category": "상무지구",
+      "region": "karaoke1",
+      "url": "/bbs/409/"
     }
   }
 }
