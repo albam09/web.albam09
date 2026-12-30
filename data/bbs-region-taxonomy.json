@@ -142,6 +142,7 @@
       "source_page": "/page/room/",
       "archive": "/bbs/region/room/",
       "article_ids": [
+        "408",
         "399",
         "389",
         "376",
@@ -1024,6 +1025,14 @@
       "category": "광주 남구",
       "region": "karaoke8",
       "url": "/bbs/407/"
+    },
+    "408": {
+      "id": "408",
+      "title": "광주 파티룸 주차·층수 비교 | 백운동 1층과 신안동 5층 대관",
+      "date": "2026-12-30",
+      "category": "룸소주방",
+      "region": "room",
+      "url": "/bbs/408/"
     }
   }
 }

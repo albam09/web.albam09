@@ -39,7 +39,7 @@
   </url>
   <url>
     <loc>https://albam09.com/page/room/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://albam09.com/page/karaoke1/</loc>
@@ -473,7 +473,7 @@
   </url>
   <url><loc>https://albam09.com/place/daily-room-gwangju/</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://albam09.com/place/orange-room-yongbong/</loc><lastmod>2026-12-20</lastmod></url>
-  <url><loc>https://albam09.com/bbs/region/room/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://albam09.com/bbs/region/room/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://albam09.com/bbs/363/</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://albam09.com/bbs/364/</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://albam09.com/bbs/365/</loc><lastmod>2026-12-20</lastmod></url>
@@ -633,6 +633,13 @@
     <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://albam09.com/img/bbs/gwangju-dolgogae-station-exit3-2019.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://albam09.com/bbs/408/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <image:image>
+      <image:loc>https://albam09.com/img/bbs/article-408.jpg</image:loc>
     </image:image>
   </url>
 </urlset>
