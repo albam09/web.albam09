@@ -87,6 +87,7 @@
       "source_page": "/page/karaoke5/",
       "archive": "/bbs/region/karaoke5/",
       "article_ids": [
+        "404",
         "395",
         "385",
         "372",
@@ -988,6 +989,14 @@
       "category": "용봉동",
       "region": "karaoke4",
       "url": "/bbs/403/"
+    },
+    "404": {
+      "id": "404",
+      "title": "광주 첨단 노래방 주차 | 쌍암공원 공영주차장 요금과 주소 확인",
+      "date": "2026-12-30",
+      "category": "첨단지구",
+      "region": "karaoke5",
+      "url": "/bbs/404/"
     }
   }
 }
