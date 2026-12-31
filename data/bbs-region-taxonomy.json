@@ -137,6 +137,7 @@
       "source_page": "/page/karaoke8/",
       "archive": "/bbs/region/karaoke8/",
       "article_ids": [
+        "416",
         "407",
         "398",
         "388",
@@ -1096,6 +1097,14 @@
       "category": "광주 동구",
       "region": "karaoke7",
       "url": "/bbs/415/"
+    },
+    "416": {
+      "id": "416",
+      "title": "광주 양림동 노래방 찾기 | 펭귄마을·공영주차장 주소 구분",
+      "date": "2026-12-31",
+      "category": "광주 남구",
+      "region": "karaoke8",
+      "url": "/bbs/416/"
     }
   }
 }
