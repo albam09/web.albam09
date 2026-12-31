@@ -7,6 +7,7 @@
       "source_page": "/page/karaoke1/",
       "archive": "/bbs/region/karaoke1/",
       "article_ids": [
+        "419",
         "418",
         "409",
         "400",
@@ -1123,6 +1124,14 @@
       "category": "상무지구",
       "region": "karaoke1",
       "url": "/bbs/418/"
+    },
+    "419": {
+      "id": "419",
+      "title": "상무지구 노래방 주차 | 상무시민공원 219면과 공원 주소 구분",
+      "date": "2027-01-01",
+      "category": "상무지구",
+      "region": "karaoke1",
+      "url": "/bbs/419/"
     }
   }
 }
