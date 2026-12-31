@@ -63,6 +63,7 @@
       "source_page": "/page/karaoke3/",
       "archive": "/bbs/region/karaoke3/",
       "article_ids": [
+        "421",
         "411",
         "402",
         "393",
@@ -1141,6 +1142,14 @@
       "category": "광천동·서구권",
       "region": "karaoke2",
       "url": "/bbs/420/"
+    },
+    "421": {
+      "id": "421",
+      "title": "광주 신안동 노래방 가는 길 | 챔피언스필드에서 64번 버스",
+      "date": "2027-01-01",
+      "category": "신안동·유동",
+      "region": "karaoke3",
+      "url": "/bbs/421/"
     }
   }
 }
