@@ -48,6 +48,7 @@
       "source_page": "/page/karaoke2/",
       "archive": "/bbs/region/karaoke2/",
       "article_ids": [
+        "420",
         "410",
         "401",
         "392",
@@ -1132,6 +1133,14 @@
       "category": "상무지구",
       "region": "karaoke1",
       "url": "/bbs/419/"
+    },
+    "420": {
+      "id": "420",
+      "title": "광주 광천동 노래방 가는 길 | 광천치안센터 새 정류장명과 2003·2004",
+      "date": "2027-01-01",
+      "category": "광천동·서구권",
+      "region": "karaoke2",
+      "url": "/bbs/420/"
     }
   }
 }
