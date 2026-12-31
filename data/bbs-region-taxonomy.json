@@ -124,6 +124,7 @@
       "source_page": "/page/karaoke7/",
       "archive": "/bbs/region/karaoke7/",
       "article_ids": [
+        "415",
         "406",
         "397",
         "387",
@@ -1087,6 +1088,14 @@
       "category": "목포·남악",
       "region": "karaoke6",
       "url": "/bbs/414/"
+    },
+    "415": {
+      "id": "415",
+      "title": "광주 산수동 노래방 주차 | 산수도서관·푸른길 공영주차장 비교",
+      "date": "2026-12-31",
+      "category": "광주 동구",
+      "region": "karaoke7",
+      "url": "/bbs/415/"
     }
   }
 }

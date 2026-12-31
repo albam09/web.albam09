@@ -91,7 +91,7 @@
   </url>
   <url>
     <loc>https://albam09.com/page/karaoke7/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <image:image>
       <image:loc>https://albam09.com/img/og-image.jpg</image:loc>
       <image:caption>광주 동구 노래방·가라오케 대표 이미지</image:caption>
@@ -357,7 +357,7 @@
   </url>
   <url>
     <loc>https://albam09.com/bbs/region/karaoke7/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://albam09.com/bbs/region/karaoke8/</loc>
@@ -682,6 +682,13 @@
     <lastmod>2026-12-31</lastmod>
     <image:image>
       <image:loc>https://albam09.com/img/bbs/article-414.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://albam09.com/bbs/415/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <image:image>
+      <image:loc>https://albam09.com/img/bbs/article-415.jpg</image:loc>
     </image:image>
   </url>
 </urlset>
