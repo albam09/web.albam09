@@ -150,6 +150,7 @@
       "source_page": "/page/room/",
       "archive": "/bbs/region/room/",
       "article_ids": [
+        "417",
         "408",
         "399",
         "389",
@@ -1105,6 +1106,14 @@
       "category": "광주 남구",
       "region": "karaoke8",
       "url": "/bbs/416/"
+    },
+    "417": {
+      "id": "417",
+      "title": "광주 유동 파티룸 가족 모임 | 12인 식탁·20인 대관 확인",
+      "date": "2026-12-31",
+      "category": "룸소주방",
+      "region": "room",
+      "url": "/bbs/417/"
     }
   }
 }
