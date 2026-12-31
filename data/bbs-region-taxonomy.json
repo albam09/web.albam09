@@ -91,6 +91,7 @@
       "source_page": "/page/karaoke5/",
       "archive": "/bbs/region/karaoke5/",
       "article_ids": [
+        "413",
         "404",
         "395",
         "385",
@@ -1069,6 +1070,14 @@
       "category": "용봉동",
       "region": "karaoke4",
       "url": "/bbs/412/"
+    },
+    "413": {
+      "id": "413",
+      "title": "광주 첨단2지구 노래방 찾기 | 신용동과 쌍암동 주소 구분",
+      "date": "2026-12-31",
+      "category": "첨단지구",
+      "region": "karaoke5",
+      "url": "/bbs/413/"
     }
   }
 }
