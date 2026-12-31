@@ -106,6 +106,7 @@
       "source_page": "/page/karaoke6/",
       "archive": "/bbs/region/karaoke6/",
       "article_ids": [
+        "414",
         "405",
         "396",
         "386",
@@ -1078,6 +1079,14 @@
       "category": "첨단지구",
       "region": "karaoke5",
       "url": "/bbs/413/"
+    },
+    "414": {
+      "id": "414",
+      "title": "남악 노래방 찾기 | 대죽동로와 대죽서로 15번길 30 구분",
+      "date": "2026-12-31",
+      "category": "목포·남악",
+      "region": "karaoke6",
+      "url": "/bbs/414/"
     }
   }
 }
