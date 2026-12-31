@@ -7,6 +7,7 @@
       "source_page": "/page/karaoke1/",
       "archive": "/bbs/region/karaoke1/",
       "article_ids": [
+        "418",
         "409",
         "400",
         "391",
@@ -1114,6 +1115,14 @@
       "category": "룸소주방",
       "region": "room",
       "url": "/bbs/417/"
+    },
+    "418": {
+      "id": "418",
+      "title": "상무지구 가라오케 가는 길 | 운천저수지 11번 버스 정류장 번호",
+      "date": "2026-12-31",
+      "category": "상무지구",
+      "region": "karaoke1",
+      "url": "/bbs/418/"
     }
   }
 }
