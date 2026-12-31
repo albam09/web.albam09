@@ -80,6 +80,7 @@
       "source_page": "/page/karaoke4/",
       "archive": "/bbs/region/karaoke4/",
       "article_ids": [
+        "422",
         "412",
         "403",
         "394",
@@ -1150,6 +1151,14 @@
       "category": "신안동·유동",
       "region": "karaoke3",
       "url": "/bbs/421/"
+    },
+    "422": {
+      "id": "422",
+      "title": "광주 용봉동 노래방 주차 | 제2·제3공영주차장 17면·14면 비교",
+      "date": "2027-01-01",
+      "category": "용봉동",
+      "region": "karaoke4",
+      "url": "/bbs/422/"
     }
   }
 }
