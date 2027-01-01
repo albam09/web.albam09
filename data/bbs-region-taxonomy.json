@@ -145,6 +145,7 @@
       "source_page": "/page/karaoke8/",
       "archive": "/bbs/region/karaoke8/",
       "article_ids": [
+        "426",
         "416",
         "407",
         "398",
@@ -1186,6 +1187,14 @@
       "category": "광주 동구",
       "region": "karaoke7",
       "url": "/bbs/425/"
+    },
+    "426": {
+      "id": "426",
+      "title": "광주 진월동 노래방 가는 길 | 효천지구 80번 버스 정류장",
+      "date": "2027-01-01",
+      "category": "광주 남구",
+      "region": "karaoke8",
+      "url": "/bbs/426/"
     }
   }
 }
