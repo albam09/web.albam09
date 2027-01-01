@@ -96,6 +96,7 @@
       "source_page": "/page/karaoke5/",
       "archive": "/bbs/region/karaoke5/",
       "article_ids": [
+        "423",
         "413",
         "404",
         "395",
@@ -1159,6 +1160,14 @@
       "category": "용봉동",
       "region": "karaoke4",
       "url": "/bbs/422/"
+    },
+    "423": {
+      "id": "423",
+      "title": "광주 첨단 노래방 찾기 | 메가박스·롯데시네마 주소 구분",
+      "date": "2027-01-01",
+      "category": "첨단지구",
+      "region": "karaoke5",
+      "url": "/bbs/423/"
     }
   }
 }
