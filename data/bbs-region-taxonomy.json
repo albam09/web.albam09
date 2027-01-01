@@ -83,6 +83,7 @@
       "source_page": "/page/karaoke4/",
       "archive": "/bbs/region/karaoke4/",
       "article_ids": [
+        "431",
         "422",
         "412",
         "403",
@@ -1231,6 +1232,14 @@
       "category": "신안동·유동",
       "region": "karaoke3",
       "url": "/bbs/430/"
+    },
+    "431": {
+      "id": "431",
+      "title": "광주 용봉동 노래방 가격 | 1시간 3만원 공개 요금과 결제 확인",
+      "date": "2027-01-02",
+      "category": "용봉동",
+      "region": "karaoke4",
+      "url": "/bbs/431/"
     }
   }
 }
