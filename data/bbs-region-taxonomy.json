@@ -49,6 +49,7 @@
       "source_page": "/page/karaoke2/",
       "archive": "/bbs/region/karaoke2/",
       "article_ids": [
+        "429",
         "420",
         "410",
         "401",
@@ -1213,6 +1214,14 @@
       "category": "상무지구",
       "region": "karaoke1",
       "url": "/bbs/428/"
+    },
+    "429": {
+      "id": "429",
+      "title": "광주 유스퀘어 근처 노래방 | 캐리어 보관 5천원과 자정 기준",
+      "date": "2027-01-02",
+      "category": "광천동·서구권",
+      "region": "karaoke2",
+      "url": "/bbs/429/"
     }
   }
 }
