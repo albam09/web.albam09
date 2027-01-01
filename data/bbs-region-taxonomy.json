@@ -112,6 +112,7 @@
       "source_page": "/page/karaoke6/",
       "archive": "/bbs/region/karaoke6/",
       "article_ids": [
+        "424",
         "414",
         "405",
         "396",
@@ -1168,6 +1169,14 @@
       "category": "첨단지구",
       "region": "karaoke5",
       "url": "/bbs/423/"
+    },
+    "424": {
+      "id": "424",
+      "title": "목포 하당 노래방 주차 | 장미의거리와 무료 공영주차장 3곳",
+      "date": "2027-01-01",
+      "category": "목포·남악",
+      "region": "karaoke6",
+      "url": "/bbs/424/"
     }
   }
 }
