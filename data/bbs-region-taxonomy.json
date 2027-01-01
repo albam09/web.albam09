@@ -131,6 +131,7 @@
       "source_page": "/page/karaoke7/",
       "archive": "/bbs/region/karaoke7/",
       "article_ids": [
+        "425",
         "415",
         "406",
         "397",
@@ -1177,6 +1178,14 @@
       "category": "목포·남악",
       "region": "karaoke6",
       "url": "/bbs/424/"
+    },
+    "425": {
+      "id": "425",
+      "title": "광주 대인동 노래방 주차 | 대인시장 1·2주차장 주소와 2시간 요금",
+      "date": "2027-01-01",
+      "category": "광주 동구",
+      "region": "karaoke7",
+      "url": "/bbs/425/"
     }
   }
 }

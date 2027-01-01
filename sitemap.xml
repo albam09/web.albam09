@@ -758,4 +758,11 @@
       <image:loc>https://albam09.com/img/bbs/article-424.jpg</image:loc>
     </image:image>
   </url>
+  <url>
+    <loc>https://albam09.com/bbs/425/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <image:image>
+      <image:loc>https://albam09.com/img/bbs/article-425.jpg</image:loc>
+    </image:image>
+  </url>
 </urlset>
