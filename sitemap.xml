@@ -783,4 +783,11 @@
     <loc>https://albam09.com/bbs/page13/</loc>
     <lastmod>2027-01-01</lastmod>
   </url>
+  <url>
+    <loc>https://albam09.com/bbs/428/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <image:image>
+      <image:loc>https://albam09.com/img/bbs/article-428.jpg</image:loc>
+    </image:image>
+  </url>
 </urlset>

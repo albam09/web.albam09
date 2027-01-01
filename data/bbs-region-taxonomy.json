@@ -7,6 +7,7 @@
       "source_page": "/page/karaoke1/",
       "archive": "/bbs/region/karaoke1/",
       "article_ids": [
+        "428",
         "419",
         "418",
         "409",
@@ -1204,6 +1205,14 @@
       "category": "룸소주방",
       "region": "room",
       "url": "/bbs/427/"
+    },
+    "428": {
+      "id": "428",
+      "title": "상무지구 노래방 모임 | 1월 김대중컨벤션센터 공연장 구분",
+      "date": "2027-01-02",
+      "category": "상무지구",
+      "region": "karaoke1",
+      "url": "/bbs/428/"
     }
   }
 }
