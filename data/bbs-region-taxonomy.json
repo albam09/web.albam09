@@ -65,6 +65,7 @@
       "source_page": "/page/karaoke3/",
       "archive": "/bbs/region/karaoke3/",
       "article_ids": [
+        "430",
         "421",
         "411",
         "402",
@@ -1222,6 +1223,14 @@
       "category": "광천동·서구권",
       "region": "karaoke2",
       "url": "/bbs/429/"
+    },
+    "430": {
+      "id": "430",
+      "title": "광주 신안동 노래방 주차 | 광주역 A·B 구역과 2시간 요금",
+      "date": "2027-01-02",
+      "category": "신안동·유동",
+      "region": "karaoke3",
+      "url": "/bbs/430/"
     }
   }
 }
