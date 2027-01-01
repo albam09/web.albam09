@@ -159,6 +159,7 @@
       "source_page": "/page/room/",
       "archive": "/bbs/region/room/",
       "article_ids": [
+        "427",
         "417",
         "408",
         "399",
@@ -1195,6 +1196,14 @@
       "category": "광주 남구",
       "region": "karaoke8",
       "url": "/bbs/426/"
+    },
+    "427": {
+      "id": "427",
+      "title": "광주 게임 파티룸 | 첨단 PC 5대와 충장로 콘솔 공간 비교",
+      "date": "2027-01-01",
+      "category": "룸소주방",
+      "region": "room",
+      "url": "/bbs/427/"
     }
   }
 }

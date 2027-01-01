@@ -772,4 +772,15 @@
       <image:loc>https://albam09.com/img/bbs/article-426.jpg</image:loc>
     </image:image>
   </url>
+  <url>
+    <loc>https://albam09.com/bbs/427/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <image:image>
+      <image:loc>https://albam09.com/img/bbs/article-427.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://albam09.com/bbs/page13/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
 </urlset>
