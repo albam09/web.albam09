@@ -930,7 +930,7 @@ const siteBrand='광주버블여지도';
 const titleDate='2026-12-23';
 const visitorRegionNames=['상무지구','광천동','신안동','용봉동','첨단지구','목포','광주 동구','광주 남구'];
 const titleOverrides={
- 'index.html':'광주 노래방·가라오케 지역별 안내 지도',
+ 'index.html':'광주 노래방·가라오케·유흥주점·룸빵 지역별 안내 지도',
  'page/room/index.html':'광주 룸소주방·파티룸 지역별 안내 지도',
  'map/index.html':'광주 노래방·가라오케 업소 위치 지도',
  'map/room/index.html':'광주 룸소주방·파티룸 위치 지도',
@@ -961,6 +961,8 @@ visitorRegionNames.forEach((region,i)=>{
  titleOverrides['bbs/region/'+key+'/index.html']=region+' 노래방·가라오케 이용 안내 기사';
 });
 for(let i=2;i<=7;i++)titleOverrides['bbs/page'+i+'/index.html']='광주 노래방·가라오케 이용 안내 기사 '+i+'페이지';
+// Homepage description explicitly requested by the owner on 2 January.
+const homeVisitorDescription='광주버블여지도(albam09.com)는 광주·목포의 노래방, 가라오케, 유흥주점과 룸빵 관련 업소 정보를 지역별 지도로 안내합니다. 업소 위치와 문의처, 지역 기사와 탐험기를 확인하세요.';
 const changedSearchTitles=new Set();
 async function applyVisitorTitles(dir){
  for(const ent of await fs.readdir(dir,{withFileTypes:true})){
@@ -981,7 +983,7 @@ async function applyVisitorTitles(dir){
   }
   if(nextTitle===undefined)continue; // Account/redirect and user-authored titles are not rewritten.
   const title=nextTitle+' | '+siteBrand;
-  if(title===match[1])continue;
+  if(title===match[1]&&relative!=='index.html')continue;
   let next=content.replace(match[0],()=>'<title>'+title+'</title>');
   const counts={'og:title':0,'twitter:title':0};
   next=next.replace(/<meta\b[^>]*>/gi,tag=>{
@@ -991,6 +993,16 @@ async function applyVisitorTitles(dir){
    return tag.replace(/\bcontent\s*=\s*(["'])[\s\S]*?\1/i,(_all,q)=>'content='+q+title.replace(/"/g,'&quot;').replace(/'/g,'&#39;')+q);
   });
   if(counts['og:title']!==1||counts['twitter:title']!==1)throw new Error('[visitor-titles] Missing social title: '+relative);
+  if(relative==='index.html'){
+   const descriptions={'description':0,'og:description':0,'twitter:description':0};
+   next=next.replace(/<meta\b[^>]*>/gi,tag=>{
+    const kind=tag.match(/\b(?:property|name)\s*=\s*["'](description|og:description|twitter:description)["']/i)?.[1]?.toLowerCase();
+    if(!kind)return tag;
+    descriptions[kind]++;
+    return tag.replace(/\bcontent\s*=\s*(["'])[\s\S]*?\1/i,(_all,q)=>'content='+q+htmlEscape(homeVisitorDescription)+q);
+   });
+   if(Object.values(descriptions).some(n=>n!==1))throw new Error('[visitor-titles] Missing homepage meta description');
+  }
   await fs.writeFile(file,next);
   changedSearchTitles.add('https://albam09.com/'+relative.replace(/index\.html$/,''));
  }
@@ -1000,7 +1012,7 @@ const titleSitemap=await fs.readFile(sitemapPath,'utf8');
 await fs.writeFile(sitemapPath,titleSitemap.replace(/<url>[\s\S]*?<\/url>/g,entry=>{
  const url=entry.match(/<loc>([^<]+)<\/loc>/)?.[1];
  if(!changedSearchTitles.has(url))return entry;
- return entry.replace(/<lastmod>([^<]+)<\/lastmod>/,(_tag,old)=>'<lastmod>'+(Date.parse(old)>Date.parse(titleDate)?old:titleDate)+'</lastmod>');
+ return entry.replace(/<lastmod>([^<]+)<\/lastmod>/,(_tag,old)=>'<lastmod>'+(Date.parse(old)>Date.parse(url==='https://albam09.com/'?'2027-01-02':titleDate)?old:(url==='https://albam09.com/'?'2027-01-02':titleDate))+'</lastmod>');
 }));
 console.log('[visitor-titles] updated '+changedSearchTitles.size+' browser/search/social titles; unchanged routes and index policy');
 
