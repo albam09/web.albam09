@@ -137,6 +137,7 @@
       "source_page": "/page/karaoke7/",
       "archive": "/bbs/region/karaoke7/",
       "article_ids": [
+        "434",
         "425",
         "415",
         "406",
@@ -1258,6 +1259,14 @@
       "category": "목포·남악",
       "region": "karaoke6",
       "url": "/bbs/433/"
+    },
+    "434": {
+      "id": "434",
+      "title": "광주 충장로 노래방 가는 길 | 지하상가 19시·22시 안내 차이",
+      "date": "2027-01-02",
+      "category": "광주 동구",
+      "region": "karaoke7",
+      "url": "/bbs/434/"
     }
   }
 }
