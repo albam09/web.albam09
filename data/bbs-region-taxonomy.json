@@ -117,6 +117,7 @@
       "source_page": "/page/karaoke6/",
       "archive": "/bbs/region/karaoke6/",
       "article_ids": [
+        "433",
         "424",
         "414",
         "405",
@@ -1249,6 +1250,14 @@
       "category": "첨단지구",
       "region": "karaoke5",
       "url": "/bbs/432/"
+    },
+    "433": {
+      "id": "433",
+      "title": "목포 노래방 모임 후 제주행 배 | 터미널 변경과 새벽 승선 시간",
+      "date": "2027-01-02",
+      "category": "목포·남악",
+      "region": "karaoke6",
+      "url": "/bbs/433/"
     }
   }
 }
