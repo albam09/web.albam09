@@ -152,6 +152,7 @@
       "source_page": "/page/karaoke8/",
       "archive": "/bbs/region/karaoke8/",
       "article_ids": [
+        "435",
         "426",
         "416",
         "407",
@@ -1267,6 +1268,14 @@
       "category": "광주 동구",
       "region": "karaoke7",
       "url": "/bbs/434/"
+    },
+    "435": {
+      "id": "435",
+      "title": "광주 주월동 노래방 가는 길 | 무등시장역은 버스 정류장?",
+      "date": "2027-01-02",
+      "category": "광주 남구",
+      "region": "karaoke8",
+      "url": "/bbs/435/"
     }
   }
 }
