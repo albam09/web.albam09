@@ -100,6 +100,7 @@
       "source_page": "/page/karaoke5/",
       "archive": "/bbs/region/karaoke5/",
       "article_ids": [
+        "432",
         "423",
         "413",
         "404",
@@ -1240,6 +1241,14 @@
       "category": "용봉동",
       "region": "karaoke4",
       "url": "/bbs/431/"
+    },
+    "432": {
+      "id": "432",
+      "title": "광주 첨단 먹자골목 노래방 | 첨단내촌로와 70번길 주소 구분",
+      "date": "2027-01-02",
+      "category": "첨단지구",
+      "region": "karaoke5",
+      "url": "/bbs/432/"
     }
   }
 }
