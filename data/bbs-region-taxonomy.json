@@ -167,6 +167,7 @@
       "source_page": "/page/room/",
       "archive": "/bbs/region/room/",
       "article_ids": [
+        "436",
         "427",
         "417",
         "408",
@@ -1276,6 +1277,14 @@
       "category": "광주 남구",
       "region": "karaoke8",
       "url": "/bbs/435/"
+    },
+    "436": {
+      "id": "436",
+      "title": "광주 노래방 있는 파티룸 | 충장로 노래기기와 상무지구 야간 소음 확인",
+      "date": "2027-01-02",
+      "category": "룸소주방",
+      "region": "room",
+      "url": "/bbs/436/"
     }
   }
 }
